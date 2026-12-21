@@ -1,0 +1,60 @@
+{
+  "app": {
+    "title": "极速交易终端",
+    "loading": "加载中…",
+    "noData": "暂无数据"
+  },
+  "nav": {
+    "dashboard": "仪表盘",
+    "quotes": "行情",
+    "positions": "持仓",
+    "orders": "委托",
+    "trades": "成交",
+    "strategies": "策略",
+    "alerts": "告警",
+    "audit": "审计",
+    "diagnostics": "诊断",
+    "classic": "经典终端",
+    "scanner": "扫描器",
+    "heatmap": "热力图",
+    "risk": "风险",
+    "performance": "业绩",
+    "algo": "算法订单",
+    "backtest": "回测",
+    "news": "资讯",
+    "tca": "交易成本",
+    "compare": "对比",
+    "workspace": "工作区",
+    "timeSales": "逐笔成交",
+    "domLadder": "DOM 阶梯"
+  },
+  "action": {
+    "buy": "买入",
+    "sell": "卖出",
+    "cancel": "取消",
+    "modify": "改单",
+    "confirm": "确认",
+    "save": "保存",
+    "delete": "删除",
+    "submit": "提交",
+    "start": "启动",
+    "stop": "停止",
+    "pause": "暂停",
+    "resume": "恢复",
+    "export": "导出",
+    "refresh": "刷新",
+    "search": "搜索",
+    "emergencyStop": "紧急停止"
+  },
+  "field": {
+    "price": "价格",
+    "quantity": "数量",
+    "side": "方向",
+    "type": "类型",
+    "status": "状态",
+    "symbol": "代码",
+    "name": "名称",
+    "pnl": "盈亏",
+    "time": "时间"
+  }
+}

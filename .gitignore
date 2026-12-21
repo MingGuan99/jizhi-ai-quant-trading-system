@@ -1,0 +1,94 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Frontend
+node_modules/
+my_trader/web_frontend/dist/
+my_trader/web_frontend/coverage/
+my_trader/web_frontend/test-results/
+my_trader/web_frontend/playwright-report/
+my_trader/web_frontend/storybook-static/
+
+# Rust / build products
+target/
+build/
+dist/
+*.pyd
+*.dll
+*.so
+*.exe
+*.msi
+*.o
+*.rlib
+*.tsbuildinfo
+*.js.map
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.secret
+*.key
+*.pem
+*.p12
+*.pfx
+.gh_token
+.ipc_secret
+.ipc_launch_token
+.ipc_secret.lock
+.ipc_launch_token.lock
+
+# Local data and runtime output
+my_trader/data/
+my_trader/logs/
+my_trader/reports/
+my_trader/releases/
+my_trader/cert/
+_secret/
+logs/
+releases/
+*.parquet
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.jsonl
+
+# Archives and backups
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+*.bak
+*.backup
+
+# Local tool state
+.agents/
+.claude/
+.codex/
+.cursor/
+.trae/
+.acl/
+.mimosa/
+.screenshots/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

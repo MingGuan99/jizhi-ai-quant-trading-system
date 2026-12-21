@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "store-windows",
+  "description": "R-P2-8: plugin-store 仅授予主窗与回测相关窗（隧道配置 + 回测草稿），其它子窗走 localStorage 降级",
+  "windows": ["main", "backtest-window", "compare-window"],
+  "permissions": [
+    "store:default"
+  ]
+}

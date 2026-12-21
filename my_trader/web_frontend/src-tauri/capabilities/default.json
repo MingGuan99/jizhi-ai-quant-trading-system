@@ -1,0 +1,33 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "全窗基础权限（core/dialog/fs/notification）。store 见 store.json；SSH shell 见 shell-ssh.json（仅 main）",
+  "windows": ["main", "symbol-*", "child-*", "positions-window", "orders-window", "audit-window", "alerts-window", "risk-window", "backtest-window", "compare-window", "news-window"],
+  "permissions": [
+    "core:default",
+    "core:window:default",
+    "core:window:allow-minimize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-close",
+    "core:window:allow-start-dragging",
+    "core:webview:default",
+    "core:event:default",
+    "core:tray:default",
+    "core:menu:default",
+    "dialog:default",
+    "fs:allow-write-file",
+    "fs:allow-write-text-file",
+    {
+      "identifier": "fs:scope",
+      "allow": [
+        { "path": "$DOWNLOAD/**" },
+        { "path": "$DOCUMENT/**" },
+        { "path": "$DESKTOP/**" },
+        { "path": "$APPLOCALDATA/exports/**" }
+      ]
+    },
+    "notification:default",
+    "clipboard-manager:allow-write-text",
+    "window-state:default"
+  ]
+}

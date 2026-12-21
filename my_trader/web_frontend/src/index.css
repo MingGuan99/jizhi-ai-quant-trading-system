@@ -1,0 +1,229 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* === 设计令牌 ===
+   Bloomberg-Pro × QMT 的混合：深色底 + 琥珀强调 + 红涨绿跌（A 股配色）。
+   红涨绿跌固定，不随主题切换。 */
+:root {
+  --font-zoom: 1;
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  --primary: 38 92% 50%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 222.2 47.4% 11.2%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 222.2 47.4% 11.2%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 38 92% 50%;
+  --radius: 0.5rem;
+
+  /* 行情专用：红涨 / 绿跌 / 高亮 / 等宽数字字体 */
+  --up: 0 73% 59%;        /* #e24c4b */
+  --down: 156 84% 40%;    /* #10b97a */
+  --accent-amber: 38 92% 50%; /* #f5a623 */
+
+  /* DepthChart 画布令牌 */
+  --depth-bg: 215 28% 6%;            /* #0b0f14 */
+  --depth-grid: 219 20% 16%;         /* #1b2230 */
+  --depth-bid-fill: 156 84% 40% / 0.18;
+  --depth-ask-fill: 0 73% 59% / 0.18;
+  --depth-text: 213 17% 87%;         /* #d5dbe3 */
+  --depth-muted: 215 11% 48%;        /* #6b7280 */
+  --depth-hover-line: 38 92% 50%;    /* #f5a623 */
+  --depth-tooltip-bg: 0 0% 0% / 0.8;
+  --depth-tooltip-text: 213 17% 87%; /* #d5dbe3 */
+
+  /* 首页仪表盘：权益曲线容器高度。图表高度不写死像素（frontend_layout.md 第 4 条），
+     由本令牌随视口高自适应；下限 240px 保证曲线在 720p 下也完整可读。 */
+  --dash-equity-h: clamp(240px, 32vh, 420px);
+}
+
+.dark {
+  --background: 215 28% 6%;       /* #0b0f14 */
+  --foreground: 213 17% 87%;      /* #d5dbe3 */
+  --card: 217 23% 9%;             /* #11161d */
+  --card-foreground: 213 17% 87%;
+  --popover: 217 23% 9%;
+  --popover-foreground: 213 17% 87%;
+  --primary: 38 92% 50%;          /* #f5a623 */
+  --primary-foreground: 0 0% 5%;
+  --secondary: 217 18% 14%;       /* #1c2330 */
+  --secondary-foreground: 213 17% 87%;
+  --muted: 217 18% 14%;
+  --muted-foreground: 215 11% 54%;/* #7e8795 */
+  --accent: 217 18% 14%;
+  --accent-foreground: 213 17% 87%;
+  --destructive: 0 73% 59%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 218 18% 17%;          /* #232a34 */
+  --input: 218 18% 17%;
+  --ring: 38 92% 50%;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-up: hsl(var(--up));
+  --color-down: hsl(var(--down));
+  --color-amber: hsl(var(--accent-amber));
+  --radius-lg: var(--radius, 0.5rem);
+  --radius-md: calc(var(--radius, 0.5rem) - 2px);
+  --radius-sm: calc(var(--radius, 0.5rem) - 4px);
+
+  --color-depth-bg: hsl(var(--depth-bg));
+  --color-depth-grid: hsl(var(--depth-grid));
+  --color-depth-bid-fill: hsl(var(--depth-bid-fill));
+  --color-depth-ask-fill: hsl(var(--depth-ask-fill));
+  --color-depth-text: hsl(var(--depth-text));
+  --color-depth-muted: hsl(var(--depth-muted));
+  --color-depth-hover-line: hsl(var(--depth-hover-line));
+  --color-depth-tooltip-bg: hsl(var(--depth-tooltip-bg));
+  --color-depth-tooltip-text: hsl(var(--depth-tooltip-text));
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Consolas, "Cascadia Code", "Source Han Mono SC", monospace;
+}
+
+@layer base {
+  * { border-color: hsl(var(--border)); }
+  html, body, #root { height: 100%; }
+  body {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+}
+
+/* 价格闪烁 — 数据变化的瞬间在 cell 上短暂泛色，
+   让交易员的余光也能感知行情跳动。涨色用 up、跌色用 down，
+   400ms 衰减；CSS 动画硬件加速，不挡 Tailwind hover/active。 */
+@keyframes hx-flash-up {
+  0% { background-color: rgb(226 76 75 / 0.55); }
+  100% { background-color: transparent; }
+}
+@keyframes hx-flash-down {
+  0% { background-color: rgb(16 185 122 / 0.55); }
+  100% { background-color: transparent; }
+}
+.hx-flash-up { animation: hx-flash-up 0.45s ease-out; }
+.hx-flash-down { animation: hx-flash-down 0.45s ease-out; }
+
+/* 整行 flash —— "刚成交"瞬间高亮（OrdersView/PositionsView）。
+   比 cell 级别 flash 更柔和（peak 0.30，720ms 衰减），不打扰持续观察。
+   animation 会覆盖 inline style backgroundColor（如热力图），结束后回归。*/
+@keyframes hx-row-flash-up {
+  0% { background-color: rgb(226 76 75 / 0.30); }
+  100% { background-color: transparent; }
+}
+@keyframes hx-row-flash-down {
+  0% { background-color: rgb(16 185 122 / 0.30); }
+  100% { background-color: transparent; }
+}
+.hx-row-flash-up { animation: hx-row-flash-up 0.72s ease-out; }
+.hx-row-flash-down { animation: hx-row-flash-down 0.72s ease-out; }
+
+/* 通用工具类 */
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.font-mono { font-family: var(--font-mono); }
+.text-up   { color: hsl(var(--up)); }
+.text-down { color: hsl(var(--down)); }
+.bg-up     { background: hsl(var(--up)); }
+.bg-down   { background: hsl(var(--down)); }
+
+/* ── 色盲友好模式 ───────────────────────────────────────────────────────
+   通过 CSS 自定义属性重定义涨跌色变量，避免 !important。
+   .text-up / .text-down 等工具类在色盲模式下自动切换到蓝/橙安全配色。
+   fmtPct/fmtChange 已在文本中输出 ▲/▼ 箭头，无需 ::after 重复追加；
+   .cbf-up / .cbf-down 可用于无文本箭头的场景，由 ::after 注入方向符号。 */
+.colorblind-mode {
+  --up: 217 91% 60%;      /* blue-500 */
+  --down: 24 95% 53%;     /* orange-500 */
+}
+.colorblind-mode .cbf-up::after {
+  content: " ↑";
+  font-weight: 700;
+  font-size: 0.85em;
+}
+.colorblind-mode .cbf-down::after {
+  content: " ↓";
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+/* 行情闪烁在色盲模式下的适配 */
+.colorblind-mode .hx-flash-up {
+  animation-name: hx-flash-cb-up;
+}
+.colorblind-mode .hx-flash-down {
+  animation-name: hx-flash-cb-down;
+}
+@keyframes hx-flash-cb-up {
+  0% { background-color: rgb(59 130 246 / 0.55); }
+  100% { background-color: transparent; }
+}
+@keyframes hx-flash-cb-down {
+  0% { background-color: rgb(249 115 22 / 0.55); }
+  100% { background-color: transparent; }
+}
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* R35-01：用户系统偏好"减少动画"时，停止 ticker 无限滚动 +
+   所有 animate-pulse / animate-spin 等装饰动画也降低强度。
+   覆盖 WCAG 2.3.3 Animation from Interactions、3.2.5 Change on Request。 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

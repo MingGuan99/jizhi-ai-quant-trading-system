@@ -1,0 +1,134 @@
+/*
+ * dockview 金融配色皮肤
+ *
+ * 用项目 Tailwind token (--card / --background / --primary 琥珀 / --border / ...)
+ * 覆盖 dockview-theme-dark 和 dockview-theme-light 默认变量，
+ * 让 dockview 与项目 UI 视觉统一（暗色 #0b0f14 底 + 琥珀 #f5a623 高亮）。
+ */
+
+.dockview-theme-dark,
+.dockview-theme-light {
+  /* 排版：紧凑专业感 */
+  --dv-tabs-and-actions-container-height: 28px;
+  --dv-tabs-and-actions-container-font-size: 12px;
+  --dv-tab-font-size: 12px;
+  --dv-border-radius: 4px;
+  --dv-tab-margin: 0;
+
+  /* 文字 / 边框 / 分隔线 */
+  --dv-activegroup-visiblepanel-tab-color: hsl(var(--foreground));
+  --dv-activegroup-hiddenpanel-tab-color: hsl(var(--muted-foreground));
+  --dv-inactivegroup-visiblepanel-tab-color: hsl(var(--muted-foreground));
+  --dv-inactivegroup-hiddenpanel-tab-color: hsl(var(--muted-foreground) / 0.55);
+  --dv-tab-divider-color: hsl(var(--border));
+  --dv-separator-border: hsl(var(--border));
+  --dv-paneview-header-border-color: hsl(var(--border));
+
+  /* 拖拽 / 焦点：琥珀 primary 高亮 */
+  --dv-paneview-active-outline-color: hsl(var(--primary));
+  --dv-drag-over-background-color: hsl(var(--primary) / 0.18);
+  --dv-drag-over-border-color: hsl(var(--primary));
+  --dv-active-sash-color: hsl(var(--primary));
+  --dv-tabs-container-scrollbar-color: hsl(var(--muted-foreground) / 0.6);
+}
+
+/* 暗色：bg #0b0f14 / card #11161d / secondary #1c2330 */
+.dockview-theme-dark {
+  --dv-group-view-background-color: hsl(var(--card));
+  --dv-tabs-and-actions-container-background-color: hsl(var(--background));
+  --dv-activegroup-visiblepanel-tab-background-color: hsl(var(--card));
+  --dv-activegroup-hiddenpanel-tab-background-color: hsl(var(--background));
+  --dv-inactivegroup-visiblepanel-tab-background-color: hsl(var(--card));
+  --dv-inactivegroup-hiddenpanel-tab-background-color: hsl(var(--background));
+  --dv-icon-hover-background-color: hsl(var(--secondary));
+  --dv-floating-box-shadow:
+    0 12px 32px 0 rgba(0, 0, 0, 0.65),
+    0 0 0 1px hsl(var(--border)),
+    0 0 16px 0 hsl(var(--primary) / 0.18);
+}
+
+/* 亮色 */
+.dockview-theme-light {
+  --dv-group-view-background-color: hsl(var(--card));
+  --dv-tabs-and-actions-container-background-color: hsl(var(--secondary));
+  --dv-activegroup-visiblepanel-tab-background-color: hsl(var(--card));
+  --dv-activegroup-hiddenpanel-tab-background-color: hsl(var(--secondary));
+  --dv-inactivegroup-visiblepanel-tab-background-color: hsl(var(--card));
+  --dv-inactivegroup-hiddenpanel-tab-background-color: hsl(var(--secondary));
+  --dv-icon-hover-background-color: hsl(var(--accent));
+  --dv-floating-box-shadow:
+    0 8px 24px 0 rgba(15, 23, 42, 0.18),
+    0 0 0 1px hsl(var(--border));
+}
+
+/* 活动 group 的当前 tab 顶部加一条 2px 琥珀高亮线（金融终端经典做法） */
+.dockview-theme-dark .dv-groupview.dv-active-group > .dv-tabs-and-actions-container .dv-tab.dv-active-tab,
+.dockview-theme-light .dv-groupview.dv-active-group > .dv-tabs-and-actions-container .dv-tab.dv-active-tab {
+  box-shadow: inset 0 2px 0 0 hsl(var(--primary));
+}
+
+/* sash 拖拽分割线 hover：默认透明，hover 时给点 primary 暗示可拖 */
+.dockview-theme-dark .dv-sash:hover,
+.dockview-theme-light .dv-sash:hover {
+  background-color: hsl(var(--primary) / 0.35);
+}
+
+/* tab 字号在小尺寸下保留可读性，padding 收紧 */
+.dockview-theme-dark .dv-tab,
+.dockview-theme-light .dv-tab {
+  padding: 0 12px;
+  letter-spacing: 0.01em;
+}
+
+/* tab 关闭按钮 hover 用 destructive 红，与全局风险按钮观感一致 */
+.dockview-theme-dark .dv-default-tab .dv-default-tab-action:hover,
+.dockview-theme-light .dv-default-tab .dv-default-tab-action:hover {
+  color: hsl(var(--destructive));
+  background-color: hsl(var(--destructive) / 0.12);
+}
+
+/* tab 关闭 X 默认半透明（仅 hover tab 时才浮现），减少静态视觉噪声 */
+.dockview-theme-dark .dv-default-tab .dv-default-tab-action,
+.dockview-theme-light .dv-default-tab .dv-default-tab-action {
+  opacity: 0.4;
+  transition: opacity 0.12s ease;
+}
+.dockview-theme-dark .dv-default-tab:hover .dv-default-tab-action,
+.dockview-theme-light .dv-default-tab:hover .dv-default-tab-action {
+  opacity: 1;
+}
+
+/* tab hover 时给一点 primary 半透明底色，让"将要点"反馈更明确 */
+.dockview-theme-dark .dv-tab:not(.dv-active-tab):hover,
+.dockview-theme-light .dv-tab:not(.dv-active-tab):hover {
+  background-color: hsl(var(--primary) / 0.06);
+}
+
+/* 默认 sash 给 1px 视觉细线（之前只有 hover 才显），让用户能看到可拖区 */
+.dockview-theme-dark .dv-sash,
+.dockview-theme-light .dv-sash {
+  background-color: hsl(var(--border) / 0.4);
+  transition: background-color 0.12s ease;
+}
+
+/* 空 dock 区（无任何 panel）的 watermark 用项目色调 */
+.dockview-theme-dark .dv-watermark,
+.dockview-theme-light .dv-watermark {
+  color: hsl(var(--muted-foreground));
+  background-color: hsl(var(--background));
+}
+
+/* group 容器外围 1px 极轻边框，让相邻 panel 之间有明确分割线 */
+.dockview-theme-dark .dv-groupview,
+.dockview-theme-light .dv-groupview {
+  outline: 1px solid hsl(var(--border) / 0.45);
+  outline-offset: -1px;
+}
+
+/* 浮窗（拖出来的子窗口）多投一层环绕阴影，桌面终端"撕窗口"感更强 */
+.dockview-theme-dark .dv-floating-container > .dv-groupview {
+  outline: 1px solid hsl(var(--primary) / 0.25);
+  box-shadow:
+    0 12px 32px 0 rgba(0, 0, 0, 0.55),
+    0 0 24px 0 hsl(var(--primary) / 0.15);
+}

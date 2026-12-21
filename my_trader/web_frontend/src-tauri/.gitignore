@@ -1,0 +1,10 @@
+# Tauri 构建产物
+/target/
+/gen/
+
+# 嵌入式 Python 运行时 (构建时生成，不提交；仅保留 .keep 占位供 glob 校验)
+/resources/.python-embedded/*
+!/resources/.python-embedded/.keep
+
+# 单通道发行暂存树（stage_windows_release_tree.py 生成，勿入库）
+/resources/app/

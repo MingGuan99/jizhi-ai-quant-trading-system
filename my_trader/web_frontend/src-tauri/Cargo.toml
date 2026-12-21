@@ -1,0 +1,43 @@
+[package]
+name = "xtquant-trader-desktop"
+version = "1.0.25"
+description = "极智AI量化交易终端 (Tauri v2)"
+license = "PolyForm-Noncommercial-1.0.0"
+edition = "2021"
+# 与仓库根 rust-toolchain.toml 对齐；≥1.85 才支持依赖侧 edition2024，
+# 当前 lock 传递依赖要求 ≥1.88（见根 rust-toolchain.toml 注释）
+rust-version = "1.88"
+
+[lib]
+name = "xtquant_trader_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# 与 package.json @tauri-apps/{api,cli} ^2.11 对齐（避免 tauri dev 版本错位 Error）
+# 权威最新：v2.tauri.app/release — tauri 2.11.5 / api 2.11.1 / cli 2.11.4
+tauri = { version = "2.11", features = ["tray-icon"] }
+tauri-plugin-shell = "2.3"
+tauri-plugin-dialog = "2.7"
+tauri-plugin-fs = "2.5"
+tauri-plugin-notification = "2.3"
+tauri-plugin-window-state = "2.4"
+tauri-plugin-store = "2.4"
+# R10-B-3（2026-09-22 第十轮复核）：双开闸 —— 第二个实例聚焦已有窗口后退出，
+# 防「双击两次 = 双引擎对同一资金账户并行下单 + QMT 会话互踢」。与 launcher 侧
+# terminal.lock 单实例闸互补（后者不依赖桌面壳，bat 直启同样受保护）。
+tauri-plugin-single-instance = "2"
+# 显式声明平台后端 feature，否则 keyring 3.x 默认 mock 后端（不写 OS Keychain，重启凭证丢失）
+keyring = { version = "3", features = ["windows-native", "apple-native"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+tokio = { version = "1", features = ["time"] }
+which = "7"
+
+tauri-plugin-clipboard-manager = "2"
+
+[features]
+default = []

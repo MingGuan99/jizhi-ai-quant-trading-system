@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+    // 动态审计修复 (2026-07-25): composite 工程在 tsc -b 下会把编译产物 vite.config.js/.d.ts
+    // 直接吐到源文件旁，而 Vite 加载 config 时 .js 优先于 .ts —— 形成「影子配置」，
+    // 让 vite.config.ts 的后续修改在 vite dev/preview/直跑 build 下全部静默失效。
+    // 产物重定向到 node_modules/.tmp，从根上杜绝再生成。
+    "outDir": "./node_modules/.tmp/tsconfig.node",
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "types": ["node"]
+  },
+  "include": ["vite.config.ts"]
+}

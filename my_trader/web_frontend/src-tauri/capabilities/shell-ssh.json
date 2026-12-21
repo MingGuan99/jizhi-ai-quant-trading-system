@@ -1,0 +1,98 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "shell-ssh-main",
+  "description": "R-P2-8: SSH 隧道 shell.execute/kill 仅主窗（Settings / App 自动重连）",
+  "windows": ["main"],
+  "permissions": [
+    {
+      "identifier": "shell:allow-execute",
+      "allow": [
+        {
+          "name": "ssh",
+          "cmd": "ssh",
+          "args": [
+            "-N",
+            "-L",
+            { "validator": "^\\d{1,5}:[A-Za-z0-9._\\-]+:\\d{1,5}$" },
+            "-o",
+            "ServerAliveInterval=30",
+            "-o",
+            "ServerAliveCountMax=3",
+            "-o",
+            "ExitOnForwardFailure=yes",
+            "-o",
+            "BatchMode=yes",
+            { "validator": "^[A-Za-z0-9._\\-]+@[A-Za-z0-9._\\-]+$" }
+          ],
+          "sidecar": false
+        },
+        {
+          "name": "ssh",
+          "cmd": "ssh",
+          "args": [
+            "-N",
+            "-L",
+            { "validator": "^\\d{1,5}:[A-Za-z0-9._\\-]+:\\d{1,5}$" },
+            "-o",
+            "ServerAliveInterval=30",
+            "-o",
+            "ServerAliveCountMax=3",
+            "-o",
+            "ExitOnForwardFailure=yes",
+            "-o",
+            "BatchMode=yes",
+            "-i",
+            { "validator": "^[A-Za-z0-9._\\-/:\\\\]+$" },
+            { "validator": "^[A-Za-z0-9._\\-]+@[A-Za-z0-9._\\-]+$" }
+          ],
+          "sidecar": false
+        },
+        {
+          "name": "ssh",
+          "cmd": "ssh",
+          "args": [
+            "-N",
+            "-L",
+            { "validator": "^\\d{1,5}:[A-Za-z0-9._\\-]+:\\d{1,5}$" },
+            "-o",
+            "ServerAliveInterval=30",
+            "-o",
+            "ServerAliveCountMax=3",
+            "-o",
+            "ExitOnForwardFailure=yes",
+            "-o",
+            "BatchMode=yes",
+            "-p",
+            { "validator": "^\\d{1,5}$" },
+            { "validator": "^[A-Za-z0-9._\\-]+@[A-Za-z0-9._\\-]+$" }
+          ],
+          "sidecar": false
+        },
+        {
+          "name": "ssh",
+          "cmd": "ssh",
+          "args": [
+            "-N",
+            "-L",
+            { "validator": "^\\d{1,5}:[A-Za-z0-9._\\-]+:\\d{1,5}$" },
+            "-o",
+            "ServerAliveInterval=30",
+            "-o",
+            "ServerAliveCountMax=3",
+            "-o",
+            "ExitOnForwardFailure=yes",
+            "-o",
+            "BatchMode=yes",
+            "-i",
+            { "validator": "^[A-Za-z0-9._\\-/:\\\\]+$" },
+            "-p",
+            { "validator": "^\\d{1,5}$" },
+            { "validator": "^[A-Za-z0-9._\\-]+@[A-Za-z0-9._\\-]+$" }
+          ],
+          "sidecar": false
+        }
+      ]
+    },
+    "shell:allow-kill"
+  ]
+}

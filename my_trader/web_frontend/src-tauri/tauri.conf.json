@@ -1,0 +1,75 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "极智AI量化交易终端",
+  "version": "1.0.25",
+  "identifier": "com.xtquant.trader.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm run dev",
+    "beforeBuildCommand": "pnpm run build",
+    "devUrl": "http://localhost:1420",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "极智AI量化交易终端",
+        "width": 1600,
+        "height": 1000,
+        "minWidth": 1200,
+        "minHeight": 720,
+        "decorations": false,
+        "resizable": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' ws://localhost:* ws://127.0.0.1:* http://localhost:* http://127.0.0.1:* https://*.sentry.io https://*.ingest.sentry.io; font-src 'self' data:; worker-src 'self' blob:",
+      "devCsp": "default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' ws://localhost:* ws://127.0.0.1:* http://localhost:* http://127.0.0.1:* https://*.sentry.io https://*.ingest.sentry.io; font-src 'self' data:; worker-src 'self' blob:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "msi",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "category": "Finance",
+    "shortDescription": "极智AI量化交易终端（MiniQMT 单通道）",
+    "longDescription": "极智AI量化交易终端：基于 NautilusTrader + 迅投 MiniQMT/xtquant 的桌面量化交易终端。自动探测本机 MiniQMT 安装，一键启动行情+交易+监控。",
+    "licenseFile": "../../LICENSE",
+    "resources": [
+      "resources/app/my_trader_pkg/**/*.py",
+      "resources/app/my_trader_pkg/**/*.json",
+      "resources/app/web_monitor/**/*.py",
+      "resources/app/start_web.py",
+      "resources/app/pyproject.toml",
+      "resources/app/configs/**/*",
+      "resources/app/docs/安装与使用指南.md",
+      "resources/app/strategies/**/*.py",
+      "resources/app/my_trader/**/*",
+      "resources/app/scripts/*",
+      "resources/app/LICENSE",
+      "resources/.python-embedded/**/*"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "skip"
+      },
+      "wix": {
+        "language": "zh-CN",
+        "template": "wix/main.wxs",
+        "upgradeCode": "b6e1c4a8-2f5d-4a91-8c3e-7d0f1a2b3c4d"
+      }
+    }
+  },
+  "plugins": {
+    "shell": {
+      "open": true
+    }
+  }
+}

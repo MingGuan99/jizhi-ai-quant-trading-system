@@ -1,0 +1,60 @@
+{
+  "app": {
+    "title": "Trader Desktop",
+    "loading": "Loading…",
+    "noData": "No data"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "quotes": "Quotes",
+    "positions": "Positions",
+    "orders": "Orders",
+    "trades": "Trades",
+    "strategies": "Strategies",
+    "alerts": "Alerts",
+    "audit": "Audit",
+    "diagnostics": "Diagnostics",
+    "classic": "Classic Terminal",
+    "scanner": "Scanner",
+    "heatmap": "Heatmap",
+    "risk": "Risk",
+    "performance": "Performance",
+    "algo": "Algo Orders",
+    "backtest": "Backtest",
+    "news": "News",
+    "tca": "TCA",
+    "compare": "Compare",
+    "workspace": "Workspace",
+    "timeSales": "Time & Sales",
+    "domLadder": "DOM Ladder"
+  },
+  "action": {
+    "buy": "Buy",
+    "sell": "Sell",
+    "cancel": "Cancel",
+    "modify": "Modify",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "submit": "Submit",
+    "start": "Start",
+    "stop": "Stop",
+    "pause": "Pause",
+    "resume": "Resume",
+    "export": "Export",
+    "refresh": "Refresh",
+    "search": "Search",
+    "emergencyStop": "Emergency Stop"
+  },
+  "field": {
+    "price": "Price",
+    "quantity": "Quantity",
+    "side": "Side",
+    "type": "Type",
+    "status": "Status",
+    "symbol": "Symbol",
+    "name": "Name",
+    "pnl": "PnL",
+    "time": "Time"
+  }
+}

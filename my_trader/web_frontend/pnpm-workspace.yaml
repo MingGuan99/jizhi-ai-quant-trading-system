@@ -1,0 +1,61 @@
+# pnpm 11.5+ 以 allowBuilds（map，true/false）取代旧 onlyBuiltDependencies。
+# 未显式放行的依赖会整体跳过 postinstall：esbuild（vite 依赖）装不出可执行
+# 二进制，vite/tauri build 必然失败 —— 全新环境（用户/CI）装依赖即崩。
+# 注意：原仓库该键的值是占位符 "set this to true or false"（pnpm 自动改写
+# 遗留 onlyBuiltDependencies 的产物），非合法布尔值，此处已人工修正。
+allowBuilds:
+  'esbuild':  true
+
+# overrides 自 package.json pnpm.overrides 迁移 (2026-08-16):
+# pnpm v11 在存在 pnpm-workspace.yaml 时不读 package.json 的 pnpm 字段,
+# 该块自 #3372 引入以来从未生效 (lock 无 overrides 快照、uuid 仍锁 8.3.2/9.0.1)
+# —— 迁至 pnpm v10+ 官方位置后首次真正落地。
+overrides:
+  # unzipper 0.10.14 命中 GHSA-2756-j7rr-9464 / CVE-2026-59972（CVSS 8.1，Zip Slip
+  # 兄弟前缀绕过；OSV 区间 fixed=0.12.4，npm 最新 0.12.5）—— osv-scanner 2026-12-08 轮报出。
+  # exceljs@4.4.0 声明 ^0.10.11，故用 override 抬到 0.12 线（读取流 Parse API 保留）；
+  # 前端只用写入 API，本仓运行期本就不加载它，升级属顺带清零。
+  'unzipper':  ^0.12.5
+  'vitest':  ^3.2.6
+  'vite':  ^6.4.5
+  '@babel/core':  ^7.29.1
+  '@babel/plugin-transform-modules-systemjs':  ^7.29.0
+  # ws 8.21.x 命中 GHSA-37g9-w4hg-h9qr / CVE-2026-140009（CVSS 7.5，对端持续
+  # Ping 而本端停止读取时自动 pong 无界缓冲致 OOM）—— osv-scanner 2026-12-04 轮报出。
+  # 修复版 8.23.0；同时 7.x 线（lighthouse 13.4.1 声明 ws ^7，锁内 7.5.13）修复版
+  # 7.5.14，用父作用域选择器分别上抬，避免跨大版本。
+  'ws@^8':  ^8.23.0
+  'ws@^7':  ^7.5.14
+  # brace-expansion 1.1.18 / 2.1.4 / 5.0.9 各命中 2 条高危 (CVSS 7.5, 括号嵌套解析
+  # 无界递归致栈耗尽 DoS): GHSA-6j4f-fj2g-mc7p (CVE-2026-102276, 修复版 1.1.19 /
+  # 2.1.5 / 5.0.10) 与 GHSA-qhr7-859c-m2p7 (CVE-2026-102278, 修复版 1.1.20 / 2.1.6
+  # / 5.0.11); 另有 GHSA-q2hr-2g5m-vwhr (CVE-2026-102277, CVSS 5.3, 修复版 1.1.21 /
+  # 2.1.7 / 5.0.12)。取三份公告修复版的并集下界 (= 当前 npm 最新版) 一并清零
+  # (只提到 1.1.19/2.1.5/5.0.10 仍留 3 条高危)。锁内仅 minimatch 3.1.5 / 5.1.9 /
+  # 9.0.9 / 10.2.5 消费, 补丁级升级零风险。
+  'minimatch@^3>brace-expansion':  ^1.1.21
+  'minimatch@^5>brace-expansion':  ^2.1.7
+  'minimatch@^9>brace-expansion':  ^2.1.7
+  'minimatch@^10>brace-expansion':  ^5.0.12
+  # fast-uri 3.1.5 命中 4 条高危 (CVSS 7.5, CWE-177 百分号编码 scheme 归一化
+  # 致 host 混淆; 修复版 3.1.6) —— osv-scanner 2026-09-14 轮报出。
+  'fast-uri':  ^3.1.6
+  # browserslist 4.28.2 命中 2 条高危 (CVSS 7.5: 未受信 browserslist-stats.json
+  # 原型写入/未捕获崩溃 + 查询缓存无界增长 OOM; 修复版 4.28.7)。构建期工具,
+  # 升级同比低风险。
+  'browserslist':  ^4.28.7
+  'nanoid@^3':  ^3.3.17
+  'postcss@^8':  ^8.5.23
+  'uuid':  ^11.1.1
+  # cross-spawn 7.0.6 命中 GHSA-ghv9-86vm-4v8m / CVE-2026-137199（CVSS 9.2，
+  # 修复版 7.1.0 起）—— osv-scanner 2026-12-01 轮报出。补丁级升到 7.1.2。
+  'cross-spawn':  ^7.1.2
+  # zod 4.4.3 命中高危 GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404, CVSS 8.2, 超大约束
+  # 集合校验内存耗尽 DoS; 修复版 4.6.6) —— osv-scanner 2026-10-24 R9 轮报出。
+  # 锁内 zod 有两份: 3.25.76(chromium-bidi@17 钉 ^3.24.1, puppeteer-core 开发链,
+  # 抬 4 会破其声明范围) 与 4.4.3(eslint-plugin-react-hooks, 声明 ^3.25.0 || ^4.0.0,
+  # 接受 4.6.6)。用「父作用域」选择器只命中 eslint-plugin-react-hooks 名下的 zod;
+  # ⚠ 不可用「zod@<范围>」裸选择器 —— pnpm 按解析后版本(3.25.76 ∈ ^3.25)匹配,
+  #   会连带把 chromium-bidi 的 ^3 线抬到 4.x(实测 2026-10-24, 已回退)。
+  # chromium-bidi 的 zod 3.25.76 留专项裁决(见 PR 描述)。
+  'eslint-plugin-react-hooks@^7.1.1>zod':  ^4.6.6
