@@ -10,9 +10,11 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -172,14 +174,50 @@ def main() -> int:
     run([pnpm, "--version"])
     run([cargo, "--version"])
     run([pnpm, "install", "--frozen-lockfile"], cwd=FRONTEND)
-    run([pnpm, "run", "build:tauri"], cwd=FRONTEND)
-
+    build_started = time.time()
+    result = subprocess.run(
+        [pnpm, "run", "build:tauri"],
+        cwd=FRONTEND,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    print(result.stdout, flush=True)
+    known_light_wrapper_failure = (
+        result.returncode != 0
+        and "failed to run" in result.stdout
+        and "light.exe" in result.stdout
+    )
+    controlled_light_collection = False
+    target_name = ""
     msis = sorted((TAURI / "target" / "release" / "bundle" / "msi").glob("*.msi"))
-    if len(msis) != 1:
-        raise SystemExit(f"预期恰好一个 MSI，实际: {msis}")
-    msi = msis[0]
-    if f"_{version}_" not in msi.name:
-        raise SystemExit(f"MSI 名称未体现版本 {version}: {msi.name}")
+    if result.returncode == 0:
+        if len(msis) != 1:
+            raise SystemExit(f"预期恰好一个 MSI，实际: {msis}")
+        msi = msis[0]
+        target_name = msi.name
+    elif known_light_wrapper_failure:
+        # Tauri 的 light 包装器在本机已写出有效 MSI 后仍可能返回非零。
+        # 只接受同次构建的官方 light 产物，并保留这份非零包装退出码在清单中。
+        msi = TAURI / "target" / "release" / "wix" / "x64" / "output.msi"
+        wixpdb = msi.with_suffix(".wixpdb")
+        if not msi.is_file() or not wixpdb.is_file():
+            raise SystemExit("light 包装失败后没有发现 output.msi / output.wixpdb")
+        if msi.stat().st_mtime < build_started - 2 or wixpdb.stat().st_mtime < build_started - 2:
+            raise SystemExit("output.msi 或 output.wixpdb 不是本次构建新产物")
+        matched = re.search(r"Running light to produce (.+?\.msi)", result.stdout)
+        if matched:
+            target_name = Path(matched.group(1).strip().strip('"')).name
+        else:
+            target_name = f"{tauri['productName']}_{version}_x64_zh-CN.msi"
+        controlled_light_collection = True
+    else:
+        raise SystemExit(f"build:tauri 失败，退出码 {result.returncode}")
+
+    if f"_{version}_" not in target_name:
+        raise SystemExit(f"MSI 名称未体现版本 {version}: {target_name}")
 
     run([cargo, "build", "--release", "--locked", "--manifest-path", str(BOOTSTRAP / "Cargo.toml")])
     boot = BOOTSTRAP / "target" / "release" / "xtquant-setup-bootstrap.exe"
@@ -188,9 +226,9 @@ def main() -> int:
 
     args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=True)
-    out_msi = args.output / msi.name
+    out_msi = args.output / target_name
     shutil.copy2(msi, out_msi)
-    setup_name = msi.stem.removesuffix("_zh-CN") + "-Setup.exe"
+    setup_name = Path(target_name).stem.removesuffix("_zh-CN") + "-Setup.exe"
     out_setup = args.output / setup_name
     shutil.copy2(boot, out_setup)
 
@@ -214,6 +252,10 @@ def main() -> int:
         },
         "signature": "unsigned",
         "credentials": "first-run per-machine random admin password; no packaged default credential",
+        "build_notes": {
+            "tauri_wrapper_exit_code": result.returncode,
+            "controlled_light_collection": controlled_light_collection,
+        },
         "artifacts": artifacts,
     }
     (args.output / "public_release_manifest.json").write_text(
