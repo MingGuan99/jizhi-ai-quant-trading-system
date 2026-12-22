@@ -73,6 +73,7 @@ def copy_public_sources(embedded_python: Path, commit: str, version: str) -> Non
         src,
         dst,
         ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+        dirs_exist_ok=True,
     )
     copy(MY_TRADER / "my_trader_pkg", APP_STAGE / "my_trader_pkg")
     copy(MY_TRADER / "web_monitor", APP_STAGE / "web_monitor")
