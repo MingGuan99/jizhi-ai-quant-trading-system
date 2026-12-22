@@ -5,6 +5,19 @@
 > 当前 Windows 公开预览版为 **0.1.0**。它默认只启动本地 Web 监控/研究界面，不启动 HFT Engine，不探测或连接券商，不注册 Windows 计划任务，也不自动下单。
 > 除 `my_trader/strategies/nt_examples/` 中注明的 NautilusTrader 官方示例外，本仓库不包含本项目生产策略实现、自动化测试、测试夹具或测试基建，也不包含既有审计报告、审计归档、验证记录和收据。请勿把公开预览版用于真实资金交易。
 
+## 下载与安装
+
+**安装包不在源码文件列表中**，而位于 GitHub Releases 页面的 **Assets** 区域。请打开 [Releases → v0.1.0 → Assets](https://github.com/MingGuan99/jizhi-ai-quant-trading-system/releases/tag/v0.1.0)。
+
+当前 Windows 公开预览版直接下载：
+
+- **[MSI 完整安装包（推荐新用户，约 431 MB）](https://github.com/MingGuan99/jizhi-ai-quant-trading-system/releases/download/v0.1.0/jizhi-quant-public_0.1.0_windows-x64.msi)**：下载后直接双击安装。
+- **[Setup.exe 引导器（约 324 KB）](https://github.com/MingGuan99/jizhi-ai-quant-trading-system/releases/download/v0.1.0/jizhi-quant-public_0.1.0_windows-x64-setup.exe)**：**不能单独安装**。如需安装前预检，请把 MSI 和 Setup.exe **下载到同一目录**，再运行 `Setup.exe`；它不会自动联网下载 MSI，同目录没有 MSI 会报错退出。
+
+![Release 资产列表：第一项是 Setup.exe 引导器，第二项是 MSI 完整安装包](docs/images/release-assets-install-guide.png)
+
+两条路径最终都调用同一个 MSI 安装，安装内容相同。`Source code (zip)` / `Source code (tar.gz)` 是 GitHub 自动生成的源码归档，不是安装包。SHA-256 与更多说明见 [v0.1.0 Release 页面](https://github.com/MingGuan99/jizhi-ai-quant-trading-system/releases/tag/v0.1.0)。
+
 ## 软件特色：股票池工作台
 
 ![股票池工作台：退潮 09:30:03 初级池，多池视图、成分表与个股依据详情](docs/images/stock-pool-feature.webp)
