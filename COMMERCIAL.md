@@ -1,6 +1,6 @@
 # 商业授权说明
 
-本仓库源码采用 **PolyForm Noncommercial License 1.0.0**。该许可证只授予非商业用途，商业用途不在许可范围内。
+除 `my_trader/strategies/nt_examples/` 中标注来源的 NautilusTrader 官方示例（按 `LGPL-3.0-only` 提供）外，本仓库源码采用 **PolyForm Noncommercial License 1.0.0**。该许可证只授予非商业用途，商业用途不在许可范围内。
 
 如需将本仓库源码或其衍生作品用于商业用途，必须事先取得版权所有者的单独书面授权。商业用途的具体范围以适用许可证原文、适用法律及双方签署的书面商业许可协议为准。
 

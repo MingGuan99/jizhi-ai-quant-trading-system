@@ -1,0 +1,99 @@
+from decimal import Decimal
+
+from nautilus_trader.common import LogColor
+from nautilus_trader.config import StrategyConfig
+from nautilus_trader.model import QuoteTick
+from nautilus_trader.model import OrderSide
+from nautilus_trader.model import OrderFilled
+from nautilus_trader.model import InstrumentId
+from nautilus_trader.trading import Strategy
+from typing import Any
+from dataclasses import dataclass
+
+# *** THIS IS A TEST STRATEGY ***
+# *** Source: nautilus_trader/examples/strategies/simpler_quoter.py ***
+
+
+@dataclass
+class SimpleQuoterStrategyConfig(StrategyConfig):
+    instrument_id: InstrumentId
+    order_qty: Decimal = Decimal(1)
+    tob_offset_ticks: int = 0
+    log_data: bool = False
+
+
+class SimpleQuoterStrategy(Strategy):
+    def __init__(self, config: SimpleQuoterStrategyConfig) -> None:
+        super().__init__(config)
+        self.instrument: Any = None
+        self._tick_size = Decimal(0)
+        self._price_offset = Decimal(0)
+        self._order_qty: Any = None
+        self._bid_order: Any = None
+        self._ask_order: Any = None
+
+    def on_start(self) -> None:
+        self.instrument = self.cache.instrument(self.config.instrument_id)
+        if self.instrument is None:
+            self.log.error(f"Could not find instrument for {self.config.instrument_id}")
+            self.stop()
+            return
+
+        self._tick_size = self.instrument.price_increment.as_decimal()
+        offset_ticks = max(self.config.tob_offset_ticks, 0)
+        self._price_offset = self._tick_size * offset_ticks
+        self._order_qty = self.instrument.make_qty(self.config.order_qty)
+
+        self.subscribe_quotes(self.config.instrument_id)
+
+    def on_quote_tick(self, quote: QuoteTick) -> None:
+        if self.instrument is None:
+            self.log.error(f"Could not find instrument for {self.config.instrument_id}")
+            self.stop()
+            return
+
+        if self.config.log_data:
+            self.log.info(repr(quote), LogColor.CYAN)
+
+        if self._bid_order and self._bid_order.is_closed:
+            self._bid_order = None
+        if self._ask_order and self._ask_order.is_closed:
+            self._ask_order = None
+
+        bid_price = quote.bid_price.as_decimal() - self._price_offset
+        ask_price = quote.ask_price.as_decimal() + self._price_offset
+
+        if self._bid_order is None:
+            price = self.instrument.make_price(bid_price)
+            order = self.order_factory.limit(
+                instrument_id=self.config.instrument_id,
+                order_side=OrderSide.BUY,
+                price=price,
+                quantity=self._order_qty,
+            )
+            self._bid_order = order
+            self.submit_order(order)
+
+        if self._ask_order is None:
+            price = self.instrument.make_price(ask_price)
+            order = self.order_factory.limit(
+                instrument_id=self.config.instrument_id,
+                order_side=OrderSide.SELL,
+                price=price,
+                quantity=self._order_qty,
+            )
+            self._ask_order = order
+            self.submit_order(order)
+
+    def on_event(self: Any, event: Any) -> None:
+        if isinstance(event, OrderFilled):
+            if self._bid_order and event.client_order_id == self._bid_order.client_order_id:
+                self._bid_order = None
+            elif self._ask_order and event.client_order_id == self._ask_order.client_order_id:
+                self._ask_order = None
+
+    def on_stop(self) -> None:
+        self.cancel_all_orders(self.config.instrument_id)
+        self.close_all_positions(self.config.instrument_id)
+        self._bid_order = None
+        self._ask_order = None

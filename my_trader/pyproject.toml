@@ -138,5 +138,5 @@ include-package-data = true
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["my_trader_pkg*", "web_monitor*", "qmt_bridge*", "indicators*"]
+include = ["my_trader_pkg*", "web_monitor*", "qmt_bridge*", "indicators*", "strategies*"]
 exclude = ["tests*", "scripts*", "docs*", "reports*"]

@@ -3,7 +3,7 @@
 基于 NautilusTrader 2.0.0rc8 的 A 股量化交易系统公开源码快照，覆盖交易引擎、执行与风控、回测支撑、Web Monitor、React/Tauri 桌面端，以及投研、股票池和 AI 工具模块。
 
 > **这是首批 source-available 源码快照，不是完整的可运行发行版。**
-> 它不包含生产策略库、自动化测试、测试夹具或测试基建，也不包含既有审计报告、审计归档、验证记录和收据。代码仍处于整理和可运行性收口阶段，请勿未经审阅直接用于实盘或投入资金。
+> 除 `my_trader/strategies/nt_examples/` 中注明的 NautilusTrader 官方示例外，它不包含本项目生产策略实现、自动化测试、测试夹具或测试基建，也不包含既有审计报告、审计归档、验证记录和收据。代码仍处于整理和可运行性收口阶段，请勿未经审阅直接用于实盘或投入资金。
 
 ## 首版范围
 
@@ -12,6 +12,7 @@
 | `my_trader/my_trader_pkg/` | 交易引擎、执行、风控、适配器、股票池、投研、AI 与知识模块等 |
 | `my_trader/web_monitor/` | FastAPI 监控后端与 API |
 | `my_trader/web_frontend/` | React + Vite 前端与 Tauri 2 桌面壳（非测试源码） |
+| `my_trader/strategies/nt_examples/` | NautilusTrader 官方示例策略的适配版（LGPL-3.0-only，非本项目生产策略） |
 | `my_trader/qmt_bridge/` | QMT 端桥接脚本 |
 | `my_trader/indicators/` | 指标入口 |
 | `my_trader/start_web.py` | Web 启动入口 |
@@ -19,7 +20,7 @@
 
 未纳入首版的内容包括：
 
-- 生产策略库（`my_trader/strategies/`）、自动化测试、测试夹具及测试基建（保留了少量手动诊断/基准脚本）；
+- 本项目生产策略库（除 NautilusTrader 官方示例外）、自动化测试、测试夹具及测试基建（保留了少量手动诊断/基准脚本）；
 - 历史审计报告、审计归档、评审记录、门禁/覆盖率/回测验收结果；
 - 内部协作规则、AI 提示词与本地状态文件；
 - 内部脚本、生产配置、账户信息、交易数据、日志、发行包和缓存；
@@ -46,6 +47,7 @@
 - 许可证范围内允许非商业用途。
 - **禁止商业用途；商业用途必须事先取得版权所有者的单独书面授权。** 详见 `COMMERCIAL.md`。
 - 该许可证并非 OSI 认可的开源许可证，因此本仓库应称为“公开源码 / source-available”，不能称为标准意义上的开源软件。
+- 例外：`my_trader/strategies/nt_examples/` 中带 `Source:` 标注的 NautilusTrader 官方示例按 `LGPL-3.0-only` 提供，不适用本项目 PolyForm 非商业许可；详见该目录的 `README.md` 与许可证副本。
 - 第三方组件仍遵循各自的上游许可证，详见 `THIRD_PARTY_NOTICES.md`。
 
 ## 安全与风险
