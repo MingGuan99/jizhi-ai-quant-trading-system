@@ -327,7 +327,7 @@ async def _account_locked_handler(_request: Request, exc: AccountLockedError) ->
             "detail": {
                 "message": (
                     f"账号已锁定，请在 {minutes} 分 {seconds} 秒后重试；"
-                    "连续失败会累加锁定，请先用随包《登录凭证.txt》核对本版密码"
+                    "连续失败会累加锁定，请先核对管理员密码；首启密码与恢复步骤见安装与使用指南"
                 ),
                 "lockout_remaining_sec": remaining,
             }
