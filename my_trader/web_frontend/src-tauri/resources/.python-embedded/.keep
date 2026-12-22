@@ -1,4 +1,0 @@
-# 嵌入式 Python 运行时占位（构建产物不提交）。
-# 真实内容由 scripts/build_release.bat → scripts/embed_python.ps1 生成，
-# 并复制到本目录供 Tauri bundle.resources 打包进 NSIS 安装包。
-# 本 .keep 保证干净检出下 tauri-build 的 glob 校验（GlobPathNotFound）不失败。

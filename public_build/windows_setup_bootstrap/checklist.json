@@ -1,0 +1,43 @@
+{
+  "product": "极智AI量化交易终端（公开源码版）",
+  "setup_exe_suffix": "_x64-Setup.exe",
+  "msi_glob": "*.msi",
+  "app_process": "xtquant-trader-desktop.exe",
+  "min_disk_free_mb": 2048,
+  "webview2_client_id": "{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}",
+  "upgrade_code": "{755BAA9E-8B55-422B-8F33-94AAB70C13FC}",
+  "checks": [
+    {
+      "id": "arch_x64",
+      "severity": "fail"
+    },
+    {
+      "id": "webview2",
+      "severity": "fail"
+    },
+    {
+      "id": "app_not_running",
+      "severity": "fail"
+    },
+    {
+      "id": "disk_free_mb",
+      "severity": "fail"
+    },
+    {
+      "id": "existing_upgrade_code",
+      "severity": "fail"
+    },
+    {
+      "id": "miniqmt",
+      "severity": "warn"
+    },
+    {
+      "id": "node_runtime",
+      "severity": "warn"
+    },
+    {
+      "id": "defender",
+      "severity": "warn"
+    }
+  ]
+}

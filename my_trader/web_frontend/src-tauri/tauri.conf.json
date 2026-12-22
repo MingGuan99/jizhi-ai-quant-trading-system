@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "极智AI量化交易终端",
-  "version": "1.0.25",
-  "identifier": "com.xtquant.trader.desktop",
+  "productName": "极智AI量化交易终端（公开源码版）",
+  "version": "0.1.0",
+  "identifier": "com.mingguan99.jizhi.sourceavailable",
   "build": {
     "beforeDevCommand": "pnpm run dev",
     "beforeBuildCommand": "pnpm run build",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "极智AI量化交易终端",
+        "title": "极智AI量化交易终端（公开源码版）",
         "width": 1600,
         "height": 1000,
         "minWidth": 1200,
@@ -39,8 +39,8 @@
       "icons/icon.ico"
     ],
     "category": "Finance",
-    "shortDescription": "极智AI量化交易终端（MiniQMT 单通道）",
-    "longDescription": "极智AI量化交易终端：基于 NautilusTrader + 迅投 MiniQMT/xtquant 的桌面量化交易终端。自动探测本机 MiniQMT 安装，一键启动行情+交易+监控。",
+    "shortDescription": "极智AI量化交易终端（公开源码版）",
+    "longDescription": "从公开源码构建的本地监控/研究预览版，不包含生产策略、券商连接或自动交易。",
     "licenseFile": "../../LICENSE",
     "resources": [
       "resources/app/my_trader_pkg/**/*.py",
@@ -48,12 +48,17 @@
       "resources/app/web_monitor/**/*.py",
       "resources/app/start_web.py",
       "resources/app/pyproject.toml",
-      "resources/app/configs/**/*",
       "resources/app/docs/安装与使用指南.md",
       "resources/app/strategies/**/*.py",
-      "resources/app/my_trader/**/*",
+      "resources/app/strategies/nt_examples/README.md",
+      "resources/app/strategies/nt_examples/LICENSE-LGPL-3.0-only.txt",
       "resources/app/scripts/*",
+      "resources/app/SECURITY.md",
       "resources/app/LICENSE",
+      "resources/app/COMMERCIAL.md",
+      "resources/app/THIRD_PARTY_NOTICES.md",
+      "resources/app/NOTICE",
+      "resources/app/README.md",
       "resources/.python-embedded/**/*"
     ],
     "windows": {
@@ -63,7 +68,7 @@
       "wix": {
         "language": "zh-CN",
         "template": "wix/main.wxs",
-        "upgradeCode": "b6e1c4a8-2f5d-4a91-8c3e-7d0f1a2b3c4d"
+        "upgradeCode": "755baa9e-8b55-422b-8f33-94aab70c13fc"
       }
     }
   },
