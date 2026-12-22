@@ -72,7 +72,7 @@ logger = logging.getLogger(__name__)
 
 #: 用户可写状态根目录名（与既有 ``%LOCALAPPDATA%\\hx-terminal`` 凭证落点同源，
 #: 见 ``run_xtquant_launcher._terminal_config_dir`` 的历史结论）。
-STATE_DIR_NAME = "hx-terminal"
+STATE_DIR_NAME = "jizhi-ai-quant-public"
 
 #: ``LOCALAPPDATA`` 缺失时的回退环境变量（服务账户/精简环境可能没有前者）。
 _FALLBACK_ENV = "USERPROFILE"

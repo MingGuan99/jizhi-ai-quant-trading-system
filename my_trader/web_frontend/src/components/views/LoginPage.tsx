@@ -31,10 +31,8 @@ interface Props {
 }
 
 // 首启登录信息落点权威 = `my_trader_pkg/_terminal_bootstrap.py::_write_first_run_hint` /
-// `_load_or_create_web_credentials`：桌面版登录密码**随安装包预设**（2026-10-01 裁决：
-// 出包脚本生成、交付方转发给客户）。配置根**不是写死的用户目录**：安装切换会经
-// `MT_TASK_STATE_ROOT` 改道（2026-12-02 1.0.76 现场本机即改道），故本页不猜目录，
-// 只给「真实路径由启动日志/首启登录信息.txt 打印」与两种机器状态的恢复分支。
+// `_load_or_create_web_credentials`：公开源码版在本机首次启动时生成随机密码，
+// 并把实际配置根和首启登录信息文件路径打印到启动日志。
 const FIRST_RUN_HINT = firstRunHintCopy()
 
 // 任务 #14：「记住用户名和密码」。勾选并登录成功后以混淆格式落盘，下次打开
@@ -50,9 +48,8 @@ export function LoginPage({ onLoginSuccess }: Props) {
   const [username, setUsername] = useState(() => localStorage.getItem('hx_username') ?? '')
   const [password, setPassword] = useState('')
   const [rememberMe, setRememberMe] = useState(false)
-  // 2026-12-02：密码是否由「记住密码」自动回填。每次出包都会生成**新的随机预设密码**，
-  // 自动回填的旧密码必然 401；此时要显式提示版本预设已更换，并清掉本机存的旧凭证，
-  // 否则客户会反复试错直到账号被锁（现场已发生）。
+  // 密码是否由「记住密码」自动回填。回填值可能与本机首启随机密码不一致；
+  // 登录失败时提示用户查看首启登录信息并清理旧的记住凭据。
   const rememberedPrefillRef = useRef(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -217,13 +214,10 @@ export function LoginPage({ onLoginSuccess }: Props) {
               detail = j.detail.replace(/[\x00-\x1f\x7f]/g, '').slice(0, 200)
             }
           } catch { devNoop('LoginPage:jsonParse') }
-          // 2026-12-02 现场：每次出包都会生成**新的随机预设密码**，而「记住密码」会把
-          // 上一版的旧密码自动回填，用户看到的就是「密码明明对却进不去」，并反复试错
-          // 直到账号被锁。故：本次失败若用的是自动回填的旧凭证 ⇒ 明示版本预设已更换，
-          // 并清掉本机保存的旧密码（下次不再回填）。
+          // 公开源码版的本机随机密码可能已变化；记住密码若回填旧值，明确提示并清理。
           if (rememberedPrefillRef.current) {
             detail =
-              '本机保存的旧密码已失效：每版安装包都会重新生成预设密码，请用随包《登录凭证.txt》里的这组密码。' +
+              '本机保存的旧密码已失效，请手动输入当前密码；如仍处于首启状态，请查看配置根下的「首启登录信息.txt」。' +
               '（已清除本机记住的旧密码，请手动输入新版密码）'
             rememberedPrefillRef.current = false
             setRememberMe(false)
@@ -420,9 +414,8 @@ export function LoginPage({ onLoginSuccess }: Props) {
                 {error}
               </div>
             )}
-            {/* 首启登录引导（2026-10-01 客户实录 + 同日裁决）：**密码随包预设**、
-                由交付方提供 —— 只发 Setup.exe 时客户到登录页无从得知，只能来问。
-                主行对**所有部署形态**成立；路径行只对桌面版（官方用户面）有意义，故显式标注。 */}
+            {/* 首启登录引导：公开源码版的随机密码在本机首次启动时生成，
+                路径由启动日志和配置根下的首启登录信息文件提供。 */}
             <div
               data-testid="first-run-hint"
               className="rounded border border-border/60 bg-muted/40 px-3 py-2 text-[11px] leading-5 text-muted-foreground"

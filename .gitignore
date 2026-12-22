@@ -17,6 +17,11 @@ my_trader/web_frontend/coverage/
 my_trader/web_frontend/test-results/
 my_trader/web_frontend/playwright-report/
 my_trader/web_frontend/storybook-static/
+my_trader/web_frontend/src-tauri/resources/app/
+my_trader/web_frontend/src-tauri/resources/.python-embedded/
+my_trader/web_frontend/src-tauri/gen/
+public_build/output/
+public_build/work/
 
 # Rust / build products
 target/

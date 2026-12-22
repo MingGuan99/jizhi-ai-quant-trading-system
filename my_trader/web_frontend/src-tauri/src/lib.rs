@@ -37,6 +37,20 @@ fn hidden_command(program: impl AsRef<std::ffi::OsStr>) -> std::process::Command
     command
 }
 
+/// 公开源码版的独立运行状态根。
+///
+/// 不读取内部版默认的 `%LOCALAPPDATA%\hx-terminal`：独立构建应使用自己的
+/// 首启凭据、auth_state、锁和日志目录。显式设置 `MT_TASK_STATE_ROOT` 时仍优先采用。
+fn public_state_root() -> std::path::PathBuf {
+    if let Some(value) = std::env::var_os("MT_TASK_STATE_ROOT") {
+        return std::path::PathBuf::from(value);
+    }
+    let base = std::env::var_os("LOCALAPPDATA")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(std::env::temp_dir);
+    base.join("jizhi-ai-quant-public")
+}
+
 /// 判断现有窗口 URL 是否已指向目标（仅比 path + query，忽略 origin）。
 fn window_already_at(current: &str, target: &str) -> bool {
     if target.is_empty() || current == target {
@@ -980,8 +994,8 @@ async fn wait_until_backend_ready(host: &str, port: u16, timeout: std::time::Dur
     false
 }
 
-/// 启动后端服务 (Web Monitor + HFT Engine)。
-/// 通过 Python launcher 脚本统一拉起。
+/// 启动后端服务。公开源码版通过 Python launcher 以 `--web-only` 拉起 Web Monitor，
+/// 不探测 QMT、不启动交易引擎、不注册计划任务。
 #[tauri::command]
 async fn start_backend(
     app: AppHandle,
@@ -1065,6 +1079,7 @@ async fn start_backend(
 
     let mut args = vec![
         launcher,
+        "--web-only".to_string(),
         "--symbols".to_string(),
         symbols_arg,
         "--web-port".to_string(),
@@ -1143,6 +1158,7 @@ fn backend_monitor_loop(app: AppHandle, python: String, args: Vec<String>, my_ge
         // `__pycache__`。此处置位后随进程树继承，连它派生的四个子进程一并覆盖。
         let uptime_stable = match hidden_command(&python)
             .args(&args)
+            .env("MT_TASK_STATE_ROOT", public_state_root())
             .env("PYTHONUTF8", "1")
             .env("PYTHONIOENCODING", "utf-8")
             .env("PYTHONDONTWRITEBYTECODE", "1")

@@ -99,7 +99,7 @@ def _state_root() -> Path:
         return terminal_state_root()
     except Exception:
         logger.debug("runtime_paths 不可用，回落用户主目录", exc_info=True)
-        return Path.home() / "hx-terminal"
+        return Path.home() / "jizhi-ai-quant-public"
 
 
 def _asset_path(name: str) -> Path:

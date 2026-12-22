@@ -386,7 +386,7 @@ def _write_first_run_hint(password: str, *, preset: bool = False) -> None:
     source_line = (
         "本密码由**安装包预设**，与交付方提供给你的密码一致。\n"
         if preset
-        else "本密码在**本机随机生成**（源码/开发形态）。\n"
+        else "本密码在**本机随机生成**（公开源码版）。\n"
     )
     try:
         hint.parent.mkdir(parents=True, exist_ok=True)
@@ -399,10 +399,10 @@ def _write_first_run_hint(password: str, *, preset: bool = False) -> None:
             + f"凭证文件: {state_dir / CREDENTIALS_FILE_NAME}\n\n"
             "密码恢复（按本机状态分支）：\n"
             "· 本机未改密：退出终端后删除上面那个凭证文件再启动，"
-            "会重新生成为交付方给你的这组预设密码。\n"
-            f"· 本机已改密：安装包预设密码不生效（P1-27 保护）；要恢复包内预设，"
-            f"退出终端后删除 {state_dir / AUTH_STATE_FILE_NAME} 再启动。"
-            "删除后已登录会话失效，需要重新登录。\n"
+            "会重新生成本机随机密码。\n"
+            f"· 本机已改密：请使用修改后的密码；要重置首启状态，"
+            f"退出终端后删除 {state_dir / AUTH_STATE_FILE_NAME} 再启动，"
+            "会重新生成本机随机密码（已登录会话会失效，需要重新登录）。\n"
             "请把上面的密码记入你的密码管理器，然后删除本文件。\n",
             encoding="utf-8",
         )

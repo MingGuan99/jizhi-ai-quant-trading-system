@@ -1,0 +1,13 @@
+[package]
+name = "xtquant-setup-bootstrap"
+version = "0.1.0"
+edition = "2021"
+description = "WiX MSI 外层引导：依赖预检后调用 msiexec"
+publish = false
+rust-version = "1.88"
+
+[[bin]]
+name = "xtquant-setup-bootstrap"
+path = "src/main.rs"
+
+[dependencies]

@@ -1,7 +1,7 @@
 {
   "name": "jizhi-ai-quant-terminal",
   "private": true,
-  "version": "1.0.25",
+  "version": "0.1.0",
   "type": "module",
   "engines": {
     "node": ">=26.13.1 <27"
@@ -93,5 +93,6 @@
     "vitest": "^3.2.6",
     "workbox-window": "^7.4.0"
   },
-  "license": "PolyForm-Noncommercial-1.0.0"
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "description": "极智AI量化交易终端（公开源码版）"
 }

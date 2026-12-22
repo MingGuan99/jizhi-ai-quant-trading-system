@@ -321,6 +321,7 @@ _PRODUCT_RENAME_MARKERS: tuple[str, ...] = (
     "极智AI量化交易终端",
     "迅投 MiniQMT 量化交易终端",  # ≤1.0.75 历史产品名
     "xtquant-trader-desktop",
+    "jizhi-ai-quant-public",
     "python313.zip",
     "hx-terminal",
     "mynautilustrader",

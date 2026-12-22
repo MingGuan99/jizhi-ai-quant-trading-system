@@ -1,6 +1,6 @@
 [package]
 name = "xtquant-trader-desktop"
-version = "1.0.25"
+version = "0.1.0"
 description = "极智AI量化交易终端 (Tauri v2)"
 license = "PolyForm-Noncommercial-1.0.0"
 edition = "2021"
