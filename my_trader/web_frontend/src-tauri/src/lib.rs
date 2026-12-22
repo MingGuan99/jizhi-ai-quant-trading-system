@@ -39,12 +39,10 @@ fn hidden_command(program: impl AsRef<std::ffi::OsStr>) -> std::process::Command
 
 /// 公开源码版的独立运行状态根。
 ///
-/// 不读取内部版默认的 `%LOCALAPPDATA%\hx-terminal`：独立构建应使用自己的
-/// 首启凭据、auth_state、锁和日志目录。显式设置 `MT_TASK_STATE_ROOT` 时仍优先采用。
+/// 不读取内部版默认的 `%LOCALAPPDATA%\hx-terminal`，也不继承内部版在用户环境中
+/// 持久化的 `MT_TASK_STATE_ROOT`：独立构建应始终使用自己的首启凭据、auth_state、
+/// 锁和日志目录（需要隔离测试时覆盖 `LOCALAPPDATA`）。
 fn public_state_root() -> std::path::PathBuf {
-    if let Some(value) = std::env::var_os("MT_TASK_STATE_ROOT") {
-        return std::path::PathBuf::from(value);
-    }
     let base = std::env::var_os("LOCALAPPDATA")
         .map(std::path::PathBuf::from)
         .unwrap_or_else(std::env::temp_dir);
