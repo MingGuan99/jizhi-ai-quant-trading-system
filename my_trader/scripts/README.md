@@ -1,17 +1,13 @@
 # 公开源码版运行期脚本
 
-本目录只保留公开源码快照启动链实际导入的最小运行期辅助模块。完整内部工具链、开发门禁、审计和批量运维脚本不在公开仓库内。
+本目录包含公开源码版启动、自动任务注册与调度、数据采集、股票池更新、告警和哨兵等运行期脚本，与 `my_trader/configs/scheduled_tasks.toml` 配套。
 
-清单：
+主要入口：
 
-- `project_scheduler.py`
-- `qmt_runtime_probe_v1_2.py`
-- `check_bigqmt_preflight.py`
-- `os_tool_output_codec.py`
-- `git_bin.py`
-- `bootstrap_gate_env.py`
-- `l3_alert.py`
-- `register_common.py`
-- `register_project_scheduler.py`
+- `register_customer_tasks.py`：standard 计划任务总注册器（启动时以 `--if-needed` 调用）；
+- `register_intel_scheduled_tasks.py`、`register_ebb_tasks.py`、`register_eod_reconcile_task.py`、`register_fullmarket_auction_task.py`、`register_consistency_batch_task.py`：任务注册器；
+- `project_scheduler.py`、`project_task_runner.py`、`task_health_sentinel.py`、`batch_output_sentinel.py`：调度、派发与生命周期；
+- `install_batch_guard.py` 等：安装后补跑与运行辅助；
+- 其余文件：启动链与上述任务使用的辅助模块。
 
-公开版桌面构建按普通终端路径启动 Web Monitor 与 HFT Engine，并探测本机 MiniQMT；能否接入行情与券商账户取决于本机 QMT 登录、账户与数据配置。公开包不含内部客户计划任务脚本，运行过程中如功能需要调用未随公开版提供的内部脚本，会按源码现有逻辑跳过或报告不可用。不要把这些最小运行期模块当作完整生产运维套件。
+测试、开发门禁与审计材料不在公开仓库内。公开版启动时会按 `configs/scheduled_tasks.toml` 注册 standard 计划任务；任务名沿用内部版的 `mynautilustrader*`，同一台机器请勿同时启用内部版和公开版的自动任务。

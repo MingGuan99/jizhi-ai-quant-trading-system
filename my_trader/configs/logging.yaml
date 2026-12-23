@@ -1,0 +1,143 @@
+# =============================================================================
+# my_trader 日志配置模板
+#
+# 使用 Python 标准库 logging 的 dictConfig 格式。
+# 设置环境变量 MT_LOG_CONFIG=configs/logging.yaml 启用。
+#
+# I6 异步日志架构：
+#   - 热路径 logger（hx.execution / hx.market_data / hx.daily_loss / hx.adapters）
+#     使用 queue_handler，日志写入由后台 QueueListener 线程完成，不阻塞事件循环。
+#   - 低频 logger（web_monitor / strategies 等）仍使用同步 handler。
+#   - queue_handler 占位符由 logging_setup.py 在运行时替换为真正的 QueueHandler 实例。
+#   - 关机时必须调用 logging_setup.shutdown_logging() 以刷新队列并停止监听线程。
+# =============================================================================
+
+version: 1
+disable_existing_loggers: false
+
+formatters:
+  standard:
+    format: "%(asctime)s [%(levelname)-8s] %(name)s: %(message)s"
+    datefmt: "%Y-%m-%d %H:%M:%S"
+  detailed:
+    # 毫秒走 %(msecs)03d（logging record 属性，跨平台），不要把 %f 放进 datefmt：
+    # Formatter.formatTime 用的是 time.strftime，%f 是 datetime 专属指令，
+    # Windows 的 strftime 直接抛 ValueError: Invalid format string，Linux 则输出垃圾。
+    format: "%(asctime)s.%(msecs)03d [%(levelname)-8s] %(name)s:%(lineno)d %(funcName)s: %(message)s"
+    datefmt: "%Y-%m-%d %H:%M:%S"
+  json:
+    format: '{"ts":"%(asctime)s","level":"%(levelname)s","logger":"%(name)s","file":"%(filename)s:%(lineno)d","msg":"%(message)s"}'
+
+handlers:
+  console:
+    class: logging.StreamHandler
+    formatter: standard
+    stream: ext://sys.stdout
+
+  engine_file:
+    class: logging.handlers.RotatingFileHandler
+    formatter: detailed
+    filename: logs/engine.log
+    maxBytes: 104857600  # 100 MB
+    backupCount: 10
+    encoding: utf-8
+
+  web_file:
+    class: logging.handlers.RotatingFileHandler
+    formatter: detailed
+    filename: logs/web.log
+    maxBytes: 104857600
+    backupCount: 10
+    encoding: utf-8
+
+  audit_file:
+    class: logging.handlers.RotatingFileHandler
+    formatter: json
+    filename: logs/commands.log
+    maxBytes: 104857600
+    backupCount: 30
+    encoding: utf-8
+
+  strategy_file:
+    class: logging.handlers.RotatingFileHandler
+    formatter: detailed
+    filename: logs/strategy.log
+    maxBytes: 52428800  # 50 MB
+    backupCount: 5
+    encoding: utf-8
+
+  # ── 异步队列 handler 占位符 ──
+  # 由 logging_setup.py 在运行时替换为真正的 QueueHandler 实例。
+  # QueueListener 后台线程负责将日志写入 console + engine_file。
+  queue_handler:
+    class: logging.handlers.QueueHandler
+    # queue 由 logging_setup.setup_logging() 注入，此处仅占位
+
+loggers:
+  # ── 热路径组件：使用异步 queue_handler ──
+  hx.execution:
+    level: INFO
+    handlers: [queue_handler]
+    propagate: false
+
+  hx.market_data:
+    level: INFO
+    handlers: [queue_handler]
+    propagate: false
+
+  hx.daily_loss:
+    level: INFO
+    handlers: [queue_handler]
+    propagate: false
+
+  hx.adapters:
+    level: INFO
+    handlers: [queue_handler]
+    propagate: false
+
+  # ── Web 组件（低频，保持同步） ──
+  web_monitor:
+    level: INFO
+    handlers: [console, web_file]
+    propagate: false
+
+  web_monitor.audit:
+    level: INFO
+    handlers: [audit_file]
+    propagate: false
+
+  # ── 策略 ──
+  strategies:
+    level: INFO
+    handlers: [strategy_file]
+    propagate: false
+
+  # ── 第三方库 ──
+  nautilus_trader:
+    level: WARNING
+    handlers: [console]
+    propagate: false
+
+  # uvicorn 启动/绑定/生命周期消息必须进 web.log —— 否则「Web 不在线」时无任何现场。
+  # 2026-09-19 取证：web.log 停在 app:272（import 期），看不到 bind 失败或启动期异常，
+  # 导致「启动后静默死亡」排查只能靠猜（缺口 G1，见
+  # docs/WebMonitor静默死亡修复_SPEC_20260919.md §1.4）。
+  uvicorn:
+    level: INFO
+    handlers: [console, web_file]
+    propagate: false
+
+  # access 日志保持 console-only：每请求一行会灌爆 web.log（该文件当时已 39.8 万行）。
+  uvicorn.access:
+    level: INFO
+    handlers: [console]
+    propagate: false
+
+  fastapi:
+    level: WARNING
+    handlers: [console]
+    propagate: false
+
+root:
+  level: INFO
+  handlers: [console]

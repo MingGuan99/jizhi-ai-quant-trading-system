@@ -1,0 +1,73 @@
+# BigQMT execution profile（实现候选骨架）
+#
+# 文件名与 schema_version 保留历史兼容标识；canonical 域身份以 [profile] 的
+# data_profile/execution_profile 为准，不能把该文件解释为 BigQMT-only 行情 profile。
+# 本文件固定实盘执行走 BigQMT RPC；行情域显式走 MiniQMT miniquote+xtquant，
+# 允许 MiniQMT 与 BigQMT 执行桥共存。受控 manifest 可由 run_bigqmt_launcher.py 编排 Redis、QMT
+# 与 bridge；必须填真实命令、工作目录、载荷路径/SHA 与健康探针，并设置
+# MT_LIVE_TRADING_ALLOW=1。样例占位值保持 BLOCKED，不改变下方占位配置。
+
+schema_version = "bigqmt-only.v1"
+history_mode = "disabled"
+
+[profile]
+edition = "bigqmt_only"
+mode = "live"
+history_mode = "disabled"
+# 双域边界：行情由 MiniQMT + xtquant 提供历史/实时数据，执行仅走 BigQMT RPC。
+data_channel = "miniquote_xtquant"
+execution_channel = "bigqmt_rpc"
+data_profile = "miniquote_xtdata"
+execution_profile = "bigqmt_rpc"
+
+[xtquant]
+backend = "bigqmt_rpc"
+
+[xtquant.bigqmt]
+schema_version = "1.0"
+transport = "redis"
+bridge_id = "replace-with-bridge-id"
+account_id = "replace-with-cash-account-id"
+client_id = "mytrader-bigqmt-live"
+history_mode = "disabled"
+redis_host = "127.0.0.1"
+redis_port = 6379
+redis_db = 8
+redis_namespace = "bigqmt"
+redis_password_ref = "env:BIGQMT_REDIS_PASSWORD"
+cursor_dir = "state/bigqmt-only/cursors"
+required_capabilities = [
+  "execution.account",
+  "execution.asset",
+  "execution.positions",
+  "execution.orders",
+  "execution.trades",
+  "execution.submit",
+  "execution.cancel",
+]
+
+[xtquant.bigqmt.redis]
+host = "127.0.0.1"
+port = 6379
+db = 8
+username = "replace-with-redis-acl-user"
+password_env = "BIGQMT_REDIS_PASSWORD"
+connect_timeout_seconds = 3.0
+
+[xtquant.bigqmt.lease]
+# 可用 BIGQMT_LEASE_PATH 覆盖；相对路径按运行目录解析。
+path = "state/bigqmt-only/lease.json"
+ttl_seconds = 30
+heartbeat_seconds = 10
+
+[manifest]
+schema_version = "bigqmt-only-preflight.v1"
+backend = "bigqmt_rpc"
+bigqmt_process_names = ["XtItClient.exe", "bigqmt_stream_bridge_py36.py"]
+# 行情域必须运行 MiniQMT；其进程与 BigQMT 执行桥允许共存。
+coexistence_process_names = ["XtMiniQmt.exe", "miniquote.exe"]
+bridge_command = ["<qmt-python>", "<bridge-entrypoint>"]
+bridge_working_dir = "<bridge-working-dir>"
+bridge_health_probe = "redis://127.0.0.1:6379/8"
+# 发行候选必须填入服务端载荷 SHA-256；样例故意不提供真实摘要。
+payload_sha256 = "replace-with-64-hex-payload-sha256"

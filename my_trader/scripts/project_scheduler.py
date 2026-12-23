@@ -98,6 +98,9 @@ RECEIPT_NAME = REGISTRATION_RECEIPT
 SCHTASKS_RUN_TIMEOUT_S = 60.0
 #: 心跳只做可观测性的「已受理长期无终态」口径，不得并入 dispatch_ok。
 SUBMITTED_STALE_AFTER_S = 2 * 60 * 60
+#: 当日禁用名单的当前态复核间隔（秒）。心跳按秒写，只有缺本轮探测事实时才按该间隔
+#: 批量复核一次物理态（一次枚举约 1 秒），避免每拍都枚举全部计划任务。
+DISABLED_TODAY_RECHECK_S = 60.0
 # 已提交登记的重复启动走短等待。准备态须给合法换轮留出交接时间。
 HOST_LOCK_STARTUP_TIMEOUT_S = 8.0
 REGISTRATION_HEARTBEAT_TIMEOUT_S = 20
@@ -244,6 +247,7 @@ def skip_unavailable_due(
     operator_holds: Mapping[str, str] | None = None,
     *,
     progress: Callable[[], None] | None = None,
+    observed: dict[str, str] | None = None,
 ) -> tuple[dict[str, Mapping], dict[str, str]]:
     """明确禁用/缺失的物理任务先记终态并移出本轮派发。
 
@@ -255,6 +259,9 @@ def skip_unavailable_due(
     ``operator_holds``（任务名 → 人工停用登记编号）里的任务走同一路径记 ``skipped``，
     ``detail=operator_hold:<编号>``，不做物理探测；outcome 不以「目标任务已禁用」开头，
     因此不计入心跳 ``physically_disabled``，也不拉低 ``dispatch_ok``。
+
+    ``observed`` 是本轮物理探测事实的出口（物理任务名 → 状态），供心跳复用，避免为
+    判断当日禁用名单是否已恢复而重复枚举计划任务。
     """
     dispatchable: dict[str, Mapping] = {}
     outcomes: dict[str, str] = {}
@@ -306,6 +313,8 @@ def skip_unavailable_due(
                 states = dict.fromkeys(probe_names, "unknown")
                 probe_reason = PHYSICAL_QUERY_FAILED
         beat()
+    if observed is not None:
+        observed.update(states)
     for name, due in due_by_task.items():
         spec = tasks[name]
         physical = windows_names.get(name, name)
@@ -390,6 +399,12 @@ def stale_submitted_count(database: Path, now: datetime, older_than_s: float) ->
     SCH-11：原生直跑（``expects_terminal_result=false``）没有 runner 回传终态，按设计
     永停 submitted，计入只会把指标灌成噪声（现场 610 条全是分钟/巡检原生任务），
     故只统计「本应回传终态」的槽位。
+
+    2026-12-13 现场：7043 条全是 11-21 迁移写入的「按终态收敛」记录——7024 条只有
+    ``detail``/``reason``（没有 ``task_id``/``invocation_id``/``claimed_at``），不是提交
+    记录；19 条带任务身份但标了 ``not_started``（提交从未开始）。两者都已被人工收敛，
+    ``status`` 却仍是 submitted，使指标恒红。故只统计真正的提交记录：JSON 无任务身份，
+    或标记 ``not_started``，都不算「已受理但无终态」；无法解析的明细仍按 fail-closed 计入。
     """
     if not database.is_file():
         return 0
@@ -400,6 +415,10 @@ def stale_submitted_count(database: Path, now: datetime, older_than_s: float) ->
                 "SELECT COUNT(*) FROM schedule_slots WHERE status='submitted' "
                 "AND COALESCE(json_type(CASE WHEN json_valid(detail) THEN detail "
                 "ELSE '{}' END, '$.expects_terminal_result'), '') != 'false' "
+                "AND (CASE WHEN json_valid(detail) THEN "
+                "json_type(detail, '$.task_id') IS NOT NULL ELSE 1 END) "
+                "AND (CASE WHEN json_valid(detail) THEN "
+                "COALESCE(json_type(detail, '$.not_started'), '') != 'true' ELSE 1 END) "
                 "AND COALESCE(json_extract(CASE WHEN json_valid(detail) THEN detail "
                 "ELSE '{}' END, '$.claimed_at'), slot) < ?",
                 (cutoff,),
@@ -450,6 +469,96 @@ def day_slot_summary(database: Path, day) -> dict[str, object]:
         {task for task, status, _detail in rows if status == "skipped"}
     )
     return summary
+
+
+def split_physically_disabled(
+    disabled_today: Sequence[str],
+    skipped_now: Sequence[str],
+    current: Mapping[str, str],
+) -> tuple[list[str], list[str]]:
+    """把「当日曾禁用」名单拆成当前仍禁用与今日曾禁用已恢复。
+
+    ``skipped_now`` 是本拍因物理禁用被跳过的任务，本身就是当前禁用的事实；其余任务看
+    ``current`` 的当前物理态：只有明确的 ``enabled`` 才算恢复，``disabled`` / ``missing``
+    / ``unknown`` 一律按仍禁用处理（fail-closed，不凭缺证据洗白）。
+
+    2026-12-14 现场：升级窗口把 ``intel_theme_radar`` 临时禁用 19 分钟，注册完成即恢复并
+    持续派发，但 SCH-05 的当日累计口径仍让 ``dispatch_ok`` 整日为假、槽位告警反复。
+    """
+    skipped = set(skipped_now)
+    disabled: list[str] = []
+    recovered: list[str] = []
+    for name in sorted(set(disabled_today) | skipped):
+        if name in skipped:
+            disabled.append(name)
+        elif current.get(name) == "enabled":
+            recovered.append(name)
+        else:
+            disabled.append(name)
+    return disabled, recovered
+
+
+class DisabledTodayProbe:
+    """按 TTL 缓存「当日曾禁用」任务的当前物理态，供心跳拆分仍禁用/已恢复。
+
+    本轮 ``skip_unavailable_due`` 的探测事实（``observed``，物理名 → 状态）优先；缺事实
+    时才查缓存，缓存过期才批量复核。这样分钟级任务的每拍探测都被复用，只有当日名单里
+    的非到期任务（如日任务）才按 ``DISABLED_TODAY_RECHECK_S`` 复核一次。
+    """
+
+    def __init__(
+        self,
+        probe: Callable[[Sequence[str]], Any] | None = None,
+        clock: Callable[[], float] = time.monotonic,
+        ttl_s: float = DISABLED_TODAY_RECHECK_S,
+    ) -> None:
+        # 运行期解析默认探测函数：测试与宿主可在构造前替换模块级实现。
+        self._probe = probe or windows_task_availability_snapshot
+        self._clock = clock
+        self._ttl_s = ttl_s
+        self._cache: dict[str, tuple[str, float]] = {}
+
+    def states(
+        self,
+        names: Sequence[str],
+        windows_names: Mapping[str, str],
+        *,
+        observed: Mapping[str, str] | None = None,
+    ) -> dict[str, str]:
+        """返回逻辑任务名 → 当前物理态；取不到事实时由调用方 fail-closed。"""
+        observed = observed or {}
+        now = self._clock()
+        result: dict[str, str] = {}
+        pending: list[str] = []
+        for name in names:
+            physical = windows_names.get(name, name)
+            fresh = observed.get(physical)
+            if fresh is not None:
+                result[name] = fresh
+                continue
+            cached = self._cache.get(physical)
+            if cached is not None and now - cached[1] < self._ttl_s:
+                result[name] = cached[0]
+                continue
+            pending.append(name)
+        if not pending:
+            return result
+        try:
+            snapshot = self._probe([windows_names.get(name, name) for name in pending])
+        except Exception:  # noqa: BLE001 —— 复核异常不得打断派发主循环
+            # 不可判按 fail-closed 处理，并按 TTL 记住失败，避免每拍重试造成抖动。
+            _LOG.warning("当日禁用名单当前态复核异常，按不可判处理", exc_info=True)
+            for name in pending:
+                physical = windows_names.get(name, name)
+                self._cache[physical] = ("unknown", now)
+                result[name] = "unknown"
+            return result
+        for name in pending:
+            physical = windows_names.get(name, name)
+            state = str(snapshot.state(physical))
+            self._cache[physical] = (state, now)
+            result[name] = state
+        return result
 
 
 def launch_task(
@@ -1875,6 +1984,8 @@ def _run_scheduler(
     # 人工停用登记每拍读一次；文件 mtime/大小未变时复用解析结果，到期仍按本拍时刻判定。
     hold_reader = HoldRegistryReader(state)
     hold_unreadable_logged = False
+    # 当日禁用名单的当前态缓存：分钟级任务复用本轮探测，其余按 TTL 复核。
+    disabled_probe = DisabledTodayProbe()
 
     while True:
         # 注册事务提交新身份后，旧实例即使尚未被任务宿主回收也必须停止派发。
@@ -1902,6 +2013,7 @@ def _run_scheduler(
         now = now_cn()
         tasks: dict[str, Mapping] = {}
         outcomes: dict[str, str] = {}
+        observed_states: dict[str, str] = {}
         round_error: str | None = None
         try:
             holds = hold_reader.active(now)
@@ -1923,6 +2035,7 @@ def _run_scheduler(
                 orphan_reaper=orphan_reaper,
                 holds=holds,
                 progress=host.progress,
+                observed=observed_states,
             )
         except RegistrationManifestMismatch as exc:
             throttle.invalidate()
@@ -1956,13 +2069,22 @@ def _run_scheduler(
             state / "data/project_schedule.sqlite", now, SUBMITTED_STALE_AFTER_S
         )
         summary = day_slot_summary(state / "data/project_schedule.sqlite", now.date())
-        physically_disabled = sorted(
-            set(cast("list[str]", summary["physically_disabled_today"]))
-            | {
-                name
-                for name, value in outcomes.items()
-                if value.startswith("skipped: 目标任务已禁用")
-            }
+        disabled_today = cast("list[str]", summary["physically_disabled_today"])
+        skipped_now = sorted(
+            name for name, value in outcomes.items() if value.startswith("skipped: 目标任务已禁用")
+        )
+        try:
+            windows_names = registered_windows_names(current)
+        except (TypeError, ValueError):
+            windows_names = {}
+        skipped_set = set(skipped_now)
+        current_physical = disabled_probe.states(
+            [name for name in disabled_today if name not in skipped_set],
+            windows_names,
+            observed=observed_states,
+        )
+        physically_disabled, physically_disabled_recovered = split_physically_disabled(
+            disabled_today, skipped_now, current_physical
         )
         enabled_tasks_n = sum(1 for spec in tasks.values() if spec.get("enabled", True))
         disabled_tasks_n = len(tasks) - enabled_tasks_n
@@ -2009,10 +2131,12 @@ def _run_scheduler(
             "disabled_tasks_n": disabled_tasks_n,
             # 只做可观测性：submitted 长期不终态要可见，但不并入 dispatch_ok。
             "submitted_stale_n": submitted_stale_n,
-            # SCH-05：当日累计口径，不随单拍 outcomes 消失。
+            # SCH-05：当日累计口径，不随单拍 outcomes 消失；但只有当前仍禁用的任务
+            # 计入 slot_faults/dispatch_ok，已恢复的只作披露，避免升级窗口污染整日。
             "missed_today_n": summary["missed_today_n"],
             "missed_today_tasks": summary["missed_today_tasks"],
             "physically_disabled": physically_disabled,
+            "physically_disabled_recovered": physically_disabled_recovered,
             "clock_source": "system",
             "unresolved": unresolved,
             "unresolved_historical": unresolved_historical,
@@ -2052,6 +2176,7 @@ def _dispatch_round(
     orphan_reaper: OrphanRequestReaper | None = None,
     holds: ActiveHolds | None = None,
     progress: Callable[[], None] | None = None,
+    observed: dict[str, str] | None = None,
 ) -> tuple[dict[str, Mapping], dict[str, str]]:
     """一拍派发：返回本拍任务表与 outcomes；异常由主循环兜底（SCH-10）。
 
@@ -2059,6 +2184,7 @@ def _dispatch_round(
     记账、孤儿回收与未决结清照常；任务条目有效时该任务的到期槽记 ``skipped``。
     ``progress`` 是轮内进度 beat；只在真实可能长时间阻塞的 schtasks 调用前后推进，
     空轮/纯台账轮不产生额外心跳（避免无进展时制造假进度）。
+    ``observed`` 收集本轮物理探测事实（物理任务名 → 状态），供心跳判断禁用是否已恢复。
     """
     beat = progress or (lambda: None)
     view = holds if holds is not None else active_holds(state, now)
@@ -2122,6 +2248,7 @@ def _dispatch_round(
         guard,
         operator_holds=view.task_hold_ids(),
         progress=beat,
+        observed=observed,
     )
     if "__control__" in skipped:
         throttle.note_lock_wait(now, skipped["__control__"])

@@ -1,0 +1,51 @@
+# watchdog 收编范围声明（GD5 / A3）—— 2026-09-25 平台总谱 + 决策方案
+#
+# 出处：`全局编排与多池多策略多账户运行体系_重设计_SPEC_20260924.md` §9 GD5 原选项与推荐：
+#   「6 watchdog 收编范围（mc/paper/stack 收编；fund/intel/sentinel 保留独立）」
+#   ⇒ 推荐 = **按推荐分域收编**。
+#
+# 本文件把「收编范围」从**口头推荐**落成**声明式权威源**，供钉子
+# `tests/test_plan_decision_gates_20260925.py` 做机械对拍：
+#   ① 声明的 5 个现役 watchdog 名 == `configs/scheduled_tasks.toml` 里的 watchdog 任务集
+#      （只算 SPEC「6 watchdog」，不含 backend_watchdog / batch_output_sentinel / l3_merge_sentinel 等同名异类）；
+#   ② 每个 watchdog 必须被**明确归类**为 `takeover` 或 `keep`（不许漏项）；
+#   ③ `takeover` 集必须 ⊆ `allowed_takeover`（防「悄悄扩大收编范围」）。
+#
+# ⚠ 与 A2（GD3）的关系：本文件只声明**范围**；「是否已收编」的真正开关在 P1-05 的
+#   `configs/workload_manifest.toml`（已于 2026-09-26 #6347 落地）⇒ A2 门现为实判态
+#   （豁免位 independence_approved 由 GD5 裁决的三家持有；2026-10-01 G11 审计 F5
+#   修正本注：原文「尚不存在」自 #6347 合入日起失实）。
+# 2026-11-07 单机全量替换裁决后，stack 拉起/自愈任务已退役，不再参与现役收编。
+schema_version = 1
+
+#: 允许被收编的家族（超出此集合的 `takeover` 归类即红）。
+allowed_takeover = ["mc", "paper"]
+
+#: 明确**不**收编、保持独立自愈的家族（GD5 推荐原文）。
+keep_independent = ["fund", "intel", "sentinel"]
+
+#: 5 个现役 watchdog 的逐条归类（名 = `scheduled_tasks.toml` 任务名去掉 `mynautilustrader_` 前缀）。
+[[watchdog]]
+name = "mc_watchdog"
+family = "mc"
+disposition = "takeover"
+
+[[watchdog]]
+name = "paper_watchdog"
+family = "paper"
+disposition = "takeover"
+
+[[watchdog]]
+name = "fund_health_watchdog"
+family = "fund"
+disposition = "keep"
+
+[[watchdog]]
+name = "intel_watchdog"
+family = "intel"
+disposition = "keep"
+
+[[watchdog]]
+name = "task_sentinel"
+family = "sentinel"
+disposition = "keep"

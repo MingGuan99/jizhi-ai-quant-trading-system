@@ -1,0 +1,77 @@
+# 历史极端情景库 — 用于 ScenarioStressTester 压测
+#
+# C1-02 收敛 (2026-05-09): 由 scenario_stress.py 的模块级 HISTORICAL_SCENARIOS
+# dict 上提到本配置文件。原硬编码方式无法热更新、无版本号、无监管审计字段;
+# 改为 yaml 后支持:
+# - 监管要求"每年至少一次极端情景压测"配套审计 (schema_version 字段)
+# - 合规官按需调整 shock 数值, 无需改代码
+# - 可选 metadata.author / approved_by / approval_date 字段为审批留痕
+#
+# 加载逻辑: scenario_stress.py 启动期一次性加载;
+# 文件缺失或 yaml 解析失败时 fallback 到代码内 _LEGACY_HISTORICAL_SCENARIOS.
+
+schema_version: 1
+
+# 监管审计元数据 (合规官签批字段, 留痕用)
+metadata:
+  last_reviewed: "2026-05-09"
+  reviewed_by: "AI 架构审计系统 V3-C C1-02"
+  approval_status: "draft"  # draft / approved / pending_review
+  notes: |
+    本情景库为 V3 收敛初始版本, 沿用 scenario_stress.py 历史硬编码数值.
+    生产部署前应由合规官审批: shock 数值是否符合基金合同压测要求,
+    是否覆盖最新监管要求 (沪深 2024 程序化交易细则等).
+
+scenarios:
+  global_financial_crisis_2008_10_27:
+    description: "2008-10-27 全球金融危机最低点:上证至 1664 点, 单日 -6.3%"
+    scenario_type: historical
+    index_shock_pct: -0.063
+    volatility_multiplier: 4.5
+    correlation_uplift: 0.6
+    liquidity_spread_multiplier: 3.5
+
+  stock_crash_2015_06_15:
+    description: "2015-06-15 股灾首日:上证 -2.0%, 创业板 -7% (杠杆资金踩踏)"
+    scenario_type: historical
+    index_shock_pct: -0.07
+    volatility_multiplier: 3.0
+    correlation_uplift: 0.3
+    liquidity_spread_multiplier: 2.5
+    sector_shocks:
+      growth_enterprise: -0.10
+
+  circuit_breaker_2016_01_04:
+    description: "2016-01-04 首次熔断:沪深 300 -7.0%, 提前 1.5 小时收盘"
+    scenario_type: historical
+    index_shock_pct: -0.07
+    volatility_multiplier: 4.0
+    correlation_uplift: 0.4
+    liquidity_spread_multiplier: 3.0
+
+  circuit_breaker_2016_01_07:
+    description: "2016-01-07 二次熔断:开盘 30 分钟即触发 -7%, 全天交易仅 15 分钟"
+    scenario_type: historical
+    index_shock_pct: -0.07
+    volatility_multiplier: 5.0
+    correlation_uplift: 0.5
+    liquidity_spread_multiplier: 4.0
+
+  spring_festival_2020_02_03:
+    description: "2020-02-03 春节后疫情开盘:沪深 -7.7%, 3000+ 个股跌停"
+    scenario_type: historical
+    index_shock_pct: -0.077
+    volatility_multiplier: 3.5
+    correlation_uplift: 0.45
+    liquidity_spread_multiplier: 2.5
+
+  small_cap_crisis_2024_02_05:
+    description: "2024-02-05 微盘股流动性危机:中证 2000 -8.5%, 雪球敲入连锁"
+    scenario_type: historical
+    # 沪深 300 当日跌幅相对温和, 微盘股 sector_shock 才是核心
+    index_shock_pct: -0.05
+    volatility_multiplier: 4.0
+    correlation_uplift: 0.5
+    liquidity_spread_multiplier: 5.0
+    sector_shocks:
+      small_cap: -0.20  # 微盘股集体接近跌停

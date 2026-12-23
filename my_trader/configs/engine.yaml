@@ -1,0 +1,195 @@
+# =============================================================================
+# my_trader Engine 运行时配置模板
+#
+# 用法:
+#   1. 复制本文件为 engine.yaml 并修改参数
+#   2. 通过环境变量 MT_DR_ENGINE_CONFIG=configs/engine.yaml 或直接设置对应环境变量
+#   3. 环境变量优先级高于本文件中的值
+#
+# 环境变量映射:
+#   所有参数均可通过 MT_ 前缀 + 大写键名 + 双下划线嵌套路径覆盖
+#   示例: MT_EXECUTION__MAX_SELF_TRADE_PENDING=5
+#         MT_EXECUTION__MAX_CROSS_SELF_TRADE_PENDING=8
+#   MT_EXECUTION_MAX_SELF_TRADE_PENDING=3         (同策略自成交防护)
+#   MT_EXECUTION_MAX_CROSS_SELF_TRADE_PENDING=5   (跨策略自成交防护)
+# =============================================================================
+
+# ── 执行 ──────────────────────────────────────────────────────────
+execution:
+  # 同策略同标的同方向未决订单数上限（自成交防护）
+  max_self_trade_pending: 3
+  # 跨策略同标的同方向未决订单总数上限（跨策略自成交防护）
+  max_cross_self_trade_pending: 5
+  # 未决订单超时清理间隔（秒）
+  pending_cleanup_interval: 30.0
+
+# ── 行情 ──────────────────────────────────────────────────────────
+market_data:
+  # 行情断流检测超时（秒），超过则触发重连
+  stale_timeout: 10.0
+  # 重连退避初始延迟（秒）
+  reconnect_base_delay: 1.0
+  # 重连退避最大延迟（秒）
+  reconnect_max_delay: 30.0
+  # 重连退避倍率
+  reconnect_backoff: 2.0
+  # 最大重连次数（0 = 无限）
+  reconnect_max_attempts: 0
+
+  # Level2 十档聚合 K 值（每 K 档合并为 1 档）
+  # 默认 2（十档 → 五档），最小值 2。
+  # 环境变量覆盖: MT_MARKET_DATA_L2_AGGREGATION_GROUP_SIZE=3
+  l2_aggregation_group_size: 2
+
+# ── 行情降级 ──────────────────────────────────────────────────────
+degradation:
+  # 是否启用自动降级
+  enabled: true
+  # 降级阈值（队列利用率百分比，0.0-1.0）
+  # LEVEL_1 (轻度): 利用率 >= level1 时减少非核心标的
+  # LEVEL_2 (中度): 利用率 >= level2 时仅保留 P0
+  # LEVEL_3 (重度): 利用率 >= level3 时仅保留持仓+条件单
+  # 环境变量覆盖:
+  #   MT_DEGRADATION_THRESHOLD_L1=0.70
+  #   MT_DEGRADATION_THRESHOLD_L2=0.85
+  #   MT_DEGRADATION_THRESHOLD_L3=0.95
+  level1: 0.70
+  level2: 0.85
+  level3: 0.95
+  # 恢复阈值（队列利用率降至此以下时自动恢复上一级）
+  # 环境变量覆盖: MT_DEGRADATION_RECOVERY_THRESHOLD=0.50
+  recovery_threshold: 0.50
+  # 检查间隔（秒）
+  # 环境变量覆盖: MT_DEGRADATION_CHECK_INTERVAL=0.5
+  check_interval: 0.5
+
+# ── 熔断器 ────────────────────────────────────────────────────────
+# 熔断器参数统一在 risk.yaml 中定义，此处仅保留引用提示。
+# 如需覆盖，请修改 configs/risk.yaml 或设置环境变量：
+#   MT_CIRCUIT_BREAKER__FAILURE_THRESHOLD=5
+#   MT_CIRCUIT_BREAKER__FAILURE_RATE_THRESHOLD=0.5
+#   MT_CIRCUIT_BREAKER__FAILURE_WINDOW=60.0
+#   MT_CIRCUIT_BREAKER__RECOVERY_TIMEOUT=10.0
+#   MT_CIRCUIT_BREAKER__HALF_OPEN_MAX_ATTEMPTS=3
+
+# ── 风险 ──────────────────────────────────────────────────────────
+# 日内亏损限制统一在 risk.yaml 中定义，此处仅保留引用提示。
+# 如需覆盖，请修改 configs/risk.yaml 或设置环境变量：
+#   MT_DAILY_LOSS__MAX_DAILY_LOSS=50000.0
+#   MT_DAILY_LOSS__AUTO_STOP=true
+
+# ── IPC ───────────────────────────────────────────────────────────
+ipc:
+  # 事件广播每个客户端队列容量
+  per_client_queue: 512
+  # 命令速率限制（每窗口条数）
+  cmd_rate_limit: 100
+  # 命令速率限制窗口（秒）
+  cmd_rate_window: 60.0
+  # 握手超时（秒）
+  handshake_timeout: 5.0
+  # 幂等缓存 TTL（秒）
+  idempotency_ttl: 300
+
+  # NautilusBridgeActor 冗余实例数（按 instrument_id hash 分片行情）
+  # 默认 1（单实例），设为 N>1 时创建 N 个分片实例提升吞吐量。
+  # 环境变量覆盖: MT_NAUTILUS_BRIDGE_INSTANCES=4
+  nautilus_bridge_instances: 1
+
+  # P4 优化：IPC 序列化格式（"json" | "msgpack"）
+  # - json: JSON 文本格式（orjson 优先，可读性好，适合调试）
+  # - msgpack: MsgPack 二进制格式（延迟 200-400ns，紧凑 ~30-50% 尺寸）
+  #   接收端自动检测格式，双侧可独立配置
+  #   环境变量覆盖: MT_IPC_SERIALIZATION=msgpack
+  serialization: msgpack
+
+# ── Kafka / Redpanda 流总线 (Phase 2 S2.1) ────────────────────────
+# KafkaEventTap 在 EngineIPCServer._enqueue_event 末尾把事件帧抄送
+# 一份到 Redpanda；audit_kafka_forwarder 进程把 ai_decision.jsonl /
+# risk_audit.jsonl tail 到 audit.* topic。
+#
+# 默认 enabled: false —— 与 Phase 2 之前的行为完全一致。
+# 启用步骤:
+#   1. uv pip install ".[kafka]"        (安装 aiokafka)
+#   2. 本机测试栈 -f infra/redpanda/本机测试栈.yml up -d
+#   3. 改本节 enabled: true (或设 MT_KAFKA_ENABLED=1)
+#   4. 滚动重启 hx-hft-engine, 起 hx-audit-kafka-forwarder.service
+#   5. 看 docker exec hx-redpanda rpk topic consume md.quote.snap.v1
+# 详见 infra/redpanda/RUNBOOK.md。
+kafka:
+  # 总开关。HFT engine 启动时不读到 true 就完全不挂 KafkaEventTap。
+  # 环境变量覆盖: MT_KAFKA_ENABLED=1
+  enabled: false
+
+  # Redpanda/Kafka bootstrap 地址。dev: 127.0.0.1:19092 (本机 docker)
+  # 环境变量覆盖: MT_KAFKA_BROKERS=broker-a:9092,broker-b:9092
+  brokers: "127.0.0.1:19092"
+
+  # Topic 前缀, 默认空。多租户/灰度时设 "dev." / "uat." 避免与 prod 串流。
+  # 环境变量覆盖: MT_KAFKA_TOPIC_PREFIX=dev.
+  topic_prefix: ""
+
+  # broker 不可达或 queue 满时落本地兜底 (gzip ndjson, 按小时滚动)。
+  # 路径相对 my_trader 根目录。
+  # 环境变量覆盖: MT_KAFKA_DLQ_DIR=/var/lib/hx-trader/kafka_dlq
+  dlq_dir: "logs/kafka_dlq"
+
+  # tap 内部 asyncio.Queue 容量。tap() 同步入队这个 queue, 后台 task 异步
+  # 出队走 aiokafka。满则落 DLQ。不要设太大以免 GC 抖动 HFT 进程。
+  # 环境变量覆盖: MT_KAFKA_TAP_QUEUE_SIZE=8192
+  tap_queue_size: 8192
+
+  # aiokafka producer send 超时 (毫秒)。超过 → 视为发送失败, 落 DLQ。
+  # 环境变量覆盖: MT_KAFKA_SEND_TIMEOUT_MS=2000
+  send_timeout_ms: 2000
+
+  # aiokafka producer linger_ms: 攒批延迟。中低频侧 20ms 平衡吞吐与延迟。
+  # 环境变量覆盖: MT_KAFKA_LINGER_MS=20
+  linger_ms: 20
+
+# ── Iceberg / Lakehouse 分析面 (湖仓重设计 2026-10, 方案甲) ─────────
+# 单机零服务形态: SqlCatalog(sqlite 元数据) + DuckDB 锁定连接; 无 Kafka/
+# Redpanda/本机进程 (旧 sidecar 写链已随 A4 退役)。读侧 6 端点走挂载层
+# (hive quotes / iceberg_* / intel_* / state_*), 批写入走 batch_writer。
+#
+# 启用步骤:
+#   1. uv pip install ".[lakehouse]"        (装 pyiceberg[sql-sqlite]; duckdb 已随包)
+#   2. 改本节 enabled: true (或设 MT_LAKEHOUSE_ENABLED=1) —— 只管写侧
+#      (录制/compaction/retention/批写入; 读侧不读它, 缺依赖时按源降级)
+#   3. 日终治理随 run_batch afterclose 自动执行 (retention + compaction
+#      + expire_snapshots, 见 my_trader_pkg/lakehouse/compaction.py)
+#   4. 查询: 前端 Lakehouse 页 / MCP lakehouse_health; 或
+#      python -c "from my_trader_pkg.lakehouse import source_registry; ..."
+lakehouse:
+  # 写侧总开关 (R-2 裁决: 只管录制/compaction/retention/批写入;
+  # 读侧维持「缺依赖或未挂载 → 503」契约, 不读它)。
+  # 环境变量覆盖: MT_LAKEHOUSE_ENABLED=1
+  enabled: false
+
+  # Iceberg catalog name (类似 database 概念的上一层)
+  # 环境变量覆盖: MT_LAKEHOUSE_CATALOG_NAME=hx
+  catalog_name: "hx"
+
+  # Catalog 类型: sql (dev/test 推荐, SQLite 元数据) / rest (生产, 未实现)
+  # 环境变量覆盖: MT_LAKEHOUSE_CATALOG_TYPE=sql
+  catalog_type: "sql"
+
+  # Catalog 元数据 URI。空 → 自动推导为 sqlite:///<repo>/data/lakehouse/catalog.db
+  # 环境变量覆盖: MT_LAKEHOUSE_CATALOG_URI=sqlite:///opt/hx/lakehouse/cat.db
+  catalog_uri: ""
+
+  # Data warehouse 根路径。空 → 自动推导为 file://<repo>/data/lakehouse/warehouse
+  # 生产可指向 MinIO / S3: s3://hx-lakehouse/warehouse
+  # 环境变量覆盖: MT_LAKEHOUSE_WAREHOUSE=
+  warehouse: ""
+
+  # Iceberg namespace (类似 database 概念)
+  # 环境变量覆盖: MT_LAKEHOUSE_NAMESPACE=hx
+  namespace: "hx"
+
+  # web_monitor /api/lakehouse/query 的 DuckDB 连接内存上限 (audit BUG-05)。
+  # 形如 '512MB' / '1GB'。兜住 DuckDB 内部阻塞算子 (sort/hash/agg) 的内存;
+  # 流式结果的物化另由 /query 有界取数兜底。
+  # 环境变量覆盖: MT_LAKEHOUSE_QUERY_MEMORY_LIMIT=512MB
+  query_memory_limit: "512MB"
+

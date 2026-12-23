@@ -81,7 +81,7 @@ def copy_public_sources(embedded_python: Path, commit: str, version: str) -> Non
     copy(MY_TRADER / "web_monitor", APP_STAGE / "web_monitor")
     copy(MY_TRADER / "strategies", APP_STAGE / "strategies")
     copy(MY_TRADER / "scripts", APP_STAGE / "scripts")
-    copy(MY_TRADER / "configs" / "editions", APP_STAGE / "configs" / "editions")
+    copy(MY_TRADER / "configs", APP_STAGE / "configs")
     (APP_STAGE / "docs").mkdir(parents=True)
     shutil.copy2(
         MY_TRADER / "docs" / "customer" / "安装与使用指南.md",

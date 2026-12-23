@@ -1,0 +1,18 @@
+{
+  "_comment": "L1 实体词典人工策展种子 (SPEC §9.2): 俗称/缩写首批人工策展, 此后由 L4 反哺与 theme_cli 式入口增量维护; 全市场简称基线 (name 类) 由 concept_sync/股票列表灌入, 不在本种子. 非上市公司 (字节/华为等) 不入词典: 查不到即零命中.",
+  "aliases": [
+    {"alias": "宁德时代", "code": "300750", "kind": "common"},
+    {"alias": "宁王", "code": "300750", "kind": "common"},
+    {"alias": "茅台", "code": "600519", "kind": "common"},
+    {"alias": "中国平安", "code": "601318", "kind": "common"},
+    {"alias": "当虹科技", "code": "688039", "kind": "common"},
+    {"alias": "万兴科技", "code": "300624", "kind": "common"},
+    {"alias": "中国出版", "code": "601949", "kind": "common"},
+    {"alias": "中国科传", "code": "601858", "kind": "common"},
+    {"alias": "中际旭创", "code": "300308", "kind": "common"},
+    {"alias": "新易盛", "code": "300502", "kind": "common"},
+    {"alias": "中科曙光", "code": "603019", "kind": "common"},
+    {"alias": "寒武纪", "code": "688256", "kind": "common"},
+    {"alias": "海光信息", "code": "688041", "kind": "common"}
+  ]
+}

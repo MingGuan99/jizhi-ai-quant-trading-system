@@ -1,0 +1,13 @@
+# lt/mt 财务输入滞后沿用上限（pool_contract C2；唯一实现 my_trader_pkg/intel/market_data/financial_lag.py）
+# 2026-11-24 用户裁决（LM-01）：平时 ≤5 个交易日；定期报告披露高峰 ≤2 个交易日；超出上限才阻断。
+# 2026-11-24 用户采纳：高峰按法定截止日窗口判定（取代按 4/8/10 月份判定的旧口径，旧月份键已删除，残留即判非法）。
+#   池业务日落在任一截止日的 [截止日前 peak_window_calendar_days_before 个自然日,
+#   截止日后 peak_window_trading_days_after 个交易日] 内即为高峰（两端含）。
+#   截止日：04-30 年报/一季报、08-31 中报、10-31 三季报。
+# 交易日按项目交易日历（my_trader_pkg.market.trading_session）计算；配置缺键、多键或取值非法即 fail-closed。
+schema_version = 2
+max_lag_trading_days = 5
+peak_max_lag_trading_days = 2
+peak_deadlines = ["04-30", "08-31", "10-31"]
+peak_window_calendar_days_before = 15
+peak_window_trading_days_after = 5

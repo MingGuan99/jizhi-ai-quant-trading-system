@@ -1,0 +1,29 @@
+# ms 泳道（中短线连板族）参数总表 —— 骨架（2026-09-14, 股票池契约实施序第 2 步）
+# 权威 = .trae/rules/pool_contract.md + docs/股票池时段快照与池级竞价校验契约_SPEC_20260914.md
+# 纪律同 bc_params.toml; 本文件为骨架, 消费端尚未接线。
+
+schema_version = 1
+
+[lane]
+name = "ms"
+# C14 晋级基线（2026-09-14）: 影子观察中, 已积累 2 交易日 (ms_primary 20260910~20260911)
+observation_min_days = 120   # C14 晋级门槛锚: research_data_readiness ≥120 交易日 (不新立数字)
+
+[auction]
+# 池级竞价规则集注册（C5 三件套; 全部待研究 —— 契约 §6 矩阵: ms 竞价规则空白）
+veto_rules = []              # 待研究
+# 2026-09-17 裁决（审计观察项裁决清账_SPEC §3.8 D-4）: ice_linkage 清名 —— 有表无码
+# （全仓唯一命中、零实现锚）, 移出规则表降为注释登记。研究线索: 冰点联动确认
+# （底座已有 env_stage/ice streak）; 接线须连同 ms_auction_strong_open_pct
+# （intel/config.py, 现 ms 实际竞价阈值）一起迁 TOML, 否则新增第三处双权威。
+confirm_rules = []           # 待研究（原 ice_linkage 已清名, 见上注）
+banding_rules = []           # 待研究
+
+[contract]
+# C10 中央保留字段（资金安全类, risk.yaml 中央唯一, 泳道禁止重写）
+central_reserved = ["position_limits", "daily_loss", "order_rate", "price_protection", "circuit_breaker", "emergency_stop", "live_trading_gate"]
+# C10 泳道自管字段（策略语义类）
+# lane_reserved 命名规约（2026-09-17 drift D-3 裁决）: 名 = 该泳道 config 键前缀或已发理由码 ——
+# env_stage → intel/ms/portfolio.py 参数锚; trial_only_trend → ms/portfolio.py 已发理由码
+# （原 trial_gate 字面零实现锚, 已改名对齐; 语义实现 = _STYLE_TRIAL_STAGE 硬闸）。
+lane_reserved = ["env_stage", "trial_only_trend"]

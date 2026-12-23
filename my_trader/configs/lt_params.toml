@@ -1,0 +1,23 @@
+# lt 泳道（长线）参数总表 —— 骨架（2026-09-14, 股票池契约实施序第 2 步）
+# 权威 = .trae/rules/pool_contract.md + docs/股票池时段快照与池级竞价校验契约_SPEC_20260914.md
+# 纪律同 bc_params.toml; 本文件为骨架, 消费端尚未接线。
+
+schema_version = 1
+
+[lane]
+name = "lt"
+# C14 晋级基线（2026-09-14）: paper 泳道（paper_lt 独立 journal）, 已积累 3 交易日 (lt_primary 20260908~20260911)
+observation_min_days = 120   # C14 晋级门槛锚: research_data_readiness ≥120 交易日 (不新立数字)
+
+[auction]
+# 池级竞价规则集注册（C5 三件套）—— 契约 §6 矩阵: lt 为 0 条否决。
+# 持有期月级, 开盘分钟噪声≈无信息; 冲击成本/流动性约束待立（C15 单票上限口径待标定）。
+veto_rules = []              # 0 条否决
+confirm_rules = []
+banding_rules = []
+
+[contract]
+# C10 中央保留字段（资金安全类, risk.yaml 中央唯一, 泳道禁止重写）
+central_reserved = ["position_limits", "daily_loss", "order_rate", "price_protection", "circuit_breaker", "emergency_stop", "live_trading_gate"]
+# C10 泳道自管字段（策略语义类）
+lane_reserved = ["drawdown_review"]

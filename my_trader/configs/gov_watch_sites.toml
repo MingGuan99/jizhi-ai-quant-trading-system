@@ -1,0 +1,51 @@
+# gov-watch 政务官网监视站点清单 (信息源扩容 SPEC §7.1, A1)
+# 一处框架 N 个部委复用; 站点结构变更只改本文件 + 适配器正则, 不动框架.
+# link_pattern: 列表页条目链接提取正则 (href 组 + 锚文本组); 栏目改版时
+# 先实测校正 URL/正则, 站点独立失败只记 source_health 红不炸批.
+
+[[site]]
+site_id = "gov_ncac"                # 注册表 source_id (受控枚举)
+agency = "国家版权局"
+doc_type = "policy"
+authority = 1.0                     # SPEC D5
+listing_url = "https://www.ncac.gov.cn/xxfb/tzgg/"
+link_pattern = '<a[^>]+href="([^"]+)"[^>]*>([^<]*)</a>'
+cadence_minutes = 30                # 信息时段内每 30min 巡检 (live_scan 进程内节奏)
+
+[[site]]
+site_id = "gov_central"             # 注册表 source_id (受控枚举)
+agency = "中国政府网"
+doc_type = "policy"
+authority = 1.0                     # SPEC D5
+listing_url = "https://www.gov.cn/zhengce/xxgk/"
+link_pattern = '<a[^>]+href="([^"]+)"[^>]*>([^<]*)</a>'
+cadence_minutes = 30
+
+# ---- 2026-10-16 扩源 (漏采/时效校准 SPEC 20261015 §7.2): 走**通用路径** ----
+# 两站均经真机实测 (2026-10-16, 证据 .task-private/intel-calib2-20261015/govsite/):
+# 列表页 link_pattern 提取 25 条 + 详情页通用正文解析非空 + fetch_site 端到端产出文档,
+# 故不设 shadow 观察期。link_pattern **故意收窄到文章 URL 形态** (非
+# gov_central 那种全锚点通配): `_MAX_DETAIL_PER_RUN=20` 是**按尝试计数**的预算,
+# 导航链接若混入会白吃预算与 3s 礼貌间隔 (目录型列表页的既有前科见 gov_watch.py 注释)。
+
+[[site]]
+site_id = "gov_ndrc"                # 注册表 source_id (受控枚举)
+agency = "国家发展和改革委员会"
+doc_type = "policy"
+authority = 1.0                     # SPEC D5
+listing_url = "https://www.ndrc.gov.cn/xxgk/zcfb/tz/"
+# 通知公告正文页: ./YYYYMM/tYYYYMMDD_NNNNNNN.html (相对链接, 由 _make_abs 补全)
+link_pattern = '<a[^>]+href="(\./\d{6}/t\d{8}_\d+\.html)"[^>]*>([\s\S]{0,200}?)</a>'
+cadence_minutes = 30
+
+[[site]]
+site_id = "gov_mof"                 # 注册表 source_id (受控枚举)
+agency = "中华人民共和国财政部"
+doc_type = "policy"
+authority = 1.0                     # SPEC D5
+listing_url = "https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/"
+# 政策发布正文页: 多数为财政部分站**跨子域绝对 URL** (jkw/jrs/gks/szs/kjs...mof.gov.cn),
+# 故 pattern 必须允许 (https?:)?// 前缀; 只锚定 mof.gov.cn 下的文章页形态, 排除导航与
+# 同页的司局子站首页链接. 该栏目的 href 本身落在 http://, 依赖站点 301 升级为 https.
+link_pattern = '<a[^>]+href="((?:https?:)?//[^"]*mof\.gov\.cn/[^"]*t\d{8}_\d+\.htm)"[^>]*>([\s\S]{0,200}?)</a>'
+cadence_minutes = 30

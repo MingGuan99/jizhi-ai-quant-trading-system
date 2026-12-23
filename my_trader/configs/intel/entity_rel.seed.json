@@ -1,0 +1,9 @@
+{
+  "_comment": "产业链图谱手工种子 (SPEC §9.11, D9: 首期供应商/客户两关系, LLM 只做候选不进主库).",
+  "rels": [
+    {"src": "300308", "rel": "supplier_of", "dst": "002371", "source": "manual", "conf": 0.9},
+    {"src": "300502", "rel": "supplier_of", "dst": "000988", "source": "manual", "conf": 0.9},
+    {"src": "603019", "rel": "supplier_of", "dst": "600570", "source": "manual", "conf": 0.8},
+    {"src": "002371", "rel": "customer_of", "dst": "300308", "source": "manual", "conf": 0.9}
+  ]
+}

@@ -1,0 +1,236 @@
+# bc 泳道（爱在冰川特色池）初始参数总表
+# 权威 = SPEC docs/爱在冰川股票池建设方案_SPEC_20260912.md §6.9（全文唯一参数权威）。
+#
+# 两类严格区分（禁混用）：
+#   〔原文值〕= 全典原文明确规定，直接采用；
+#   〔初值〕  = SPEC 为可运行性设定的自造初值，**全部待标定，禁止当作经验值引用**。
+# 纪律：① 任何参数进入模块前必须来自本表（禁模块内硬编码）；
+#       ② 标定后只允许收紧（父 SPEC §11 棘轮），收紧单独成 PR；
+#       ③ 每次标定须在 bc_validate 台账留痕（参数值 + 依据 + 生效日）。
+# 标定依据编号 = SPEC §3.4 基率校验清单（B1-B11）。
+
+schema_version = 1
+
+[stop]
+# 退出层：五闸价格类阈值（§6.6）
+hard_stop_pct = -5.0        # 〔原文值〕全典 §10.2 亏损超 5% 无脑清仓
+break_ma_days = 10          # 〔原文值〕全典 §10.2 破 10 日线
+pullback_ma_fast = 6        # 〔原文值〕全典 §9.3 断板回踩 6 日线（非 5 日，防瞬时击穿）
+pullback_ma_slow = 12       # 〔原文值〕全典 §9.3 断板回踩 12 日线
+
+[top_turnover]
+# 作顶成交额分档（§6.6；禁直接用 2017 年 10/20/40 亿经验值）
+rolling_days = 250          # 〔原文值·方法〕全典 §8.3 滚动校准窗口
+buckets_yi = [30.0, 100.0, 300.0]   # 〔初值〕流通市值分档边界（亿）；标定依据 B6
+bucket_names = ["mini", "small", "mid", "large"]
+overload_quantile = 0.90    # 〔初值〕接不住指数退出阈值 = bc_env.overload_index 近 rolling_days 个交易日样本的该分位（量纲随指数，非绝对值）；由 bc_validate 周批写入 bc_top_turnover.json，缺失则该闸不判定、不回落绝对值；标定依据 B6
+
+[recog]
+# 辨识度六因子权重（§6.1，六项之和 = 1.00）
+height = 0.20               # 高度：连板数 / 市场最高连板数；B7
+amount = 0.20               # 大成交量：成交额分位 + 急拉急跌频次；B7
+price = 0.12                # 低价：价格分位（低价得分高）；B7
+reversal = 0.12             # 反包/天地板次数；B7
+seat = 0.16                 # 席位溢价（P2 启用，P1 恒 0）；B7 / §14-2
+popularity = 0.20           # 人气榜排位分位（缺数据置中性）；B11
+spike_days = 20             # 〔初值〕急拉急跌回看窗口；B7
+spike_max = 3.0             # 〔初值〕急拉急跌次数归一上限；B7
+price_full_score_yuan = 10.0  # 〔初值〕<10 元满分带；B7
+
+[bonus]
+# 副属性六加分（§6.2，命中即加，封顶）
+each = 1.0                  # 〔初值〕每项 +1；B8
+cap = 4.0                   # 〔初值〕封顶 +4；B8
+oversold_lowprice_extra = 0.5  # 〔初值〕超跌 + 低价同中额外加分（全典 §6.4 配对规律）；B8
+oversold_days = 60          # 〔初值〕超跌回看窗口；B8
+oversold_pct = 80.0         # 〔初值〕60 日跌幅分位 > 80%；B8
+new_listing_days = 365      # 〔初值〕次新 = 上市 < 1 年；B8
+new_high_days = 250         # 〔初值〕新高 = 创 250 日新高；B8
+jgjj_min_yuan = 2.0         # 〔初值〕每股公积金 > 2 元；B8
+sr_window_days = 5          # 〔初值〕送转披露前 3~5 日窗口（"提前 3~5 天潜伏"为原文）；B8
+equity_window_days = 90     # 〔初值〕股权变动公告回看窗口；B8
+small_cap_yi = 50.0         # 〔初值〕送转预期「小市值」腿的流通市值上限（亿）；B8
+
+[seat]
+# 辨识度「席位溢价」的知名席位名册（§6.1；2026-09-13 方案：自建滚动活跃名册，PIT 安全）
+roster_window_days = 20     # 〔初值〕名册滚动窗口（交易日）；B7
+roster_min_hits = 3         # 〔初值〕窗口内出现次数门槛；B7
+# 结构类席位排除表：它们不是「营业部」（实测机构专用单日覆盖 52% 的榜上股，混入会使因子退化）
+roster_exclude = ["机构专用", "深股通专用", "沪股通专用"]
+
+[score]
+# 总分装配（§6.7）
+w1 = 0.5                    # 〔初值〕辨识度权重；B4/B5/B7/B8
+w2 = 0.2                    # 〔初值〕副属性权重
+w3 = 0.3                    # 〔初值〕形态权重
+core_min = 3                # 〔镜像〕核心池规模 3~8（st 组合同口径）
+core_max = 8
+single_exposure_max = 0.10  # 〔镜像〕单票名义敞口 ≤10%（研究域）
+yield_to_st = true          # §8 裁决①：bc 与 st 撞车时 st 优先，bc 打 yield_to_st
+admit_broken_only = false   # 〔用户裁决 2026-12-11〕仅凭断板入候选（无形态命中、非当日涨停）的票不准入；
+                            # 断板识别与候选留痕照常（观察数据不断）。依据：三年 PIT 重建回测断板票四年
+                            # 从未为正，同日配对比形态票每笔差 0.74%（t=-4.2）。SPEC §6.3 / v1.21
+
+[env]
+# 环境闸（§6.4/§6.5）
+ice = 1.0                   # 〔初值〕冰点档系数；B2
+ferment = 0.8               # 〔初值〕发酵；B2
+diverge = 0.6               # 〔初值〕分歧；B2
+climax = 0.3                # 〔初值〕高潮；B2
+recede = 0.0                # 〔初值〕退潮（空仓档）；B2
+ice_streak_cap = 1.2        # 〔初值〕冰点档上限（ice_streak ≥2 头铁档）；B2
+ice_streak_min = 2          # 〔初值〕双冰点计数门槛；B2
+weekday_delta = 0.05        # 〔初值〕周历系数 δ（周一/周五 +δ，周二至周四 −δ）；B9
+weekday_plus = [0, 4]       # 周一 / 周五（date.weekday() 序）
+weekday_minus = [1, 2, 3]   # 周二 / 周三 / 周四
+fusing_window = 12          # 〔标定·收紧 2026-09-13，B10 全区间 894 日/158 信号〕
+                            # 初值 20 时 139 个滚动窗口**一次都不触发**（窗口均值最小 0.4244 > 阈值 0.40，
+                            # 构造性失效）；窗口 12 使日历跨度中位数由 122 天 → 79 天。
+                            # 证据：data/intel/reports/bc_baserate_p2_20230101_20260911.{json,md} §3
+fusing_up_ratio_min = 0.43  # 〔标定·收紧 2026-09-13〕初值 0.40 下触发 0 次；0.43 触发 28/147 窗口，
+                            # 覆盖 SPEC §3.4 指认失效段 2026-03/04/06/07（2026-03 段 5 信号中位次日广度 15.6%）
+fusing_recover_days = 5     # 〔初值〕恢复条件：连续 5 个信号；B10
+                            # **本轮不收紧**：实测 894 日内仅 3 次满足（≥50% 连续 5 信号），
+                            # 已是绑定项 —— 再收紧会导致熔断永不恢复（冻结在 degraded）
+fusing_recover_ratio = 0.50 # 〔初值〕占比 ≥50%；B10（同上，不收紧理由见 fusing_recover_days）
+fusing_recover_margin = 0.02 # 〔标定 2026-12-11〕回差恢复：degraded 时近 fusing_window 个信号均值
+                            # ≥ fusing_up_ratio_min + margin 也可恢复（与连续恢复取或）。连续 5 个 ≥50%
+                            # 单靠概率约 2%，1222 日回放降级 627 日、最长锁死 274 日；回差 0.02 降级 275 日、
+                            # 最长 144 日，2026-03 失效段照常触发（SPEC §6.5 / §6.9 第 11 项）。属放宽，
+                            # 2026-12-11 用户裁决豁免纪律②；回差 0~0.06 扫描读数同档。
+                            # 证据：docs/research/爱在冰川池_熔断恢复回放_20261211.md
+bottom_ma_days = 20         # 〔初值〕底部信号量能均线窗口
+bottom_shrink_ratio = 0.70  # 〔初值〕缩量 < 20 日均量 70%（全典 §8.5-8.9 底部信号）
+bottom_no_new_low_days = 2  # 〔初值〕连续 2 日不破低
+bottom_shadow_ratio = 2.0   # 〔初值〕长下影（下影 ÷ 实体 > 2）
+
+[pattern]
+# 形态层（§6.3，阈值均为自造初值）
+shadow_ratio_min = 2.0      # 〔初值〕揉搓线 上/下影 ÷ 实体 > 2；B5
+shrink_ratio = 0.50         # 〔初值〕横盘断档 量 < 20 日均量 50%；B5
+sideways_min = 5            # 〔初值〕横盘窗口下限；B5
+sideways_max = 20           # 〔初值〕横盘窗口上限；B5
+reversal_days = 20          # 〔初值〕反包计数窗口；B7
+reversal_cap = 5            # 〔初值〕反包计数封顶（近 20 日 5 次）；B7
+pullback_boards_10d = 3     # 〔初值〕断板回踩 近 10 日 ≥3 板；B4
+pullback_ma_band = 0.01     # 〔初值〕回踩均线容差 ±1%（1d 收盘口径）；B4
+# N 字三笔（2026-12-13 用户裁决）：第一笔拉起 → 第二笔首次回踩第一笔起点 = 买点；
+# 收盘破起点止损；第三笔突破第一笔高点后跟踪持续性，回落跌回高点下方 = 卖点；
+# 反复回踩起点（第二次及以后）警惕破位，不作买点。
+n_shape_lookback_days = 40  # 〔初值〕三笔回看窗口（交易日，不含当日；≤44 保研究回放 45 根截断精确）
+n_shape_leg1_min_rise = 0.20  # 〔初值〕第一笔涨幅 ≥ 20%（高点 ÷ 起点 − 1）
+n_shape_leg1_need_limit_up = true  # 〔初值〕第一笔须含涨停（冰川池涨停拉起口径）
+n_shape_touch_band = 0.03   # 〔初值〕回踩判定：最低 ≤ 起点 ×(1+3%)
+n_shape_stop_band = 0.02    # 〔初值〕破位止损：收盘 < 起点 ×(1−2%)
+n_shape_breakout_fade_band = 0.0  # 〔初值〕突破第一笔高点后收盘 < 高点 ×(1−带) = 不持续卖点
+n_shape_hold_days = 10      # 〔初值〕N 字持有上限（交易日）：兑现节点与观察 TTL 取此值，等第三笔拉起
+tail_closed_board = true    # 〔初值〕尾盘反包要求收盘回封（1d 口径代理，分时不可得）
+intraday_available = false  # 数据面事实：无分时/Level2（§1.3），尾盘 30 分钟回封不可判 → 降级
+
+[premium]
+# 隔日纪律（§6.6 隔日闸）
+next_day_min = 0.0          # 〔初值〕T+1 开盘 ≥ 昨收 视为有溢价；待标定是否用 +1% 带；B3
+next_day_band = 0.0         # 〔初值〕溢价带（0 = 纯平开线；>0 时含带）
+
+[cooldown]
+consecutive_losses = 3      # 〔初值〕连亏 3 笔 → 冷却 1 日（"连亏后休息"为原文）；影子期标定
+cooldown_days = 1
+
+[track2]
+# 轨 2 观察轨（§6.3 两轨保守设计）
+position_coeff = 0.5        # 〔初值〕仓位系数 ×0.5
+confidence = "low"
+first_day_gain_pct = 7.0    # 〔初值〕轨 1 判定：题材首日涨幅 > 7% 标 unbuyable
+
+[popularity]
+# 人气因子（v1.3 裁决③；数据源 §5.5 hot_rank）
+top_n = 100                 # 〔初值〕榜内前 N 名参与归一（N 待标定）；B11
+neutral_value = 0.5         # 〔初值〕缺数据中性值（无历史回补时的回放口径，禁代理伪造）
+
+[validate]
+# 验证指标合格线（§10.1；"初值"类合格线同样登记于此）
+win_rate_floor = 0.50       # ≥50%（注册制后 55% 为优）；跌破 50% 但盈亏比 >1.5 仍合格
+win_rate_relief_pl_ratio = 1.5  # 〔原文值〕§10.1 胜率退路门槛：胜率跌破 floor 但盈亏比 > 1.5 仍判合格
+                                # （全典 §2.2 / 其 2024-06 实证：单月成功率 31.82% 靠盈亏比覆盖）
+pl_ratio_floor = 1.0        # 盈亏比 > 1.0（主指标）
+premium_hit_plus_pp = 5.0   # 隔日溢价命中率 > 随机基线 +5pp（初值）
+ice_buy_success_floor = 0.55  # 冰点抄底成功率 > 55%（初值）
+cohort_min_sample = 30      # §9.1 F7：触发样本 < 30 笔/季度 → 不出结论只积累
+
+[watch]
+# bc 深度研究观察池 (SPEC 20261130 §13; 全部〔初值〕待标定)
+max_active = 24              # 活跃 watch 上限；与 bc_review 24 行对齐
+ttl_days = 3                 # 观察 TTL（交易日）；bc 持有 1~5 日
+max_per_play_type = 3        # 同一战法每日最多研究数
+min_dim_pass = 4             # 六维至少通过数 (D1/D4/D6 关键维不得 insufficient)
+reentry_cooldown_days = 1    # 退出后再入冷却（C13）
+require_critical_dims = true # D1/D4/D6 不得 insufficient
+capacity_policy = "priority" # 容量满时按优先级纳入，不静默驱逐
+
+[research]
+# bc_research 研究批 (SPEC 20261130 §8; R2 已裁决 human_then_model)
+max_candidates = 12          # 每日研究候选上限（硬上限 16）
+timeout_s = 300              # 单批 LLM 超时
+max_tokens = 16384           # 输出上限（2026-12-01 截断事故后上调；截断仍自动拆批兜底）
+temperature = 0.0
+model = "deepseek-flash"     # 无人工时用官方模型默认二签 (R2)
+second_sign_mode = "human_then_model"   # R2 已裁决；human | human_then_model
+evidence_min_refs = 2        # 每维最少证据引用数（〔初值〕SPEC §6.2.2/附录 A 未设固定 3 条）
+report_schema_version = "bc_watch_research.v1"
+
+[scan]
+# 上游就绪闸（2026-09-15 补）。关键上游 = 当日 / 前一交易日**涨停池**（zt_pool 文档）：
+# 它同时喂「辨识度高度/炸板」二因子与 `_industry_of` 题材归属，后者牵连板块龙头位次
+# 与题材首日判定 —— 缺失即静默失真（2026-09-15 实证：afterclose 批注册槽 15:45，机器
+# 16:12 才开机错过计划槽位、实际 17:46 才启动，而 bc_scan 16:35 准时跑 → 当日涨停池为空，
+# 产物仍标 degraded=false，无任何告警）。
+# true  = 未就绪即 fail-closed：走撤回守卫（不产出当日池、不落因子/假设），待上游就绪后
+#         重跑（幂等原子替换）。
+# false = 照常产出但显式 degraded=true（产物 + 心跳 + UI + watchdog 四处可见）。
+#
+# 〔标定·2026-09-15，依据 = 上游迟到率实测〕默认取 **false**：
+#   · 实测口径：2026-08-19~09-15 共 20 个交易日，「当日 16:35 前有**同日**落库的涨停池」
+#     仅 15 日 ⇒ 到点率 75%、迟到/缺失率 **25%**（5 日：09-01~09-04 当日完全没落库、
+#     12 天后补；09-15 至今缺）。
+#   · 迟到日 100% 是「缺席」而非「晚到」（所有按时日的落地时刻都在 15:48~15:59，
+#     无一例落在 16:35 之后）⇒ 20:15 重试槽（scheduled_tasks.toml
+#     mynautilustrader_intel_bc_scan_retry）对这 5 日**一个也救不回**。
+#   · 严格档在 25% 的缺失率下会让影子期样本直接少四分之一（≥120 交易日门槛下的
+#     显著代价），而放宽档的降级是**显式可见**的（degraded 落产物/心跳/UI/bc_env，
+#     watchdog 告警），不再复现 2026-09-15 那种静默降级。
+#   · 后续：若上游可靠性改善（重试槽救回率上升）再收紧为 true —— 按参数表纪律只可收紧。
+require_upstream = false    # 〔标定·2026-09-15〕依据见上；改动须在 bc_validate 台账留痕
+# 行业覆盖硬线（2026-12-01 补；2026-12-03 用户裁决 R1/R2 改约束面，数值不变）：行业唯一
+# 口径 = 行情包封包时的全市场申万一级映射（industry_sw1）。映射可用时，题材维必需候选
+# （当日涨停与断板候选）中 industry 空值占比 > 本阈值 → 产物 degraded=true
+# + reason=industry_missing，下游按 SPEC §8.7 不写新 watch；映射整体不可用另记「行业源
+# 不可用」；单票缺行业只进 input_gaps / industry_missing_n，不降级。
+industry_missing_max_ratio = 0.50   # 〔初值〕待标定；0.50 = 涨停/断板候选半数以上无行业即降级
+
+# 新股未分类豁免（2026-12-04 N-1）：前一日涨停行缺申万行业，且行情包 instrument_detail.OpenDate
+# 证实上市不超过本值（自然日，相对扫描业务日）时，视为「新股申万尚未分类」，不计
+# prev_limit_industry_missing_n、不令当日其他涨停票题材首日不可判；单列
+# input_gaps.prev_limit_new_listing_unclassified（reason=new_listing_unclassified）。
+# 上市日未知或超窗的缺行业行仍按缺失处理（fail closed）。0 = 关闭豁免。
+new_listing_unclassified_days = 30  # 〔初值〕待标定；约 20 个交易日
+
+# ── 股票池契约接入 (.trae/rules/pool_contract.md, 2026-09-14) ──
+[lane]
+name = "bc"
+observation_min_days = 120   # C14 晋级门槛锚: research_data_readiness ≥120 交易日 (不新立数字)
+
+[auction]
+# 池级竞价规则集注册 (C5 三件套: 共享输入/共享框架/每池规则集; 参数本体仍在下段各自表内)
+# 【接线状态 · 2026-11-24 审计 BC-16 核实】本段是契约声明层登记 (pool_contract §4/§5),
+# 当前**无运行期解析方**: bc.params 不读本段, 共享校验执行器尚未抽出 (契约 §5 两阶段注),
+# 故不对任何 bc 候选产生竞价否决/确认动作; next_day_min 今日只被 baserate 研究口径消费。
+# 本段由 tests/test_pool_params_contract_20260914.py 钉住, 属契约声明, 勿当死键删除。
+veto_rules = []              # 无否决型 —— 「高开>7% 拒」是 st 族规则, 对回踩池是错杀 (契约 §4 矩阵)
+confirm_rules = ["next_day_min"]   # 确认型: T+1 开盘溢价确认, 参数见 [premium] (B3 初值待标定)
+banding_rules = []           # 待研究
+
+[contract]
+# C10 中央保留字段（资金安全类, risk.yaml 中央唯一, 泳道禁止重写）
+central_reserved = ["position_limits", "daily_loss", "order_rate", "price_protection", "circuit_breaker", "emergency_stop", "live_trading_gate"]
+# C10 泳道自管字段（策略语义类, 本泳道独占）
+lane_reserved = ["env_gate", "premium_confirm", "cooldown"]

@@ -1,0 +1,244 @@
+# 批任务产出登记表 —— 「批到底有没有产出东西」的唯一权威源 (2026-09-17)
+#
+# 权威性: 本文件 > 各批 run.py 内部路径常量 > 文档描述。
+# 消费方: scripts/batch_output_sentinel.py (产出哨兵); 禁第二份产出清单实现。
+# 校验: tests/test_batch_output_sentinel_20260917.py 钉子 (任务名 ⊆ scheduled_tasks.toml;
+#       glob 不得逃逸仓根 —— 防登记表写错让巡检去读仓外路径)。
+#
+# 为什么需要本表
+# --------------
+# 现有两层监控的可见面都不含「产物本身」:
+#   * task_health_sentinel   只读 schtasks (退出码/错过运行/当日未运行/挂死);
+#   * intel_batch_watchdog   只读**批自己写的心跳** (存在性/date/ok/degraded/age)。
+# 两层的交集之外有一类盲区: **批跑完、rc=0、心跳也写了, 但产物没更新**。
+# 2026-09-16 pool_series 实证: 16:35 起跑超时失败 → 心跳 ok=false → 两次自动
+# 重跑仍超时; 产物库 `data/intel_replay/pool_series.sqlite` 的
+# `MAX(trade_date)` 实测停在 2026-09-15 (2026-09-17 复算: 1754 行全为 09-15),
+# 而 intel_batch_watchdog 2186 行日志中 pool_series 出现 0 次 (当时尚未纳入
+# 它的终态白名单) ⇒ 策略消费层断供两日无人可见。产出维度此前没有任何巡检者。
+#
+# 登记范围 (2026-09-17 首版)
+# --------------------------
+# 只登记**实测有明确单一产物落点**的批: 19 条池类批 + pool_series。
+# 落点来源 = 各批心跳 message 里的 "→ <path>" 机械提取 + 逐条存在性核实
+# (探针产物 data/intel/batch_output_discovery.json), 非推测。
+# 其余批 (数据采集/分析/门禁家族) 暂不登记 —— 产出哨兵对未登记批只做
+# 「注册常量 + LastResult」两源, 并在报告 `coverage.output_unregistered` 里
+# 显形为**登记缺口工作量清单**, 不假装已覆盖。
+#
+# 新鲜度判据
+# ----------
+# 取 outputs 全部 glob 命中的**最新 mtime**, 与「该批最近一次应跑时刻」
+# (由 configs/scheduled_tasks.toml 注册常量算出) 比较:
+#   mtime >= 应跑时刻            → 新鲜
+#   mtime <  应跑时刻            → OUTPUT_STALE
+#   一条都没命中                 → OUTPUT_MISSING
+# 语义边界 (已知限制, 不隐瞒): mtime 只证「文件被写过」, **不证内容新鲜**。
+# 内容水位 (如 pool_series 的 `MAX(trade_date)`) 属层 2-A, 见
+# docs/产出内容级新鲜度判据_SPEC_20260917.md §3; 本表不做 (防同语义双实现)。
+#
+# 完整性兜底 (层 2-C, 2026-09-18 起)
+# ----------------------------------
+# 命中产物写入静置满 60s 后, 另判「写了个半截」: 0 字节 / JSON 解析失败 /
+# sqlite 损坏 (头部截断 或 PRAGMA quick_check 非 ok) → ARTIFACT_CORRUPT。
+# 与 OUTPUT_STALE **相互独立**, 半截产物正是「mtime 新 + 内容坏」同时命中。
+# 不判大小骤降 (需滚动基线) 与业务水位 (层 2-A)。
+#
+# 时段窗 (window 键, 选填; 2026-09-18 起)
+# ---------------------------------------
+# 只在**运行窗口内**才判产出新鲜度。窗口外批合法自退 (非交易日 / 盘中窗口以
+# 外), 此时「最近一次应跑时刻 = now - 2×interval」无意义 ⇒ 判即假红。
+#   window = "trading_session"   交易日 09:30-15:00
+#                                (单源 = intel_batch_watchdog._in_producer_window
+#                                 → my_trader_pkg.intel.live_scan.in_trading_session)
+#   window = "info_session"      每日 07:00-23:00 (live_scan.in_info_session)
+#   不写该键                      = always, 恒判 (旧行为, 逐字等价)
+# 窗口谓词一律**委托既有单源**, 本表只声明「用哪个窗口」, 不定义窗口边界。
+# ⚠ 登记时段窗批之前先核实其**落点节奏**: 单轮耗时接近或超过节拍的批
+#   (如 thermo_intra 实测 4-7 个快照/日、单轮 45-80min) 即便加了窗口也会在
+#   窗口内误报 OUTPUT_STALE —— 这类批的判据应走层 2-A 内容水位, 不要登记 mtime。
+#
+# 内容水位 (content 键, 选填; 层 2-A, 2026-09-18 起)
+# ------------------------------------------------
+# mtime 只证「文件被写过」; content 键给出一条**声明式**探针, 判「内容是否新鲜」。
+#   content = "sqlite:<表>:max(<列>)"     该列最大值即水位, 值须为 ISO 日期
+#   content = "pool_projection:<泳道>"   五池初筛按最近已完成交易排程槽验收；
+#     日期路径、摘要与有效性复用原生产者/UI，合法空集仍有效；MT 只认发布指针，
+#     允许次交易日业务键与同排程扫描日兼容，pending 不回退。
+# 期望值 = 「最近一次**已完成**运行应达到的交易日」, 由
+# my_trader_pkg.market.trading_session 单源派生 (previous_trading_day + is_trading_day);
+# 水位 < 期望 ⇒ CONTENT_STALE (与 OUTPUT_STALE **独立**并列)。
+# ⚠ 禁给每批手写 SQL —— 那会变成 N 份平行实现 (SPEC §4); 只认上面登记的形态,
+#   新形态须在哨兵 _CONTENT_* 里显式登记 (白名单, 非法表达式不猜)。
+# ⚠ 取不到水位 (WAL/权限/表名写错) **不报红**, 但会在报告 coverage.content_unreadable
+#   里显形 —— 登记了探针就得能看出它到底有没有生效。
+#
+# 新增批: 先改 configs/scheduled_tasks.toml, 再在本表登记产物 glob; 两处
+# 任务名必须一致 (产出哨兵对「TOML 有而本表无」按登记缺口处理, 不报红)。
+
+[tasks.mynautilustrader_intel_st_scan]
+content = "pool_projection:st"
+outputs = ["data/intel/st_pools/st_primary_*.json"]
+note = "短线涨停生态初筛 (工作日 16:30)"
+
+[tasks.mynautilustrader_intel_st_review]
+outputs = ["data/intel/st_pools/reviews/st_review_*.json"]
+note = "短线池 DSH 六维快评 (工作日 19:36)"
+
+[tasks.mynautilustrader_intel_st_core]
+outputs = ["data/intel/st_pools/st_core_*.json"]
+note = "短线池盘前作战清单 (工作日 08:30)"
+
+[tasks.mynautilustrader_intel_st_validate]
+outputs = ["data/intel/st_pools/st_validate_*.json"]
+note = "短线池周五验证 (周五 17:55)"
+
+[tasks.mynautilustrader_intel_ms_scan]
+content = "pool_projection:ms"
+outputs = ["data/intel/ms_pools/ms_primary_*.json"]
+note = "中短线连板初筛 (工作日 16:25)"
+
+[tasks.mynautilustrader_intel_ms_trend]
+outputs = ["data/intel/ms_pools/ms_trend_*.json"]
+note = "中短线趋势初筛 (周五 18:55)"
+
+[tasks.mynautilustrader_intel_ms_review]
+outputs = ["data/intel/ms_pools/reviews/ms_review_*.json"]
+note = "中短线五维快评 (每个交易日 19:15)"
+
+[tasks.mynautilustrader_intel_ms_validate]
+outputs = ["data/intel/ms_pools/validation/ms_validate_*.json"]
+note = "中短线验证 (周五 19:35)"
+
+[tasks.mynautilustrader_intel_mt_catalyst]
+outputs = ["data/intel/mt_pools/catalyst/mt_catalyst_*.json"]
+note = "中线池催化剂日批 (工作日 15:55)"
+
+[tasks.mynautilustrader_intel_mt_scan]
+content = "pool_projection:mt"
+outputs = ["data/intel/mt_pools/mt_primary_*.json"]
+note = "中线池初筛 (周五 17:25)"
+
+[tasks.mynautilustrader_intel_mt_validate]
+outputs = ["data/intel/mt_pools/validation/mt_validate_*.json"]
+note = "中线池验证 (周五 17:45)"
+
+[tasks.mynautilustrader_intel_mt_review]
+outputs = ["data/intel/mt_pools/reviews/mt_review_*.json"]
+note = "中线池月度六维快审 (周五 18:35 触发, 月末交易周周五锚定; 哨兵按 pool_cadence 锚定日判)"
+
+[tasks.mynautilustrader_intel_mt_core]
+outputs = ["data/intel/mt_pools/mt_core_*.json"]
+note = "中线池月度重评 (周五 18:45 触发, 月末交易周周五锚定; 哨兵按 pool_cadence 锚定日判)"
+
+[tasks.mynautilustrader_intel_lt_scan]
+content = "pool_projection:lt"
+outputs = ["data/intel/lt_pools/lt_primary_*.json"]
+note = "长线池初筛 (周五 17:05)"
+
+[tasks.mynautilustrader_intel_lt_review]
+outputs = ["data/intel/lt_pools/reviews/lt_review_*.json"]
+note = "长线池月度六维快审 (周五 18:05 触发, 月末交易周周五锚定; 哨兵按 pool_cadence 锚定日判)"
+
+[tasks.mynautilustrader_intel_lt_core]
+outputs = ["data/intel/lt_pools/lt_core_*.json"]
+note = "长线池核心重组 (周五 18:25 触发, 三大一小锚定: 5/9/11 月首个完整交易周周五 + 2 月首个周五; 哨兵按 pool_cadence 锚定日判)"
+
+# bc 四批 glob 只认规范产物 bc_<种类>_<八位日期>.json (D-07, 2026-12-03): 宽 glob
+# 会命中失败收据 / 补跑收据 / 版本归档 (bc_research_*.rN.<hash>.json) 与历史回补件
+# (bc_primary_*.historical.json), 使「只有失败收据」被读成已产出。
+[tasks.mynautilustrader_intel_bc_scan]
+content = "pool_projection:bc"
+outputs = ["data/intel/bc_pools/bc_primary_[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].json"]
+note = "爱在冰川池初筛 (工作日 16:35); bc_scan_retry 20:15 与主批共用同一产物, 不入本表"
+
+[tasks.mynautilustrader_intel_bc_research]
+outputs = ["data/intel/bc_pools/bc_research_[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].json"]
+note = "爱在冰川深度研究观察 (工作日 17:40); bc_research_retry 19:10 与 bc_research_late 21:30 (冰川池审计 A-08) 均与主批共用同一产物, 不入本表"
+
+[tasks.mynautilustrader_intel_bc_review]
+outputs = ["data/intel/bc_pools/bc_review_[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].json"]
+note = "爱在冰川池盘前作战清单 (工作日 08:20)"
+
+[tasks.mynautilustrader_intel_bc_validate]
+outputs = ["data/intel/bc_pools/bc_validate_[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].json"]
+note = "爱在冰川池周五验证 (周五 17:10)"
+
+# 打板泳道 (SPEC 20261218 §8, P1): 三族初筛池日文件 lu_b{1,2,3}_scan_<八位日期>.json，同 bc 只认
+# 规范产物名（不命中失败收据与版本归档）。
+[tasks.mynautilustrader_intel_lu_scan]
+outputs = ["data/intel/lu_pools/lu_b[123]_scan_[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].json"]
+note = "打板泳道初筛 (工作日 16:55; 借 bc_scan 盘后行情包)"
+
+[tasks.mynautilustrader_intel_pool_series]
+outputs = ["data/intel_replay/pool_series.sqlite"]
+content = "sqlite:pool_series:max(trade_date)"
+note = "池序列重建批 (工作日 16:35); 2026-09-16 事故载体 —— 本表登记的直接动机。content 探针即该事故的正面判据: 当时库 mtime 当日新 (两次重跑都写过), MAX(trade_date) 却停在前一日"
+
+# ---------------------------------------------------------------------------
+# 2026-09-17 夜 · 登记缺口按域补齐 · 第 1 批 (信息采集/池分析报告族, 7 条)
+# 落点来源: 机械发现脚本按批次 slug 在 data/ 下扫候选 + 逐条核对「文件名带日期
+# 且 mtime 与当日应跑时刻吻合」。产物一律限定在 data/intel/reports/ 与
+# data/intel/<域>/ 下 —— 心跳文件 (data/intel/heartbeat/*.json) **一律不登记**:
+# 心跳是批自己写的自述, 拿它当产出会退化成与 intel_batch_watchdog 同源的检查
+# (同语义双实现), 且掩盖「心跳写了但产物没落」这一本表要抓的形态。
+# 剩余 55 条缺口与「暂不登记的理由」见
+# docs/产出内容级新鲜度判据_SPEC_20260917.md §3。
+# ---------------------------------------------------------------------------
+
+[tasks.mynautilustrader_intel_call_auction]
+outputs = ["data/intel/call_auction/call_auction_primary_*.json"]
+note = "集合竞价三级池 (工作日 09:25); primary/high/mid 三档, 取 primary 为主产物"
+
+[tasks.mynautilustrader_intel_cohort]
+outputs = ["data/intel/reports/cohort_*.json"]
+note = "池 cohort 淘汰统计周批 (周五 16:20)"
+
+[tasks.mynautilustrader_intel_layer_validate]
+outputs = ["data/intel/reports/layer_validate_*.json"]
+note = "分层验证周报 (周五 16:30)"
+
+[tasks.mynautilustrader_intel_consistency]
+outputs = ["data/intel/reports/consistency_*.json"]
+note = "一致性批 (周五 16:15)"
+
+[tasks.mynautilustrader_agent_judge_weekly]
+outputs = ["data/intel/reports/judge_weekly_*.json"]
+note = "周度裁决 (周日 20:00); 注意任务名无 intel_ 前缀, 与批次 slug judge_weekly 不同形"
+
+[tasks.mynautilustrader_intel_call_auction_p3a]
+outputs = ["data/intel/reports/call_auction_p3a_gain_report_*.json"]
+note = "集合竞价池 P3 周度回测 (周五 17:05); 同批另出 .md 与 calibration, 取 gain_report 的 json 为主产物"
+
+[tasks.mynautilustrader_intel_census]
+outputs = ["data/intel/strategy_census/strategy_census_*.json"]
+note = "策略普查周批 (周五 16:50)"
+
+# ---------------------------------------------------------------------------
+# 2026-09-18 · 时段窗机制落地时**刻意不登记**的三条分钟批 (逐条给理由)
+# ---------------------------------------------------------------------------
+# schtasks 里 type="minute" 共 8 条, 其中 5 条是 watchdog (产物即状态文件, 按
+# 本表头部铁律不得登记)。余 3 条真产出批逐条核实如下 —— 三条**全部不登记**,
+# 理由各自不同, 均属「登记了会变成假阳性闸门」:
+#
+# 1) mynautilustrader_intel_thermo_intra
+#    产物落点明确: data/intel/thermometer_intra/thermo_intra_YYYYMMDD_HHMM.json
+#    但**落点节奏远低于节拍**: 2026-09-14 起实测仅 4-7 个快照/日 (节拍 5min,
+#    窗口内应约 49 个), 且 slot→落盘滞后 60-90min (09-17 的 slot 14:35 至
+#    15:54 才落盘); 上游文档另记 p90 滞后 30.0min。
+#    ⇒ 加 window 只能消掉「夜间假红」, 窗口内照样误报。若要覆盖该批, 应走
+#    层 2-A 读快照内的 slot 字段, 而非 mtime。
+#    附带发现 (待专项): 该批落点数量自 09-14 起骤降, 疑单轮耗时 45-80min
+#    超过 5min 节拍 + IgnoreNew 拒跑 ⇒ 快照分辨率跌破设计值。
+#
+# 2) mynautilustrader_intel_live
+#    产物 = 落库 (intel.sqlite 的 documents / doc_attribution), **无独立文件**;
+#    其 logs/run_batch_live_*.log 是自述日志 (同心跳性质), 按铁律不得登记
+#    ⇒ 归层 2-B (心跳水位透传), 不进文件判据。
+#
+# 3) mynautilustrader_intel_gov_watch
+#    唯一落盘 = data/intel/gov_watch_seen.json, 是**去重状态文件** (它的存在
+#    只证「跑过并记了已读」), 与心跳同性质 ⇒ 同样归层 2-B, 不进文件判据。
+#
+# 结论: 时段窗机制已就绪 (见脚本 in_producer_window 与钉子), 但**当前无批可
+# 安全登记** —— 这是实测结论, 不是遗漏。三条批的处置随层 2-A/2-B 推进。

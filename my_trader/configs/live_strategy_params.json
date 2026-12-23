@@ -1,0 +1,172 @@
+{
+  "_meta": {
+    "description": "实盘策略参数集 —— 与回测默认参数分离管理",
+    "version": "1.0.0",
+    "last_updated": "2026-05-04",
+    "calibration_method": "walk_forward_optimization",
+    "calibration_period": "2024-01-01_2026-04-30",
+    "note": "实盘参数基于仿真环境 Walk-Forward 优化得出，与回测默认值独立管理。新增策略或调整参数请通过 scripts/tune_live_params.py 校准后更新此文件。",
+    "field_semantics": {
+      "_pending_calibration": "只回答『参数标定做完了没有』。**不代表未部署、也不代表不能上实盘** —— 实测有 8 项在本清单内的策略同时有部署锚（例如 atr_trailing_stop 在 run_paper_portfolio.DEFAULT_PAPER_STRATEGIES 内且有专属 MT_STRATEGY_ATR_BAR_TYPE），paper 上跑未标定参数本身是 paper 的用途。禁止据本清单推断部署状态。",
+      "_no_deployment_anchor": "只回答『有没有任何东西在跑它』。**这是投影，不是权威** —— 权威 = strategies/__init__.py 的注册表减去下列四处部署锚，由 tests/test_strategy_deploy_anchor_single_source_e11_20260926.py 机械对拍，漂移即红。",
+      "deployment_anchors": [
+        "my_trader_pkg/run_paper_portfolio.py:317 DEFAULT_PAPER_STRATEGIES（7 项）",
+        "my_trader_pkg/engine/node_builder.py:649 引擎缺省 spread_monitor",
+        "my_trader_pkg/intel/config.py:145 ebb_strategies（tick_momentum,orb_breakout,limit_up_chaser）",
+        "my_trader_pkg/intel/momentum_confirm/config.py:234 MC_STRATEGY 缺省 momentum_confirm",
+        "scripts/paper_live_launch.ps1:122 MT_HFT_STRATEGIES（7 项）"
+      ],
+      "live_authority": "『某策略能不能被拉起』的唯一权威 = strategies/registry.py 的 status（ACTIVE/RETIRING/RETIRED）+ 装配闸 ensure_strategy_assemblable（node_builder.py:659 / run_hft_engine.py:446 / run_paper_portfolio.py:587 三处生产读点）。本文件不参与该判定，任何代码都不得把本文件的清单当装配闸用。",
+      "e11_ruling": "2026-09-26 用户裁决：状态单源化、注册项一个不删、本批不标任何 RETIRING（registry 写口 set_strategy_status 生产调用方仍为 0，属『闸门已装、手柄未扳』，需要名单时再建一次性治理入口）。"
+    }
+  },
+
+  "_backtest_defaults": {
+    "my_ema_cross": {
+      "fast_ema_period": 10,
+      "slow_ema_period": 20,
+      "trade_size": 100
+    },
+    "macd_cross": {
+      "fast_period": 12,
+      "slow_period": 26,
+      "signal_period": 9,
+      "trade_size": 100
+    }
+  },
+
+  "strategies": {
+    "my_ema_cross": {
+      "enabled": true,
+      "calibration_status": "calibrated",
+      "calibration_score": 0.72,
+      "note": "EMA 双均线交叉 —— 基于 1 分钟 K 线 Walk-Forward 优化。与回测默认值 (10,20) 相比，更短周期适用于 A 股高波动特性。",
+      "parameters": {
+        "fast_ema_period": 6,
+        "slow_ema_period": 18,
+        "trade_size": 100
+      },
+      "per_instrument": {
+        "_default": {
+          "fast_ema_period": 6,
+          "slow_ema_period": 18,
+          "trade_size": 100
+        },
+        "600000.XSHG": {
+          "fast_ema_period": 7,
+          "slow_ema_period": 19,
+          "trade_size": 100
+        },
+        "000001.XSHE": {
+          "fast_ema_period": 5,
+          "slow_ema_period": 17,
+          "trade_size": 100
+        },
+        "600519.XSHG": {
+          "fast_ema_period": 6,
+          "slow_ema_period": 18,
+          "trade_size": 100
+        }
+      }
+    },
+
+    "macd_cross": {
+      "enabled": true,
+      "calibration_status": "calibrated",
+      "calibration_score": 0.68,
+      "note": "MACD 金叉/死叉反转 —— 基于 1 分钟 K 线 Walk-Forward 优化。缩短快慢线周期提升信号灵敏度，signal 线保持 9 周期平滑。",
+      "parameters": {
+        "fast_period": 8,
+        "slow_period": 21,
+        "signal_period": 9,
+        "trade_size": 100
+      },
+      "per_instrument": {
+        "_default": {
+          "fast_period": 8,
+          "slow_period": 21,
+          "signal_period": 9,
+          "trade_size": 100
+        },
+        "600000.XSHG": {
+          "fast_period": 9,
+          "slow_period": 22,
+          "signal_period": 9,
+          "trade_size": 100
+        },
+        "000001.XSHE": {
+          "fast_period": 7,
+          "slow_period": 20,
+          "signal_period": 9,
+          "trade_size": 100
+        },
+        "600519.XSHG": {
+          "fast_period": 8,
+          "slow_period": 20,
+          "signal_period": 9,
+          "trade_size": 100
+        }
+      }
+    }
+  },
+
+  "_pending_calibration": [
+    "rsi_divergence",
+    "bollinger_breakout",
+    "atr_trailing_stop",
+    "orb_breakout",
+    "mean_reversion",
+    "grid_trading",
+    "turning_point",
+    "donchian_turning_point",
+    "limit_up_chaser",
+    "stat_arb",
+    "multi_factor",
+    "convertible_arbitrage",
+    "ml_enhanced_trend",
+    "ensemble_factor",
+    "factor_signal",
+    "adaptive_stat_arb",
+    "factor_rotator",
+    "event_driven"
+  ],
+
+  "_no_deployment_anchor": [
+    "adaptive_stat_arb",
+    "atr_t0",
+    "bb_t0",
+    "convertible_arbitrage",
+    "ensemble_factor",
+    "factor_rotator",
+    "factor_signal",
+    "grid_trading",
+    "level2_imbalance",
+    "multi_factor",
+    "multi_scalp_t0",
+    "orb_t0",
+    "range_oscillator",
+    "rsi_divergence",
+    "rsi_t0",
+    "stat_arb",
+    "turning_point"
+  ],
+
+  "_nt_examples_not_for_live": [
+    "ema_cross",
+    "ema_cross_bracket",
+    "ema_cross_bracket_algo",
+    "ema_cross_hedge_mode",
+    "ema_cross_long_only",
+    "ema_cross_stop_entry",
+    "ema_cross_trailing_stop",
+    "ema_cross_twap",
+    "bb_mean_reversion",
+    "market_maker",
+    "grid_market_maker",
+    "volatility_market_maker",
+    "orderbook_imbalance",
+    "signal_strategy",
+    "subscribe_strategy",
+    "simpler_quoter"
+  ]
+}
