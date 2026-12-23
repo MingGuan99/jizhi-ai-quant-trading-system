@@ -1,0 +1,72 @@
+# 打板泳道（lu）参数骨架 —— SPEC 20261218 v1.9（docs/architecture/打板泳道股票池建设方案_SPEC_20261218.md）
+#
+# P1 只消费 [universe] [height] [paper] 三段；其余段（容量、竞价规则集、环境闸）先按 SPEC 初值登记，
+# 实现分别在 P2（深度池）、P3（核心池与竞价校验）接线前不生效。全部池 deployable=False，不接下单路径。
+# 数值均为初值：有 P0 研究出处的标「出处」，其余标「待标定」，影子期只留痕不拦截（契约 C6）。
+
+[lane]
+name = "lu"
+label = "打板"
+# C14 观察期锚：research_data_readiness ≥120 交易日（契约 C14，不另立数字）
+observation_min_days = 120
+
+[contract]
+# C10 中央保留字段（risk.yaml 中央唯一，本泳道不得重写）
+central_reserved = [
+    "position_limits",
+    "daily_loss",
+    "order_rate",
+    "price_protection",
+    "circuit_breaker",
+    "emergency_stop",
+    "live_trading_gate",
+]
+lane_reserved = []
+
+[universe]
+# §5.1 可投性硬闸（2026-12-19 用户裁决）：剔 ST、*ST；北交所不纳入；上市未满 7 个交易日剔除
+# （上市首日记第 1 日，信号日是第 7 个交易日或更晚才纳入）；第 7~30 日打 ipo_recent 标记单列统计
+ipo_min_trading_days = 7
+ipo_recent_max_trading_days = 30
+exclude_bse = true
+exclude_st = true
+
+[height]
+# §5.9 首板限高闸与低位线（出处 P0 研究 §10）；P1 只算读数与 height_zone，深度池准入（P2）才拦截
+runup_days = 5
+runup_cap = 0.10
+near_high_days = 60
+near_high_min_distance = 0.06
+low_days = 120
+low_drawdown = 0.40
+# LU-H4 集中反弹日：T 日低位区首板超过该只数（初值待标定）
+rebound_day_low_count = 10
+
+[paper]
+# §5.7 / §5.8 纸面结算口径（2026-12-20 用户裁决 §14-14 ~ §14-16）
+quote_cap = 0.04            # 竞价买报价上限：三个板位统一昨收 +4%
+low_hang_k_b1 = 0.02        # 低挂·昨收锚：首板 −2%
+low_hang_k_b2 = 0.03        # 二板 −3%
+low_hang_k_b3 = 0.03        # 三板 −3%
+cost = 0.002                # 往返成本（与 P0 研究同口径）
+hold_max = 15               # X1 连板续持最长交易日数
+strict_fill_ratio = 0.998   # 低挂严格成交：盘中最低须跌穿挂单价 0.2%
+# 默认组合：首板、二板 E-A+X1 并列 E-B1+X1；三板 E-A+X3 并列 E-B1+X3，E-A+X1 作对照
+default_combos_b1 = ["E-A+X1", "E-B1+X1"]
+default_combos_b2 = ["E-A+X1", "E-B1+X1"]
+default_combos_b3 = ["E-A+X3", "E-B1+X3", "E-A+X1"]
+
+[capacity]
+# §5.7 容量（P2/P3 生效；二板、三板深度与核心池暂缓建设，§14-17）
+watch_b1 = 15
+watch_b2 = 6
+watch_b3 = 3
+core_b1 = 5
+core_b2 = 3
+core_b3 = 2
+
+[auction]
+# C5 规则集三件套（§5.5，P3 接线）。LU-A1 低开否决、LU-A3 报价上限；末段预检暂不建（§14-13）
+veto_rules = ["LU-A1"]
+confirm_rules = []
+banding_rules = ["LU-A3"]

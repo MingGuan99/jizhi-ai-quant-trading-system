@@ -1,0 +1,62 @@
+# 证券代码分类规则 (D-11 收敛: 从代码硬编码迁移到配置文件)
+#
+# 由 adapters/common/constants.py:classify_instrument() 和
+# execution_shared.py 共用, 替代原来的 if-elif 链.
+#
+# 规则按优先级从高到低排序, 按顺序匹配第一个满足前缀 + 市场条件的规则.
+# 若未匹配则 fallback 到 SSE_STOCK / SZSE_STOCK / DEFAULT.
+
+version: 1
+
+rules:
+  # ── 科创板 (SSE 688/689, 689 为科创板存托凭证) ──
+  - prefixes: ["688", "689"]
+    market: SSE
+    type: SSE_STOCK
+
+  # ── 创业板 (SZSE 300/301) ──
+  - prefixes: ["300", "301"]
+    market: SZSE
+    type: SZSE_STOCK
+
+  # ── 北交所 (8/9 开头) ──
+  - prefixes: ["8", "9"]
+    market: ANY
+    type: BSE_STOCK
+
+  # ── 沪市 ETF (5 开头) ──
+  - prefixes: ["5"]
+    market: SSE
+    type: SSE_ETF
+
+  # ── 深市 ETF (15/16 开头) ──
+  - prefixes: ["15", "16"]
+    market: SZSE
+    type: SZSE_ETF
+
+  # ── 沪市可转债 (11 开头) ──
+  - prefixes: ["11"]
+    market: SSE
+    type: SSE_CB
+
+  # ── 深市可转债 (12/13 开头) ──
+  - prefixes: ["12", "13"]
+    market: SZSE
+    type: SZSE_CB
+
+  # ── 沪市债券 ──
+  - prefixes: ["011", "012", "013", "018", "019"]
+    market: SSE
+    type: SSE_BOND
+
+  # ── 深市债券 (1 开头) ──
+  - prefixes: ["1"]
+    market: SZSE
+    type: SZSE_BOND
+
+# 默认 fallback (当 security_id 非空, market 已知但未匹配时)
+fallback:
+  SSE: SSE_STOCK
+  SZSE: SZSE_STOCK
+  BSE: BSE_STOCK
+  DEFAULT: DEFAULT

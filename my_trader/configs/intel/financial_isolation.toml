@@ -1,0 +1,7 @@
+# 财务输入单票隔离阈值（BC-11 / LM-05；唯一实现 my_trader_pkg/intel/market_data/financial_isolation.py）
+# 财务表里个别票的行坏（披露身份冲突、报告期晚于披露、披露晚于业务日、重复、字段非法）只隔离该票，
+# 不拖垮整张财务表；被隔离票数占比严格超过 max_isolated_ratio 才整体拒绝（视为上游整体异常）。
+# 被隔离的票财务按“未知”处理，不当零；数量与原因进入产物 coverage 与泳道心跳。
+schema_version = 1
+max_isolated_ratio = 0.1
+detail_cap = 50

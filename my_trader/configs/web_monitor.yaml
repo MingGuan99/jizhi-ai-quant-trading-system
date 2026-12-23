@@ -1,0 +1,60 @@
+# =============================================================================
+# my_trader Web Monitor 运行时配置模板
+#
+# 用法:
+#   1. 复制本文件为 web_monitor.yaml 并修改参数
+#   2. 通过环境变量 MT_WEB_CONFIG=configs/web_monitor.yaml 或直接设置对应环境变量
+#   3. 环境变量优先级高于本文件中的值
+# =============================================================================
+
+# ── 认证 ──────────────────────────────────────────────────────────
+auth:
+  # 是否启用认证（JWT + API Key）
+  enabled: true
+  # API Key（留空 = 通过环境变量 MT_WEB_API_KEY 设置）
+  api_key: ""
+  # JWT 密钥（留空 = 通过环境变量 MT_WEB_JWT_SECRET 设置）
+  jwt_secret: ""
+  # JWT 过期时间（分钟）
+  jwt_expire_minutes: 120
+  # 未认证 WebSocket 连接最大数
+  max_unauthenticated_ws: 30
+  # 未认证连接存活超时（秒）
+  unauth_timeout_seconds: 30
+
+# ── 服务 ──────────────────────────────────────────────────────────
+server:
+  # 监听地址（生产环境应通过 nginx 反向代理暴露，默认仅本地）
+  host: "127.0.0.1"
+  # 监听端口
+  port: 8000
+  # CORS 允许来源（逗号分隔的域名列表，生产环境必须显式白名单）
+  cors_origins: "http://localhost:3000,http://localhost:8000"
+  # 是否允许 CORS 凭据（声明以运行期为权威：具名白名单 origin 默认允许；通配 "*" 时运行期自动关闭）
+  cors_allow_credentials: true
+
+# ── IPC 桥 ────────────────────────────────────────────────────────
+ipc:
+  # 命令超时（秒）
+  command_timeout: 3.0
+  # 事件订阅重连退避（秒）
+  reconnect_delay: 2.0
+
+# ── 限流 ──────────────────────────────────────────────────────────
+rate_limit:
+  # 每窗口最大消息数
+  max_messages_per_window: 120
+  # 窗口（秒）
+  window_seconds: 60.0
+
+# ── 模拟数据（仅开发用） ──────────────────────────────────────────
+simulation:
+  # 是否启用模拟数据
+  enabled: false
+  # 模拟标的列表
+  instruments:
+    - "600000.SH"
+    - "600036.SH"
+    - "000001.SZ"
+  # 模拟数据推送间隔（秒）
+  ticker_interval: 1.0

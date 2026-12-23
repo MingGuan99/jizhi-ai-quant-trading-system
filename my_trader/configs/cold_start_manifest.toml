@@ -1,0 +1,50 @@
+# 发行栈冷启动清单（交付面-2）—— P2-08，2026-09-25 平台总谱 §3
+#
+# ## 为什么需要它
+# 4 个常驻进程的**拉起顺序**原先只存在于 `my_trader_pkg/run_xtquant_launcher.py` 的
+# **硬编码调用序**里（web_monitor → hft_engine → strategy_worker → ai_service；
+# 源序 1109 / 1124 / 1153 / 1157），既不可读、也无法机械校验 —— 重启后
+# 「谁先谁后、谁默认不开」全靠读过那段代码的人记得。
+#
+# ## 本清单照实记录**门控**（不把「默认关」写成「默认开」）
+# · `web_monitor` / `hft_engine` —— **默认开**（`--no-web` / `--no-engine` 可关）；
+# · `strategy_worker` / `ai_service` —— **默认关**（R6-08：`--with-worker` / `--with-ai`），
+#   且**安全模式下被折算为假**（后端反复失败时少拉起两个进程 = 少两个故障面）。
+#
+# ## 判据（钉子 `tests/test_cold_start_manifest_20260925.py`）
+# ① 清单 `callable` 按 `launch_order` 升序的序列 == launcher 源码里 `_start_*()` 调用的**行序**；
+# ② 每个 `callable` 在 launcher 里有 `def`；
+# ③ `gate` 里的开关 token（`--xxx`）必须出现在 launcher 源码中；
+# ④ `requires` 列的符号必须出现在 launcher 源码中；
+# ⑤ 本文件随包（`tauri.conf.json` 的 `resources/app/configs/**/*` 覆盖它）。
+# ⇒ 任一侧改动而不改另一侧 = **红**（防「清单与实现两张皮」）。
+
+schema_version = 1
+
+[[resident]]
+id = "web_monitor"
+launch_order = 1
+callable = "_start_web_monitor"
+gate = "--no-web（默认开）"
+requires = ["secure_env"]
+
+[[resident]]
+id = "hft_engine"
+launch_order = 2
+callable = "_start_hft_engine"
+gate = "--no-engine（默认开；qmt_env 缺失则不拉）"
+requires = ["secure_env", "qmt_env"]
+
+[[resident]]
+id = "strategy_worker"
+launch_order = 3
+callable = "_start_strategy_worker"
+gate = "--with-worker（默认关；安全模式折算为假）"
+requires = ["secure_env"]
+
+[[resident]]
+id = "ai_service"
+launch_order = 4
+callable = "_start_ai_service"
+gate = "--with-ai（默认关；安全模式折算为假）"
+requires = ["secure_env"]

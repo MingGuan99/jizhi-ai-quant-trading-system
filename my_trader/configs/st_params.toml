@@ -1,0 +1,35 @@
+# st 泳道（短线连板族）参数总表 —— 骨架（2026-09-14, 股票池契约实施序第 2 步）
+# 权威 = .trae/rules/pool_contract.md（条款）+ docs/股票池时段快照与池级竞价校验契约_SPEC_20260914.md（正文）
+# 纪律同 bc_params.toml: ① 模块内禁硬编码阈值, 一律经本表; ② 〔初值〕全部待标定,
+# 禁止当经验值引用; ③ 标定留痕（st_validate 台账）。本文件为骨架, 消费端尚未接线。
+
+schema_version = 1
+
+[lane]
+name = "st"
+# C14 晋级基线（2026-09-14）: 影子观察中, 已积累 18 交易日 (st_primary 20260819~20260911)
+observation_min_days = 120   # C14 晋级门槛锚: research_data_readiness ≥120 交易日 (不新立数字)
+
+[auction]
+# 池级竞价规则集注册（st 族, C5 三件套）。
+# 2026-09-17 裁决（审计观察项裁决清账_SPEC §3.8 D-1）: 三键**不迁移**, 本表降级为
+# **镜像声明** —— 值权威唯一锚 = my_trader_pkg/intel/decision.py
+# （_ST_D1_BAND_LO_PCT / _ST_D1_BAND_HI_PCT / _ST_D1_R9_HIGH_OPEN_PCT, 其中 R9 由 HI 派生）。
+# 本表值随权威侧同步, 由交叉锁 test_intel_d1_st_rule_explicit_20260914 /
+# test_pool_params_contract_20260914 钉值一致（其余泳道 [auction] 均未接线,
+# 单给 st 三键接线会造成「半个泳道接线」的新不一致）。
+veto_rules = ["R9"]          # R9: 昨日涨停非主题档高开>7% 拒（实证锚: 昨日涨停股今日平均 −0.23%）
+confirm_rules = []           # 待研究（一字/炸板识别; 炸板率研究: 09-11 实测 52.5%→降档）
+banding_rules = ["D1_band"]  # D1 竞价涨幅窗口 2%–7% 分档（R2/R11）
+r9_high_open_pct = 7.0       # 镜像声明（权威 = decision.py _ST_D1_R9_HIGH_OPEN_PCT, 由 HI 派生）
+band_lo_pct = 2.0            # 镜像声明（权威 = decision.py _ST_D1_BAND_LO_PCT）
+band_hi_pct = 7.0            # 镜像声明（权威 = decision.py _ST_D1_BAND_HI_PCT）
+
+[contract]
+# C10 中央保留字段（资金安全类, risk.yaml 中央唯一, 泳道禁止重写）
+central_reserved = ["position_limits", "daily_loss", "order_rate", "price_protection", "circuit_breaker", "emergency_stop", "live_trading_gate"]
+# C10 泳道自管字段（策略语义类; env_coeff 缩放仓位但不得突破中央硬限）
+# lane_reserved 命名规约（2026-09-17 drift D-3 裁决）: 名 = 该泳道 config 键前缀或已发理由码 ——
+# env_gate → intel/st/portfolio.py:250 局部锚; st_break_rate_recede / st_cooldown_trading_days
+# → intel/config.py 实际键（原 break_rate_gate/cooldown 字面零实现锚, 已改名对齐）。
+lane_reserved = ["env_gate", "st_break_rate_recede", "st_cooldown_trading_days"]

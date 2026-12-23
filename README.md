@@ -2,21 +2,21 @@
 
 基于 NautilusTrader 2.0.0rc8 的 A 股量化交易系统公开源码仓库，覆盖交易引擎、执行与风控、回测支撑、Web Monitor、React/Tauri 桌面端，以及投研、股票池和 AI 工具模块。
 
-> 当前 Windows 公开预览版为 **0.1.1**。它按普通终端路径启动 Web 与 HFT Engine，并探测本机 MiniQMT；能否接入行情与券商账户取决于本机 QMT 登录、账户与数据配置。公开版仍不含生产策略库，默认 dry-run，不注册内部客户计划任务。
+> 当前 Windows 公开预览版为 **0.1.2**。它按普通终端路径启动 Web、HFT Engine，并探测本机 MiniQMT；同时会在启动时注册并调度 standard 客户计划任务（数据采集、股票池更新、告警等）。能否接入行情、券商账户以及任务是否产出数据，取决于本机 QMT 登录、账户、数据与配置。公开版仍不含生产策略库，默认 dry-run；若本机已安装内部版，请勿同时启用两版的同名计划任务。
 > 除 `my_trader/strategies/nt_examples/` 中注明的 NautilusTrader 官方示例外，本仓库不包含本项目生产策略实现、自动化测试、测试夹具或测试基建，也不包含既有审计报告、审计归档、验证记录和收据。请勿把公开预览版用于真实资金交易。
 
 ## 下载与安装
 
-**安装包不在源码文件列表中**，而位于 GitHub Releases 页面的 **Assets** 区域。请打开 [Releases → v0.1.1 → Assets](https://github.com/MingGuan99/jizhi-ai-quant-trading-system/releases/tag/v0.1.1)。
+**安装包不在源码文件列表中**，而位于 GitHub Releases 页面的 **Assets** 区域。请打开 [Releases → v0.1.2 → Assets](https://github.com/MingGuan99/jizhi-ai-quant-trading-system/releases/tag/v0.1.2)。
 
 当前 Windows 公开预览版直接下载：
 
-- **[MSI 完整安装包（推荐新用户，约 431 MB）](https://github.com/MingGuan99/jizhi-ai-quant-trading-system/releases/download/v0.1.1/jizhi-quant-public_0.1.1_windows-x64.msi)**：下载后直接双击安装。
-- **[Setup.exe 引导器（约 324 KB）](https://github.com/MingGuan99/jizhi-ai-quant-trading-system/releases/download/v0.1.1/jizhi-quant-public_0.1.1_windows-x64-setup.exe)**：**不能单独安装**。如需安装前预检，请把 MSI 和 Setup.exe **下载到同一目录**，再运行 `Setup.exe`；它不会自动联网下载 MSI，同目录没有 MSI 会报错退出。
+- **[MSI 完整安装包（推荐新用户，约 431 MB）](https://github.com/MingGuan99/jizhi-ai-quant-trading-system/releases/download/v0.1.2/jizhi-quant-public_0.1.2_windows-x64.msi)**：下载后直接双击安装。
+- **[Setup.exe 引导器（约 324 KB）](https://github.com/MingGuan99/jizhi-ai-quant-trading-system/releases/download/v0.1.2/jizhi-quant-public_0.1.2_windows-x64-setup.exe)**：**不能单独安装**。如需安装前预检，请把 MSI 和 Setup.exe **下载到同一目录**，再运行 `Setup.exe`；它不会自动联网下载 MSI，同目录没有 MSI 会报错退出。
 
 ![Release 资产列表：第一项是 Setup.exe 引导器，第二项是 MSI 完整安装包](docs/images/release-assets-install-guide.png)
 
-两条路径最终都调用同一个 MSI 安装，安装内容相同。`Source code (zip)` / `Source code (tar.gz)` 是 GitHub 自动生成的源码归档，不是安装包。SHA-256 与更多说明见 [v0.1.1 Release 页面](https://github.com/MingGuan99/jizhi-ai-quant-trading-system/releases/tag/v0.1.1)。
+两条路径最终都调用同一个 MSI 安装，安装内容相同。`Source code (zip)` / `Source code (tar.gz)` 是 GitHub 自动生成的源码归档，不是安装包。SHA-256 与更多说明见 [v0.1.2 Release 页面](https://github.com/MingGuan99/jizhi-ai-quant-trading-system/releases/tag/v0.1.2)。
 
 ## 软件特色：股票池工作台
 
@@ -41,7 +41,8 @@
 | `my_trader/strategies/nt_examples/` | NautilusTrader 官方示例策略的适配版（LGPL-3.0-only，非本项目生产策略） |
 | `my_trader/qmt_bridge/` | QMT 端桥接脚本 |
 | `my_trader/indicators/` | 指标入口 |
-| `my_trader/scripts/` | 启动链导入的 9 个最小运行期脚本 |
+| `my_trader/scripts/` | 启动链、自动任务注册与调度、数据采集、股票池更新及告警运行脚本 |
+| `my_trader/configs/` | 公开版运行与 standard 计划任务所需的基础配置、任务定义 |
 | `my_trader/docs/customer/` | 公开版安装与使用说明 |
 | `my_trader/start_web.py` | Web 启动入口 |
 | `my_trader/pyproject.toml` | 精简后的 Python 依赖声明 |
@@ -52,7 +53,7 @@
 - 本项目生产策略库（除 NautilusTrader 官方示例外）、自动化测试、测试夹具及测试基建（保留了少量手动诊断/基准脚本）；
 - 历史审计报告、审计归档、评审记录、门禁/覆盖率/回测验收结果；
 - 内部协作规则、AI 提示词与本地状态文件；
-- 内部门禁/审计/运维脚本、完整生产配置、账户信息、交易数据、日志、发行包和缓存；
+- 部分内部质量门禁/审计/实验配置、账户信息、交易数据、日志、发行包和缓存；
 - 已冻结的券商专线实现、券商 SDK、DLL 以及其他第三方二进制文件。
 
 ## 环境与依赖
@@ -67,12 +68,12 @@
 
 - 构建步骤见 `public_build/README.md`；发布产物只放 GitHub Releases，不提交到源码分支。每次发布的 `public_release_manifest.json` 记录公开提交、tree、产物大小和 SHA-256。
 - 公开预览版不会包含 `release_default_credentials.json`，也不会生成任何 `登录凭证.txt`。首次启动时由本机随机生成管理员初始密码，写入独立用户状态目录下的 `首启登录信息.txt`（`%LOCALAPPDATA%\jizhi-ai-quant-public`）；首次登录后必须修改密码。
-- Windows 公开版使用独立的应用标识、升级码和状态目录，不覆盖内部版本或与其共用登录状态。
+- Windows 公开版使用独立的应用标识、升级码和状态目录，不覆盖内部版本或与其共用登录状态。**但自动任务沿用内部版的 `mynautilustrader*` 计划任务名，首次启动会注册或改指这些任务；同一台机器请勿同时启用两版自动任务。**
 
 ## 已知限制
 
 - 公开源码预览版会启动 HFT Engine 并探测本机 MiniQMT；本机没有 QMT、账户或相应数据时，引擎可能无法启动或只能使用有限模式，部分页面为空或不可用。
-- 不提供生产策略库、完整运行配置和内部调度基础设施，因而不支持原内部版本的全部自动化任务。
+- 已包含自动任务注册、调度及 standard 任务定义；但公开包仍不含生产策略、部分内部生产配置与数据，部分任务可能缺输入或只能使用有限子集，不能把它当作内部 1.0.135 的完整替代。
 - 共享层仍保留部分历史通道命名、类型和兼容分支；已冻结的专用实现、券商 SDK 和二进制文件不在仓库内，这些共享引用尚未做完整重写。
 - 安装包未做代码签名；下载后请使用 Release 页面公布的 SHA-256 校验。
 

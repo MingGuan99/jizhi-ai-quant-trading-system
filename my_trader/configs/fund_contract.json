@@ -1,0 +1,119 @@
+{
+  "fund_name": "示例灵活配置混合型基金",
+  "fund_code": "000001",
+  "effective_date": "2025-01-01",
+  "version": "1.0",
+  "asset_allocation": {
+    "equity": {
+      "min_ratio": 0.6,
+      "max_ratio": 0.95,
+      "description": "股票资产占基金资产净值比例范围"
+    },
+    "fixed_income": {
+      "min_ratio": 0.0,
+      "max_ratio": 0.4,
+      "description": "债券等固定收益类资产占比范围"
+    },
+    "cash_equivalent": {
+      "min_ratio": 0.05,
+      "max_ratio": 1.0,
+      "description": "现金或到期日在一年以内的政府债券最低比例"
+    }
+  },
+  "concentration_limits": {
+    "single_instrument": {
+      "max_ratio_of_nav": 0.1,
+      "warn_ratio_of_nav": 0.08,
+      "description": "单只股票市值占基金资产净值比例上限"
+    },
+    "single_instrument_free_float": {
+      "max_ratio": 0.1,
+      "description": "单只股票市值占该股票流通市值比例上限"
+    },
+    "single_industry": {
+      "max_ratio": 0.3,
+      "warn_ratio": 0.24,
+      "description": "单一行业投资市值占基金资产净值比例上限"
+    },
+    "single_issuer": {
+      "max_ratio": 0.15,
+      "warn_ratio": 0.12,
+      "description": "单一发行人发行证券市值占基金资产净值比例上限"
+    },
+    "top5_holdings": {
+      "max_ratio": 0.4,
+      "description": "前五大持仓合计占基金资产净值比例上限"
+    },
+    "top10_holdings": {
+      "max_ratio": 0.6,
+      "description": "前十大持仓合计占基金资产净值比例上限"
+    }
+  },
+  "liquidity_constraints": {
+    "liquid_assets_min_ratio": 0.1,
+    "description": "流动性资产不低于基金资产净值的比例",
+    "liquid_asset_types": [
+      "cash",
+      "treasury_bond",
+      "money_market_fund"
+    ]
+  },
+  "prohibited_securities": {
+    "st_stocks": true,
+    "delisting_risk_stocks": true,
+    "suspended_stocks": false,
+    "description": "禁止投资带ST/*ST标识的股票",
+    "excluded_boards": [],
+    "excluded_industries": [],
+    "excluded_issuers": [],
+    "excluded_instruments": []
+  },
+  "leverage_limits": {
+    "pledge_repo": {
+      "max_ratio_of_nav": 0.4,
+      "description": "融入资金余额占基金资产净值比例上限"
+    },
+    "margin_trading": {
+      "max_ratio_of_nav": 0.0,
+      "description": "融资融券限制（通常合同中直接禁止）"
+    }
+  },
+  "derivatives_limits": {
+    "stock_index_futures": {
+      "max_long_exposure_ratio": 0.1,
+      "max_short_exposure_ratio": 0.1,
+      "description": "股指期货多头/空头合约市值占基金资产净值比例上限"
+    },
+    "options": {
+      "max_premium_ratio": 0.02,
+      "description": "期权权利金占基金资产净值比例上限"
+    }
+  },
+  "related_party": {
+    "max_ratio_of_nav": 0.02,
+    "pre_approval_required": true,
+    "description": "关联交易投资占基金资产净值比例上限"
+  },
+  "restricted_securities_trading": {
+    "ipo_lockup_max_ratio": 0.15,
+    "delisting_relist_max_ratio": 0.05,
+    "new_listing_cooling_days": 30,
+    "description": "流通受限证券投资比例限制"
+  },
+  "convertible_bond_limits": {
+    "max_ratio_of_nav": 0.2,
+    "description": "可转换债券投资占基金资产净值比例上限"
+  },
+  "ipo_subscription": {
+    "max_subscription_ratio": 0.1,
+    "min_hold_days": 0,
+    "description": "新股申购资金占基金资产净值比例上限"
+  },
+  "enforcement": {
+    "pre_trade_block": true,
+    "post_trade_alert": true,
+    "violation_severity": "critical",
+    "auto_rectify": false,
+    "report_to_regulator": true
+  }
+}

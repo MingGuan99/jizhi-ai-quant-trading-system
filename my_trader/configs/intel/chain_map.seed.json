@@ -1,0 +1,3502 @@
+{
+  "version": "v2.0",
+  "created_at": "2026-08-21",
+  "themes": [
+    {
+      "theme_id": "cpo",
+      "name": "CPO/光模块",
+      "keywords": [
+        "光模块",
+        "CPO",
+        "硅光",
+        "光芯片",
+        "光互联"
+      ],
+      "nodes": [
+        {
+          "code": "688498.SH",
+          "name": "源杰科技",
+          "segment": "上游-光芯片",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.999,
+          "verified": true,
+          "note": "EML/DFB 激光光芯片；zygc:光芯片(行业)=0.999"
+        },
+        {
+          "code": "688313.SH",
+          "name": "仕佳光子",
+          "segment": "上游-光芯片",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.8315,
+          "verified": true,
+          "note": "PLC/AWG 光芯片与器件；zygc:光芯片及器件(产品)=0.8315"
+        },
+        {
+          "code": "688048.SH",
+          "name": "长光华芯",
+          "segment": "上游-光芯片",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.0863,
+          "verified": true,
+          "note": "高功率激光芯片切入光通信；zygc:VCSEL及光通讯芯片系列(产品)=0.0863"
+        },
+        {
+          "code": "688195.SH",
+          "name": "腾景科技",
+          "segment": "上游-光学元件",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.7841,
+          "verified": true,
+          "note": "精密光学元组件；zygc:精密光学元组件(产品)=0.7841"
+        },
+        {
+          "code": "300620.SZ",
+          "name": "光库科技",
+          "segment": "上游-光器件",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.5834,
+          "verified": true,
+          "note": "光纤激光器件/薄膜铌酸锂；zygc:光通讯器件(产品)=0.5834"
+        },
+        {
+          "code": "300308.SZ",
+          "name": "中际旭创",
+          "segment": "中游-光模块",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.9795,
+          "verified": true,
+          "note": "全球光模块龙头，800G/1.6T；zygc:光通信收发模块(产品)=0.9795"
+        },
+        {
+          "code": "300502.SZ",
+          "name": "新易盛",
+          "segment": "中游-光模块",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.9972,
+          "verified": true,
+          "note": "高速光模块；zygc:光互联产品(产品)=0.9972"
+        },
+        {
+          "code": "002281.SZ",
+          "name": "光迅科技",
+          "segment": "中游-光模块",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.9976,
+          "verified": true,
+          "note": "光芯片-模块一体化；zygc:通信设备制造业(行业)=0.9976"
+        },
+        {
+          "code": "000988.SZ",
+          "name": "华工科技",
+          "segment": "中游-光模块/设备",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.2533,
+          "verified": true,
+          "note": "联接业务+激光装备；zygc:激光加工装备及智能制造产线(产品)=0.2533"
+        },
+        {
+          "code": "300394.SZ",
+          "name": "天孚通信",
+          "segment": "中游-光引擎/器件",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.5412,
+          "verified": true,
+          "note": "光器件平台，FAU/光引擎；zygc:无源光器件(产品)=0.5412"
+        },
+        {
+          "code": "603083.SH",
+          "name": "剑桥科技",
+          "segment": "中游-光模块",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.3473,
+          "verified": true,
+          "note": "光模块 ODM；zygc:高速光模块(产品)=0.3473"
+        },
+        {
+          "code": "000977.SZ",
+          "name": "浪潮信息",
+          "segment": "下游-算力服务器",
+          "chain_role": "下游",
+          "relevance": "主要",
+          "business_pct": 0.9382,
+          "verified": true,
+          "note": "AI 服务器龙头；zygc:服务器产品(产品)=0.9382"
+        },
+        {
+          "code": "601138.SH",
+          "name": "工业富联",
+          "segment": "下游-算力设备",
+          "chain_role": "下游",
+          "relevance": "主要",
+          "business_pct": 0.6675,
+          "verified": true,
+          "note": "AI 服务器/网络设备代工；zygc:云计算(行业)=0.6675"
+        },
+        {
+          "code": "300570.SZ",
+          "name": "太辰光",
+          "segment": "配套-MPO连接",
+          "chain_role": "配套",
+          "relevance": "核心",
+          "business_pct": 0.958,
+          "verified": true,
+          "note": "MPO 光纤连接器；zygc:光器件(产品)=0.958"
+        },
+        {
+          "code": "688205.SH",
+          "name": "德科立",
+          "segment": "配套-光放大",
+          "chain_role": "配套",
+          "relevance": "主要",
+          "business_pct": 0.6528,
+          "verified": true,
+          "note": "光放大器/光传输子系统；zygc:传输类(产品)=0.6528"
+        }
+      ]
+    },
+    {
+      "theme_id": "pcb",
+      "name": "AI PCB（高多层/HDI）",
+      "keywords": [
+        "PCB",
+        "高多层",
+        "HDI",
+        "AI服务器板",
+        "载板"
+      ],
+      "nodes": [
+        {
+          "code": "600183.SH",
+          "name": "生益科技",
+          "segment": "上游-覆铜板",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.6898,
+          "verified": true,
+          "note": "内资覆铜板龙头；zygc:覆铜板业务(产品)=0.6898"
+        },
+        {
+          "code": "301511.SZ",
+          "name": "德福科技",
+          "segment": "上游-电子铜箔",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.8061,
+          "verified": true,
+          "note": "电解铜箔（含 PCB 用）；zygc:锂电铜箔(产品)=0.8061"
+        },
+        {
+          "code": "300476.SZ",
+          "name": "胜宏科技",
+          "segment": "中游-PCB制造",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.9374,
+          "verified": true,
+          "note": "AI 算力 PCB 核心标的；zygc:PCB制造(产品)=0.9374"
+        },
+        {
+          "code": "002938.SZ",
+          "name": "鹏鼎控股",
+          "segment": "中游-PCB制造",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.9907,
+          "verified": true,
+          "note": "全球 PCB 市占第一，HDI；zygc:印制电路板(行业)=0.9907"
+        },
+        {
+          "code": "002916.SZ",
+          "name": "深南电路",
+          "segment": "中游-PCB/载板",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.6072,
+          "verified": true,
+          "note": "高多层板+封装基板；zygc:印制电路板(产品)=0.6072"
+        },
+        {
+          "code": "002436.SZ",
+          "name": "兴森科技",
+          "segment": "中游-载板/样板",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.6807,
+          "verified": true,
+          "note": "IC 载板+快速样板；zygc:PCB印制电路板(产品)=0.6807"
+        },
+        {
+          "code": "603228.SH",
+          "name": "景旺电子",
+          "segment": "中游-PCB制造",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.9389,
+          "verified": true,
+          "note": "zygc:印制电路板(产品)=0.9389"
+        },
+        {
+          "code": "002913.SZ",
+          "name": "奥士康",
+          "segment": "中游-PCB制造",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.9151,
+          "verified": true,
+          "note": "zygc:PCB(行业)=0.9151"
+        },
+        {
+          "code": "001389.SZ",
+          "name": "广合科技",
+          "segment": "中游-服务器PCB",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.9313,
+          "verified": true,
+          "note": "服务器/算力 PCB；zygc:印制电路板(产品)=0.9313"
+        },
+        {
+          "code": "603920.SH",
+          "name": "世运电路",
+          "segment": "中游-PCB制造",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.8736,
+          "verified": true,
+          "note": "zygc:硬板(产品)=0.8736"
+        },
+        {
+          "code": "301200.SZ",
+          "name": "大族数控",
+          "segment": "配套-PCB设备",
+          "chain_role": "配套",
+          "relevance": "核心",
+          "business_pct": 0.7219,
+          "verified": true,
+          "note": "PCB 专用设备龙头；zygc:钻孔类设备(产品)=0.7219"
+        }
+      ]
+    },
+    {
+      "theme_id": "storage",
+      "name": "存储涨价链（HBM/内存/模组/封测）",
+      "keywords": [
+        "存储",
+        "HBM",
+        "DRAM",
+        "NAND",
+        "内存",
+        "模组",
+        "封测"
+      ],
+      "nodes": [
+        {
+          "code": "603986.SH",
+          "name": "兆易创新",
+          "segment": "上游-存储芯片设计",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.8497,
+          "verified": true,
+          "note": "NOR/利基 DRAM；zygc:存储芯片(产品)=0.8497"
+        },
+        {
+          "code": "688110.SH",
+          "name": "东芯股份",
+          "segment": "上游-存储芯片设计",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.652,
+          "verified": true,
+          "note": "中小容量 NAND/NOR；zygc:NAND(产品)=0.652"
+        },
+        {
+          "code": "688766.SH",
+          "name": "普冉股份",
+          "segment": "上游-存储芯片设计",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 1.0,
+          "verified": true,
+          "note": "NOR/EEPROM；zygc:芯片收入(产品)=1.0"
+        },
+        {
+          "code": "688123.SH",
+          "name": "聚辰股份",
+          "segment": "上游-存储芯片设计",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 1.0,
+          "verified": true,
+          "note": "EEPROM/SPD（配套内存模组）；zygc:芯片销售(产品)=1.0"
+        },
+        {
+          "code": "688008.SH",
+          "name": "澜起科技",
+          "segment": "上游-接口芯片",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.9418,
+          "verified": true,
+          "note": "内存接口芯片全球龙头；zygc:互连类芯片(产品)=0.9418"
+        },
+        {
+          "code": "002409.SZ",
+          "name": "雅克科技",
+          "segment": "上游-材料",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.3139,
+          "verified": true,
+          "note": "前驱体/电子材料，存储链供应商；zygc:半导体(产品)=0.3139"
+        },
+        {
+          "code": "688535.SH",
+          "name": "华海诚科",
+          "segment": "上游-材料",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.9352,
+          "verified": true,
+          "note": "环氧塑封料；zygc:环氧塑封材料(产品)=0.9352"
+        },
+        {
+          "code": "688300.SH",
+          "name": "联瑞新材",
+          "segment": "上游-材料",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.6114,
+          "verified": true,
+          "note": "球形粉体填料；zygc:球形无机粉体(产品)=0.6114"
+        },
+        {
+          "code": "301308.SZ",
+          "name": "江波龙",
+          "segment": "中游-模组",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 1.0,
+          "verified": true,
+          "note": "存储模组龙头；zygc:存储产品及相关(产品)=1.0"
+        },
+        {
+          "code": "688525.SH",
+          "name": "佰维存储",
+          "segment": "中游-模组/封测",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.6086,
+          "verified": true,
+          "note": "存储模组+先进封测一体；zygc:嵌入式存储(产品)=0.6086"
+        },
+        {
+          "code": "001309.SZ",
+          "name": "德明利",
+          "segment": "中游-模组",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.3395,
+          "verified": true,
+          "note": "NAND 模组/主控；zygc:嵌入式存储类产品(产品)=0.3395"
+        },
+        {
+          "code": "600584.SH",
+          "name": "长电科技",
+          "segment": "中游-封测",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.996,
+          "verified": true,
+          "note": "封测龙头；zygc:芯片封测(产品)=0.996"
+        },
+        {
+          "code": "002156.SZ",
+          "name": "通富微电",
+          "segment": "中游-封测",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.9759,
+          "verified": true,
+          "note": "AMD 封测主力；zygc:集成电路封装测试(产品)=0.9759"
+        },
+        {
+          "code": "000021.SZ",
+          "name": "深科技",
+          "segment": "中游-封测",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.2598,
+          "verified": true,
+          "note": "存储封测（沛顿）；zygc:存储半导体(产品)=0.2598"
+        }
+      ]
+    },
+    {
+      "theme_id": "fiber",
+      "name": "光纤光缆（含空芯光纤）",
+      "keywords": [
+        "光纤",
+        "光缆",
+        "空芯光纤",
+        "预制棒",
+        "光通信网络"
+      ],
+      "nodes": [
+        {
+          "code": "601869.SH",
+          "name": "长飞光纤",
+          "segment": "上游-光棒/光纤",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.9814,
+          "verified": true,
+          "note": "预制棒-光纤-光缆一体化，空芯光纤领先；zygc:光通信(行业)=0.9814"
+        },
+        {
+          "code": "600522.SH",
+          "name": "中天科技",
+          "segment": "上游-光棒/光纤",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.1404,
+          "verified": true,
+          "note": "光纤光缆+海缆；zygc:光通信及网络(产品)=0.1404"
+        },
+        {
+          "code": "600487.SH",
+          "name": "亨通光电",
+          "segment": "上游-光棒/光纤",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.0858,
+          "verified": true,
+          "note": "光通信网络+海洋能源，空芯布局；zygc:海洋能源与通信(产品)=0.0858"
+        },
+        {
+          "code": "600498.SH",
+          "name": "烽火通信",
+          "segment": "中游-光纤光缆/设备",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.7486,
+          "verified": true,
+          "note": "光通信设备+光纤光缆；zygc:通信系统设备(产品)=0.7486"
+        },
+        {
+          "code": "000070.SZ",
+          "name": "特发信息",
+          "segment": "中游-光纤光缆",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.9813,
+          "verified": true,
+          "note": "zygc:通信及相关设备制造业(行业)=0.9813"
+        },
+        {
+          "code": "600105.SH",
+          "name": "永鼎股份",
+          "segment": "中游-光纤光缆/海缆",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.189,
+          "verified": true,
+          "note": "zygc:光通信(产品)=0.189"
+        },
+        {
+          "code": "300548.SZ",
+          "name": "博创科技",
+          "segment": "配套-光器件",
+          "chain_role": "配套",
+          "relevance": "主要",
+          "business_pct": 0.805,
+          "verified": true,
+          "note": "集成光器件；zygc:数据通信、消费及工业互联市场(产品)=0.805"
+        },
+        {
+          "code": "600941.SH",
+          "name": "中国移动",
+          "segment": "下游-运营商",
+          "chain_role": "下游",
+          "relevance": "主要",
+          "business_pct": 0.1339,
+          "verified": true,
+          "note": "算力网络资本开支拉动光纤需求；zygc:有线宽带业务(产品)=0.1339"
+        },
+        {
+          "code": "601728.SH",
+          "name": "中国电信",
+          "segment": "下游-运营商",
+          "chain_role": "下游",
+          "relevance": "沾边",
+          "business_pct": null,
+          "verified": false,
+          "note": "沾边未校验"
+        }
+      ]
+    },
+    {
+      "theme_id": "fiberglass-cloth",
+      "name": "电子布/玻纤（低介电电子布）",
+      "keywords": [
+        "电子布",
+        "玻纤",
+        "低介电",
+        "石英布",
+        "电子纱"
+      ],
+      "nodes": [
+        {
+          "code": "600176.SH",
+          "name": "中国巨石",
+          "segment": "上游-玻纤纱",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.7477,
+          "verified": true,
+          "note": "全球玻纤纱龙头；zygc:玻璃纤维纱及制品(产品)=0.7477"
+        },
+        {
+          "code": "002080.SZ",
+          "name": "中材科技",
+          "segment": "上游-玻纤纱",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.2954,
+          "verified": true,
+          "note": "玻纤+叶片+隔膜；zygc:玻璃纤维及制品(产品)=0.2954"
+        },
+        {
+          "code": "301526.SZ",
+          "name": "国际复材",
+          "segment": "上游-低介电玻纤",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.9731,
+          "verified": true,
+          "note": "低介电玻纤纱布局；zygc:玻璃纤维及制品(产品)=0.9731"
+        },
+        {
+          "code": "300196.SZ",
+          "name": "长海股份",
+          "segment": "上游-玻纤纱",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.7826,
+          "verified": true,
+          "note": "zygc:玻璃纤维及制品(产品)=0.7826"
+        },
+        {
+          "code": "605006.SH",
+          "name": "山东玻纤",
+          "segment": "上游-玻纤纱",
+          "chain_role": "上游",
+          "relevance": "沾边",
+          "business_pct": null,
+          "verified": false,
+          "note": "沾边未校验"
+        },
+        {
+          "code": "603256.SH",
+          "name": "宏和科技",
+          "segment": "中游-高端电子布",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.9856,
+          "verified": true,
+          "note": "中高端电子级玻纤布；zygc:电子级玻璃纤维布(产品)=0.9856"
+        },
+        {
+          "code": "300395.SZ",
+          "name": "菲利华",
+          "segment": "中游-石英布",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.6241,
+          "verified": true,
+          "note": "石英玻璃材料/石英布（低介电）；zygc:石英玻璃材料(产品)=0.6241"
+        },
+        {
+          "code": "600183.SH",
+          "name": "生益科技",
+          "segment": "下游-覆铜板",
+          "chain_role": "下游",
+          "relevance": "主要",
+          "business_pct": 0.6898,
+          "verified": true,
+          "note": "电子布需求方；zygc:覆铜板业务(产品)=0.6898"
+        },
+        {
+          "code": "688519.SH",
+          "name": "南亚新材",
+          "segment": "下游-覆铜板",
+          "chain_role": "下游",
+          "relevance": "主要",
+          "business_pct": 0.7756,
+          "verified": true,
+          "note": "zygc:覆铜板(产品)=0.7756"
+        },
+        {
+          "code": "603186.SH",
+          "name": "华正新材",
+          "segment": "下游-覆铜板",
+          "chain_role": "下游",
+          "relevance": "主要",
+          "business_pct": 0.7725,
+          "verified": true,
+          "note": "zygc:覆铜板(产品)=0.7725"
+        }
+      ]
+    },
+    {
+      "theme_id": "ccl",
+      "name": "覆铜板",
+      "keywords": [
+        "覆铜板",
+        "CCL",
+        "高速覆铜板",
+        "电子树脂",
+        "铜箔"
+      ],
+      "nodes": [
+        {
+          "code": "600183.SH",
+          "name": "生益科技",
+          "segment": "中游-覆铜板",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.6898,
+          "verified": true,
+          "note": "内资 CCL 龙头，高速料主力；zygc:覆铜板业务(产品)=0.6898"
+        },
+        {
+          "code": "688519.SH",
+          "name": "南亚新材",
+          "segment": "中游-覆铜板",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.7756,
+          "verified": true,
+          "note": "zygc:覆铜板(产品)=0.7756"
+        },
+        {
+          "code": "603186.SH",
+          "name": "华正新材",
+          "segment": "中游-覆铜板",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.7725,
+          "verified": true,
+          "note": "zygc:覆铜板(产品)=0.7725"
+        },
+        {
+          "code": "002636.SZ",
+          "name": "金安国纪",
+          "segment": "中游-覆铜板",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.9198,
+          "verified": true,
+          "note": "FR4 大厂；zygc:覆铜板(含半固化片)(产品)=0.9198"
+        },
+        {
+          "code": "000823.SZ",
+          "name": "超声电子",
+          "segment": "中游-CCL+PCB",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.1752,
+          "verified": true,
+          "note": "zygc:覆铜板(产品)=0.1752"
+        },
+        {
+          "code": "300936.SZ",
+          "name": "中英科技",
+          "segment": "中游-高频CCL",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.6748,
+          "verified": true,
+          "note": "高频通信基材；zygc:通信材料(产品)=0.6748"
+        },
+        {
+          "code": "605589.SH",
+          "name": "圣泉集团",
+          "segment": "上游-电子树脂",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.8817,
+          "verified": true,
+          "note": "PPO/特种树脂放量；zygc:合成树脂及衍生品(产品)=0.8817"
+        },
+        {
+          "code": "601208.SH",
+          "name": "东材科技",
+          "segment": "上游-电子树脂",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.3,
+          "verified": true,
+          "note": "电子级树脂平台；zygc:电子材料(产品)=0.3"
+        },
+        {
+          "code": "301511.SZ",
+          "name": "德福科技",
+          "segment": "上游-铜箔",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.8061,
+          "verified": true,
+          "note": "zygc:锂电铜箔(产品)=0.8061"
+        }
+      ]
+    },
+    {
+      "theme_id": "advanced-packaging",
+      "name": "先进封装（CoWoS 类/设备材料）",
+      "keywords": [
+        "先进封装",
+        "CoWoS",
+        "封测",
+        "键合",
+        "载板"
+      ],
+      "nodes": [
+        {
+          "code": "600584.SH",
+          "name": "长电科技",
+          "segment": "中游-封测",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.996,
+          "verified": true,
+          "note": "XDFOI 2.5D/3D；zygc:芯片封测(产品)=0.996"
+        },
+        {
+          "code": "002156.SZ",
+          "name": "通富微电",
+          "segment": "中游-封测",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.9759,
+          "verified": true,
+          "note": "AMD 算力芯片封测；zygc:集成电路封装测试(产品)=0.9759"
+        },
+        {
+          "code": "002185.SZ",
+          "name": "华天科技",
+          "segment": "中游-封测",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.9998,
+          "verified": true,
+          "note": "zygc:集成电路(产品)=0.9998"
+        },
+        {
+          "code": "688362.SH",
+          "name": "甬矽电子",
+          "segment": "中游-封测",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.3923,
+          "verified": true,
+          "note": "zygc:系统级封装产品(产品)=0.3923"
+        },
+        {
+          "code": "603005.SH",
+          "name": "晶方科技",
+          "segment": "中游-封测",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.7702,
+          "verified": true,
+          "note": "CIS/TSV 封测；zygc:芯片封装及测试(产品)=0.7702"
+        },
+        {
+          "code": "688352.SH",
+          "name": "颀中科技",
+          "segment": "中游-封测",
+          "chain_role": "中游",
+          "relevance": "沾边",
+          "business_pct": null,
+          "verified": false,
+          "note": "显示驱动封测；沾边未校验"
+        },
+        {
+          "code": "002371.SZ",
+          "name": "北方华创",
+          "segment": "配套-设备",
+          "chain_role": "配套",
+          "relevance": "核心",
+          "business_pct": 0.9334,
+          "verified": true,
+          "note": "刻蚀/PVD/炉管平台；zygc:电子工艺装备(产品)=0.9334"
+        },
+        {
+          "code": "688012.SH",
+          "name": "中微公司",
+          "segment": "配套-设备",
+          "chain_role": "配套",
+          "relevance": "核心",
+          "business_pct": 1.0,
+          "verified": true,
+          "note": "刻蚀设备；zygc:半导体设备相关产品(产品)=1.0"
+        },
+        {
+          "code": "688072.SH",
+          "name": "拓荆科技",
+          "segment": "配套-设备(键合)",
+          "chain_role": "配套",
+          "relevance": "核心",
+          "business_pct": 0.9657,
+          "verified": true,
+          "note": "薄膜+混合键合；zygc:半导体专用设备(产品)=0.9657"
+        },
+        {
+          "code": "688120.SH",
+          "name": "华海清科",
+          "segment": "配套-设备(CMP)",
+          "chain_role": "配套",
+          "relevance": "核心",
+          "business_pct": 0.8722,
+          "verified": true,
+          "note": "CMP/减薄；zygc:半导体装备(产品)=0.8722"
+        },
+        {
+          "code": "688037.SH",
+          "name": "芯源微",
+          "segment": "配套-设备",
+          "chain_role": "配套",
+          "relevance": "主要",
+          "business_pct": 0.9642,
+          "verified": true,
+          "note": "涂胶显影；zygc:电子工艺装备(产品)=0.9642"
+        },
+        {
+          "code": "300604.SZ",
+          "name": "长川科技",
+          "segment": "配套-测试机",
+          "chain_role": "配套",
+          "relevance": "主要",
+          "business_pct": 0.6053,
+          "verified": true,
+          "note": "测试机/分选机；zygc:测试机(产品)=0.6053"
+        },
+        {
+          "code": "688535.SH",
+          "name": "华海诚科",
+          "segment": "上游-塑封料",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.9352,
+          "verified": true,
+          "note": "先进封装 EMC/GMC；zygc:环氧塑封材料(产品)=0.9352"
+        },
+        {
+          "code": "002436.SZ",
+          "name": "兴森科技",
+          "segment": "上游-载板",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.2322,
+          "verified": true,
+          "note": "FCBGA 载板；zygc:IC封装基板(产品)=0.2322"
+        }
+      ]
+    },
+    {
+      "theme_id": "humanoid-robot",
+      "name": "人形机器人（执行器/丝杠/减速器/传感器）",
+      "keywords": [
+        "人形机器人",
+        "执行器",
+        "丝杠",
+        "减速器",
+        "传感器"
+      ],
+      "nodes": [
+        {
+          "code": "002050.SZ",
+          "name": "三花智控",
+          "segment": "中游-执行器总成",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": true,
+          "note": "机电执行器总成Tier1；zygc:无匹配业务"
+        },
+        {
+          "code": "601689.SH",
+          "name": "拓普集团",
+          "segment": "中游-执行器总成",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.0005,
+          "verified": true,
+          "note": "执行器总成Tier1；zygc:机器人执行器(产品)=0.0005"
+        },
+        {
+          "code": "603728.SH",
+          "name": "鸣志电器",
+          "segment": "上游-电机",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.8302,
+          "verified": true,
+          "note": "空心杯电机；zygc:控制电机及其驱动系统(产品)=0.8302"
+        },
+        {
+          "code": "003021.SZ",
+          "name": "兆威机电",
+          "segment": "上游-微型传动",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.6197,
+          "verified": true,
+          "note": "微型传动系统；zygc:微型传动系统(产品)=0.6197"
+        },
+        {
+          "code": "603009.SH",
+          "name": "北特科技",
+          "segment": "上游-丝杠",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "滚珠丝杠；zygc:无匹配业务"
+        },
+        {
+          "code": "603667.SH",
+          "name": "五洲新春",
+          "segment": "上游-丝杠/轴承",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.5466,
+          "verified": true,
+          "note": "丝杠+轴承；zygc:轴承产品(产品)=0.5466"
+        },
+        {
+          "code": "601100.SH",
+          "name": "恒立液压",
+          "segment": "上游-丝杠",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "线性驱动器/滚珠丝杠；zygc:无匹配业务"
+        },
+        {
+          "code": "300953.SZ",
+          "name": "震裕科技",
+          "segment": "上游-丝杠",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.813,
+          "verified": true,
+          "note": "丝杠/执行器部件；zygc:精密结构件(产品)=0.813"
+        },
+        {
+          "code": "688017.SH",
+          "name": "绿的谐波",
+          "segment": "上游-减速器",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.8349,
+          "verified": true,
+          "note": "谐波减速器龙头；zygc:谐波减速器及金属件(产品)=0.8349"
+        },
+        {
+          "code": "002472.SZ",
+          "name": "双环传动",
+          "segment": "上游-减速器",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.659,
+          "verified": true,
+          "note": "RV/机器人减速器齿轮；zygc:乘用车齿轮(产品)=0.659"
+        },
+        {
+          "code": "002896.SZ",
+          "name": "中大力德",
+          "segment": "上游-减速器",
+          "chain_role": "上游",
+          "relevance": "沾边",
+          "business_pct": null,
+          "verified": false,
+          "note": "RV/行星减速器；沾边未校验"
+        },
+        {
+          "code": "603662.SH",
+          "name": "柯力传感",
+          "segment": "配套-力传感",
+          "chain_role": "配套",
+          "relevance": "主要",
+          "business_pct": 0.3977,
+          "verified": true,
+          "note": "应变式力传感器；zygc:力学传感器及仪表系列(产品)=0.3977"
+        },
+        {
+          "code": "300007.SZ",
+          "name": "汉威科技",
+          "segment": "配套-柔性传感",
+          "chain_role": "配套",
+          "relevance": "主要",
+          "business_pct": 0.1622,
+          "verified": true,
+          "note": "柔性触觉传感器；zygc:传感器(产品)=0.1622"
+        },
+        {
+          "code": "688322.SH",
+          "name": "奥比中光",
+          "segment": "配套-视觉",
+          "chain_role": "配套",
+          "relevance": "沾边",
+          "business_pct": null,
+          "verified": false,
+          "note": "3D 视觉感知；沾边未校验"
+        },
+        {
+          "code": "300748.SZ",
+          "name": "金力永磁",
+          "segment": "上游-磁材",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.9107,
+          "verified": true,
+          "note": "高性能钕铁硼；zygc:钕铁硼磁钢(产品)=0.9107"
+        }
+      ]
+    },
+    {
+      "theme_id": "solid-state-battery",
+      "name": "固态电池（电解质/锂负极/设备）",
+      "keywords": [
+        "固态电池",
+        "电解质",
+        "锂负极",
+        "硫化物",
+        "电池设备"
+      ],
+      "nodes": [
+        {
+          "code": "002460.SZ",
+          "name": "赣锋锂业",
+          "segment": "上游-锂源/固态布局",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.5579,
+          "verified": true,
+          "note": "锂盐龙头+固态电池自研；zygc:锂系列产品(产品)=0.5579"
+        },
+        {
+          "code": "002709.SZ",
+          "name": "天赐材料",
+          "segment": "上游-电解质/电解液",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.9039,
+          "verified": true,
+          "note": "电解液龙头延伸固态电解质；zygc:锂离子电池材料(产品)=0.9039"
+        },
+        {
+          "code": "301238.SZ",
+          "name": "瑞泰新材",
+          "segment": "上游-电解质",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.9496,
+          "verified": true,
+          "note": "电解液/添加剂；zygc:电子化学品(产品)=0.9496"
+        },
+        {
+          "code": "603200.SH",
+          "name": "上海洗霸",
+          "segment": "上游-硫化锂",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.261,
+          "verified": true,
+          "note": "硫化锂/固态电解质；zygc:设备销售与安装(产品)=0.261"
+        },
+        {
+          "code": "603663.SH",
+          "name": "三祥新材",
+          "segment": "上游-锆基电解质",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "锆基材料（LLZO 路线）；zygc:无匹配业务"
+        },
+        {
+          "code": "300073.SZ",
+          "name": "当升科技",
+          "segment": "上游-正极",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.2735,
+          "verified": true,
+          "note": "正极+固态正极；zygc:磷酸(锰)铁锂、钠电正极材料(产品)=0.2735"
+        },
+        {
+          "code": "688778.SH",
+          "name": "厦钨新能",
+          "segment": "上游-正极",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.6021,
+          "verified": true,
+          "note": "正极材料，固态研发布局；zygc:钴酸锂(产品)=0.6021"
+        },
+        {
+          "code": "603659.SH",
+          "name": "璞泰来",
+          "segment": "上游-负极",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.7506,
+          "verified": true,
+          "note": "负极+固态电解质布局；zygc:新能源电池材料与服务(产品)=0.7506"
+        },
+        {
+          "code": "688005.SH",
+          "name": "容百科技",
+          "segment": "上游-正极",
+          "chain_role": "上游",
+          "relevance": "沾边",
+          "business_pct": null,
+          "verified": false,
+          "note": "沾边未校验"
+        },
+        {
+          "code": "300450.SZ",
+          "name": "先导智能",
+          "segment": "配套-设备",
+          "chain_role": "配套",
+          "relevance": "核心",
+          "business_pct": 0.6557,
+          "verified": true,
+          "note": "锂电设备龙头，全固态整线；zygc:锂电池智能装备(产品)=0.6557"
+        },
+        {
+          "code": "688499.SH",
+          "name": "利元亨",
+          "segment": "配套-设备",
+          "chain_role": "配套",
+          "relevance": "主要",
+          "business_pct": 0.7377,
+          "verified": true,
+          "note": "固态电池设备；zygc:锂电池制造设备(产品)=0.7377"
+        },
+        {
+          "code": "300750.SZ",
+          "name": "宁德时代",
+          "segment": "中游-电池",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.6938,
+          "verified": true,
+          "note": "硫化物路线进展领先；zygc:动力电池系统(产品)=0.6938"
+        },
+        {
+          "code": "002074.SZ",
+          "name": "国轩高科",
+          "segment": "中游-电池",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.756,
+          "verified": true,
+          "note": "金石全固态电池；zygc:动力电池系统(产品)=0.756"
+        },
+        {
+          "code": "300014.SZ",
+          "name": "亿纬锂能",
+          "segment": "中游-电池",
+          "chain_role": "中游",
+          "relevance": "沾边",
+          "business_pct": null,
+          "verified": false,
+          "note": "沾边未校验"
+        }
+      ]
+    },
+    {
+      "theme_id": "low-altitude",
+      "name": "低空经济（整机/eVTOL零部件/空管）",
+      "keywords": [
+        "低空经济",
+        "eVTOL",
+        "通航",
+        "空管",
+        "无人机"
+      ],
+      "nodes": [
+        {
+          "code": "002085.SZ",
+          "name": "万丰奥威",
+          "segment": "中游-整机/通航飞机",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.1718,
+          "verified": true,
+          "note": "钻石飞机通航整机；zygc:通航飞机制造(产品)=0.1718"
+        },
+        {
+          "code": "688070.SH",
+          "name": "纵横股份",
+          "segment": "中游-工业无人机",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.6971,
+          "verified": true,
+          "note": "工业级垂起固定翼无人机；zygc:无人机系统(产品)=0.6971"
+        },
+        {
+          "code": "001696.SZ",
+          "name": "宗申动力",
+          "segment": "上游-航空发动机",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.3732,
+          "verified": true,
+          "note": "航空活塞发动机；zygc:发动机类(产品)=0.3732"
+        },
+        {
+          "code": "603308.SH",
+          "name": "应流股份",
+          "segment": "上游-航空铸件",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.6183,
+          "verified": true,
+          "note": "两机叶片/航空铸件；zygc:高温合金产品及精密铸钢件产品(行业)=0.6183"
+        },
+        {
+          "code": "600580.SH",
+          "name": "卧龙电驱",
+          "segment": "上游-电驱动",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.3208,
+          "verified": true,
+          "note": "航空电驱系统；zygc:暖通电驱动系统解决方案(产品)=0.3208"
+        },
+        {
+          "code": "300699.SZ",
+          "name": "光威复材",
+          "segment": "上游-碳纤维结构件",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.5095,
+          "verified": true,
+          "note": "碳纤维/航空结构件；zygc:碳纤维及织物(产品)=0.5095"
+        },
+        {
+          "code": "688333.SH",
+          "name": "铂力特",
+          "segment": "配套-增材制造",
+          "chain_role": "配套",
+          "relevance": "沾边",
+          "business_pct": null,
+          "verified": false,
+          "note": "金属 3D 打印；沾边未校验"
+        },
+        {
+          "code": "688631.SH",
+          "name": "莱斯信息",
+          "segment": "配套-空管系统",
+          "chain_role": "配套",
+          "relevance": "核心",
+          "business_pct": 0.8878,
+          "verified": true,
+          "note": "民航空管系统龙头；zygc:信息化系统开发建设(产品)=0.8878"
+        },
+        {
+          "code": "000801.SZ",
+          "name": "四川九洲",
+          "segment": "配套-空管雷达",
+          "chain_role": "配套",
+          "relevance": "主要",
+          "business_pct": 0.2812,
+          "verified": true,
+          "note": "空管监视/机载设备；zygc:空管产品(产品)=0.2812"
+        },
+        {
+          "code": "688522.SH",
+          "name": "纳睿雷达",
+          "segment": "配套-气象雷达",
+          "chain_role": "配套",
+          "relevance": "主要",
+          "business_pct": 0.9663,
+          "verified": true,
+          "note": "相控阵雷达（低空气象）；zygc:雷达精细化探测系统(产品)=0.9663"
+        },
+        {
+          "code": "002253.SZ",
+          "name": "川大智胜",
+          "segment": "配套-空管软件",
+          "chain_role": "配套",
+          "relevance": "沾边",
+          "business_pct": null,
+          "verified": false,
+          "note": "空管自动化系统；沾边未校验"
+        },
+        {
+          "code": "000099.SZ",
+          "name": "中信海直",
+          "segment": "下游-通航运营",
+          "chain_role": "下游",
+          "relevance": "核心",
+          "business_pct": 0.7365,
+          "verified": true,
+          "note": "海上油气+通用航空运营龙头；zygc:通用航空运输服务深圳(产品)=0.7365"
+        },
+        {
+          "code": "301091.SZ",
+          "name": "深城交",
+          "segment": "下游-低空基建",
+          "chain_role": "下游",
+          "relevance": "主要",
+          "business_pct": 0.7468,
+          "verified": true,
+          "note": "低空经济规划/基建；zygc:大数据软件及智慧交通(产品)=0.7468"
+        }
+      ]
+    },
+    {
+      "theme_id": "quantum-computing",
+      "name": "量子计算",
+      "keywords": [
+        "量子计算",
+        "量子通信",
+        "量子芯片"
+      ],
+      "nodes": [
+        {
+          "code": "688027.SH",
+          "name": "国盾量子",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.38
+        },
+        {
+          "code": "300520.SZ",
+          "name": "科大国创",
+          "chain_role": "下游",
+          "relevance": "主要",
+          "business_pct": 0.35
+        },
+        {
+          "code": "000555.SZ",
+          "name": "神州信息",
+          "chain_role": "下游",
+          "relevance": "沾边",
+          "business_pct": 0.55
+        }
+      ]
+    },
+    {
+      "theme_id": "fusion-power",
+      "name": "可控核聚变",
+      "keywords": [
+        "可控核聚变",
+        "核聚变",
+        "高温超导",
+        "磁体"
+      ],
+      "nodes": [
+        {
+          "code": "688122.SH",
+          "name": "西部超导",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.53
+        },
+        {
+          "code": "600363.SH",
+          "name": "联创光电",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": null
+        },
+        {
+          "code": "603011.SH",
+          "name": "合锻智能",
+          "chain_role": "配套",
+          "relevance": "沾边",
+          "business_pct": null
+        }
+      ]
+    },
+    {
+      "theme_id": "ai-agent",
+      "name": "AI应用/智能体",
+      "keywords": [
+        "AI智能体",
+        "AI应用",
+        "办公AI",
+        "Agent"
+      ],
+      "nodes": [
+        {
+          "code": "688111.SH",
+          "name": "金山办公",
+          "chain_role": "下游",
+          "relevance": "核心",
+          "business_pct": 0.25
+        },
+        {
+          "code": "300170.SZ",
+          "name": "汉得信息",
+          "chain_role": "下游",
+          "relevance": "主要",
+          "business_pct": 0.44
+        },
+        {
+          "code": "002230.SZ",
+          "name": "科大讯飞",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": null
+        }
+      ]
+    },
+    {
+      "theme_id": "liquid-cooling",
+      "name": "液冷散热",
+      "keywords": [
+        "液冷",
+        "温控",
+        "数据中心散热",
+        "冷板"
+      ],
+      "nodes": [
+        {
+          "code": "002837.SZ",
+          "name": "英维克",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.57
+        },
+        {
+          "code": "300499.SZ",
+          "name": "高澜股份",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.58
+        },
+        {
+          "code": "301018.SZ",
+          "name": "申菱环境",
+          "chain_role": "中游",
+          "relevance": "沾边",
+          "business_pct": 0.24
+        }
+      ]
+    },
+    {
+      "theme_id": "commercial-space",
+      "name": "商业航天/卫星",
+      "keywords": [
+        "商业航天",
+        "火箭",
+        "卫星",
+        "航天",
+        "发射",
+        "回收",
+        "星座"
+      ],
+      "nodes": [
+        {
+          "code": "301005.SZ",
+          "name": "超捷股份",
+          "segment": "箭体结构件",
+          "chain_role": "核心供应商",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": true,
+          "note": "蓝箭航天核心供应商, 朱雀三号一级尾段部件"
+        },
+        {
+          "code": "688568.SH",
+          "name": "中科星图",
+          "segment": "卫星遥感",
+          "chain_role": "卫星运营",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": true,
+          "note": "高光谱卫星/遥感数据"
+        },
+        {
+          "code": "600118.SH",
+          "name": "中国卫星",
+          "segment": "卫星制造",
+          "chain_role": "卫星整机",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": true,
+          "note": "航天科技集团卫星平台"
+        },
+        {
+          "code": "002202.SZ",
+          "name": "金风科技",
+          "segment": "风电+航天投资",
+          "chain_role": "参股",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "持有蓝箭航天股份"
+        },
+        {
+          "code": "300069.SZ",
+          "name": "金利华电",
+          "segment": "航天并购",
+          "chain_role": "重组标的",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "拟收购中科西光航天82.5%"
+        },
+        {
+          "code": "600879.SH",
+          "name": "航天电子",
+          "segment": "箭载电子",
+          "chain_role": "配套",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "航天九院平台"
+        },
+        {
+          "code": "688818.SH",
+          "name": "电科蓝天",
+          "segment": "宇航电源",
+          "chain_role": "配套",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "宇航电源覆盖率超50%"
+        }
+      ]
+    },
+    {
+      "theme_id": "real-estate",
+      "name": "地产物业",
+      "keywords": [
+        "房地产",
+        "地产",
+        "物业",
+        "公积金",
+        "住房",
+        "装修"
+      ],
+      "nodes": [
+        {
+          "code": "603506.SH",
+          "name": "南都物业",
+          "segment": "物业管理",
+          "chain_role": "物业",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": true,
+          "note": "A股物业龙头"
+        },
+        {
+          "code": "300917.SZ",
+          "name": "特发服务",
+          "segment": "物业管理",
+          "chain_role": "物业",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": true,
+          "note": "深圳国资物业"
+        },
+        {
+          "code": "000020.SZ",
+          "name": "深华发A",
+          "segment": "地产开发",
+          "chain_role": "地产",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "深圳老牌地产"
+        },
+        {
+          "code": "300668.SZ",
+          "name": "杰恩股份",
+          "segment": "装修设计",
+          "chain_role": "家装",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "公积金装修提取受益"
+        }
+      ]
+    },
+    {
+      "theme_id": "pharma",
+      "name": "医药",
+      "keywords": [
+        "医药",
+        "创新药",
+        "制药",
+        "药品",
+        "医疗",
+        "临床"
+      ],
+      "nodes": [
+        {
+          "code": "688278.SH",
+          "name": "特宝生物",
+          "segment": "创新药",
+          "chain_role": "生物药",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": true,
+          "note": "长效蛋白药物"
+        },
+        {
+          "code": "600613.SH",
+          "name": "神奇制药",
+          "segment": "中成药",
+          "chain_role": "制药",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "中药制剂"
+        },
+        {
+          "code": "603102.SH",
+          "name": "百合股份",
+          "segment": "保健食品",
+          "chain_role": "营养保健",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "营养保健食品出口"
+        },
+        {
+          "code": "301211.SZ",
+          "name": "亨迪药业",
+          "segment": "原料药",
+          "chain_role": "原料药",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "布洛芬原料药"
+        }
+      ]
+    },
+    {
+      "theme_id": "vc-pe",
+      "name": "创投",
+      "keywords": [
+        "创投",
+        "股权投资",
+        "私募股权",
+        "风险投资",
+        "PE",
+        "VC",
+        "退出通道"
+      ],
+      "nodes": [
+        {
+          "code": "600783.SH",
+          "name": "鲁信创投",
+          "segment": "创业投资",
+          "chain_role": "创投",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": true,
+          "note": "山东国资创投平台"
+        },
+        {
+          "code": "600053.SH",
+          "name": "九鼎投资",
+          "segment": "私募股权",
+          "chain_role": "PE",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": true,
+          "note": "老牌PE"
+        },
+        {
+          "code": "002243.SZ",
+          "name": "力合科创",
+          "segment": "孵化器",
+          "chain_role": "科创服务",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "深圳清华系孵化"
+        },
+        {
+          "code": "000935.SZ",
+          "name": "四川双马",
+          "segment": "私募股权",
+          "chain_role": "PE",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "转型PE管理"
+        }
+      ]
+    },
+    {
+      "theme_id": "education",
+      "name": "教育",
+      "keywords": [
+        "教育",
+        "培训",
+        "职业教育",
+        "教培",
+        "课后",
+        "学校"
+      ],
+      "nodes": [
+        {
+          "code": "000526.SZ",
+          "name": "学大教育",
+          "segment": "个性化教育",
+          "chain_role": "教育服务",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": true,
+          "note": "一对一辅导"
+        },
+        {
+          "code": "002607.SZ",
+          "name": "中公教育",
+          "segment": "职业教育",
+          "chain_role": "教育服务",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": true,
+          "note": "公考培训龙头"
+        },
+        {
+          "code": "600661.SH",
+          "name": "昂立教育",
+          "segment": "教培",
+          "chain_role": "教育服务",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "上海教培"
+        },
+        {
+          "code": "002659.SZ",
+          "name": "凯文教育",
+          "segment": "国际学校",
+          "chain_role": "教育服务",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "国际教育"
+        }
+      ]
+    },
+    {
+      "theme_id": "agriculture",
+      "name": "农业种业",
+      "keywords": [
+        "农业",
+        "种业",
+        "种子",
+        "粮食",
+        "转基因",
+        "乡村振兴",
+        "农村",
+        "农机",
+        "灌溉",
+        "农田",
+        "养殖",
+        "化肥"
+      ],
+      "nodes": [
+        {
+          "code": "000998.SZ",
+          "name": "隆平高科",
+          "segment": "种子",
+          "chain_role": "种子龙头",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": true,
+          "note": "杂交水稻/玉米种子龙头"
+        },
+        {
+          "code": "600598.SH",
+          "name": "北大荒",
+          "segment": "种植",
+          "chain_role": "种植龙头",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": true,
+          "note": "东北粮食种植龙头"
+        },
+        {
+          "code": "601952.SH",
+          "name": "苏垦农发",
+          "segment": "种植",
+          "chain_role": "种植",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": true,
+          "note": "稻麦种植"
+        },
+        {
+          "code": "600313.SH",
+          "name": "农发种业",
+          "segment": "种子",
+          "chain_role": "种业",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": true,
+          "note": "央企种业平台, 8-19三连板"
+        },
+        {
+          "code": "300189.SZ",
+          "name": "神农种业",
+          "segment": "种子",
+          "chain_role": "种子",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "种业, 8-17/18 20cm涨停"
+        },
+        {
+          "code": "002385.SZ",
+          "name": "大北农",
+          "segment": "饲料+种业",
+          "chain_role": "转基因",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "饲料龙头+转基因种子"
+        },
+        {
+          "code": "000713.SZ",
+          "name": "丰乐种业",
+          "segment": "种子",
+          "chain_role": "种子",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "种子"
+        },
+        {
+          "code": "300087.SZ",
+          "name": "荃银高科",
+          "segment": "种子",
+          "chain_role": "种子",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "种子"
+        },
+        {
+          "code": "002041.SZ",
+          "name": "登海种业",
+          "segment": "种子",
+          "chain_role": "玉米种",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "玉米种子"
+        },
+        {
+          "code": "600127.SH",
+          "name": "金健米业",
+          "segment": "粮油",
+          "chain_role": "粮油",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "大米加工, 8-19涨停"
+        },
+        {
+          "code": "300313.SZ",
+          "name": "天山生物",
+          "segment": "养殖",
+          "chain_role": "肉牛养殖",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "肉牛养殖, 8-17/18 20cm连板"
+        },
+        {
+          "code": "603395.SH",
+          "name": "红四方",
+          "segment": "化肥",
+          "chain_role": "复合肥",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "复合肥, 8-19三连板"
+        },
+        {
+          "code": "000505.SZ",
+          "name": "京粮控股",
+          "segment": "粮油",
+          "chain_role": "粮油",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": true,
+          "note": "粮油贸易, 8-19涨停"
+        }
+      ]
+    },
+    {
+      "theme_id": "ai-glasses",
+      "name": "AI眼镜（智能眼镜链）",
+      "keywords": [
+        "AI眼镜",
+        "智能眼镜",
+        "AR眼镜",
+        "可穿戴",
+        "智能硬件"
+      ],
+      "nodes": [
+        {
+          "code": "688608.SH",
+          "name": "恒玄科技",
+          "segment": "上游-主控SoC",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.9992,
+          "verified": true,
+          "note": "zygc:芯片销售收入=0.9992，智能可穿戴 SoC（AI眼镜/耳机主控）"
+        },
+        {
+          "code": "002241.SZ",
+          "name": "歌尔股份",
+          "segment": "中游-整机代工",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.5569,
+          "verified": true,
+          "note": "zygc 按产品: 智能硬件=0.557(含 XR/AI 眼镜整机承载) + 智能声学整机=0.238; AI 眼镜整机代工龙头成立"
+        },
+        {
+          "code": "001314.SZ",
+          "name": "亿道信息",
+          "segment": "中游-整机方案",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.0918,
+          "verified": true,
+          "note": "zygc:XR及AIoT产品=0.0918；智能硬件产品(产品)=0.7103"
+        },
+        {
+          "code": "300622.SZ",
+          "name": "博士眼镜",
+          "segment": "下游-眼镜零售渠道",
+          "chain_role": "下游",
+          "relevance": "主要",
+          "business_pct": 0.6465,
+          "verified": true,
+          "note": "zygc:光学眼镜及验配服务=0.6465，智能眼镜线下渠道分销"
+        },
+        {
+          "code": "301101.SZ",
+          "name": "明月镜片",
+          "segment": "下游-镜片",
+          "chain_role": "下游",
+          "relevance": "主要",
+          "business_pct": 0.8284,
+          "verified": true,
+          "note": "zygc:镜片销售=0.8284，AI眼镜镜片供应商"
+        }
+      ]
+    },
+    {
+      "theme_id": "ai-power",
+      "name": "AI服务器电源（HVDC/电源模块）",
+      "keywords": [
+        "AI电源",
+        "服务器电源",
+        "HVDC",
+        "数据中心电源",
+        "电源模块"
+      ],
+      "nodes": [
+        {
+          "code": "300870.SZ",
+          "name": "欧陆通",
+          "segment": "中游-服务器电源",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.4517,
+          "verified": true,
+          "note": "zygc:数据中心电源(产品)=0.4517，AI服务器电源主力"
+        },
+        {
+          "code": "002851.SZ",
+          "name": "麦格米特",
+          "segment": "中游-电源模块",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.285,
+          "verified": true,
+          "note": "zygc:电源产品(产品)=0.285，电力电子平台(行业)=0.9522"
+        },
+        {
+          "code": "002335.SZ",
+          "name": "科华数据",
+          "segment": "中游-数据中心电源/IDC",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.4317,
+          "verified": true,
+          "note": "zygc:数据中心行业=0.4317(数据中心产品0.2744+IDC服务0.1573)"
+        },
+        {
+          "code": "301516.SZ",
+          "name": "中远通",
+          "segment": "中游-通信电源",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.559,
+          "verified": true,
+          "note": "zygc:通信电源=0.559，客户含华为/中兴"
+        },
+        {
+          "code": "002364.SZ",
+          "name": "中恒电气",
+          "segment": "中游-HVDC电源",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.363,
+          "verified": true,
+          "note": "zygc 按产品: 数据中心电源=0.363(直接命中题材) + 电力操作电源系统=0.222; HVDC 龙头成立"
+        }
+      ]
+    },
+    {
+      "theme_id": "copper-link",
+      "name": "铜缆高速连接（AI铜互连）",
+      "keywords": [
+        "铜缆高速连接",
+        "高速铜缆",
+        "背板连接器",
+        "DAC",
+        "AEC"
+      ],
+      "nodes": [
+        {
+          "code": "300913.SZ",
+          "name": "兆龙互连",
+          "segment": "中游-高速数据电缆",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.9619,
+          "verified": true,
+          "note": "数字通信电缆(行业)=0.9619；6A及以上数据通信线缆0.1904+专用电缆0.2276+连接产品0.1118，224G高速铜缆布局"
+        },
+        {
+          "code": "300563.SZ",
+          "name": "神宇股份",
+          "segment": "中游-射频同轴电缆",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.7992,
+          "verified": true,
+          "note": "zygc:同轴电缆(产品)=0.7992，高速线缆细分"
+        },
+        {
+          "code": "688668.SH",
+          "name": "鼎通科技",
+          "segment": "中游-连接器组件",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.6132,
+          "verified": true,
+          "note": "zygc:通讯连接器组件=0.6132(含CAGE 0.4780)；连接器(行业)=0.9217"
+        },
+        {
+          "code": "688629.SH",
+          "name": "华丰科技",
+          "segment": "中游-高速连接器",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.9884,
+          "verified": true,
+          "note": "zygc:连接器(行业)=0.9884，高速背板连接器/组件，华为链"
+        },
+        {
+          "code": "002130.SZ",
+          "name": "沃尔核材",
+          "segment": "上游-线缆材料/高速线",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.3018,
+          "verified": true,
+          "note": "zygc 按产品: 通信线缆=0.302(AI 铜互连承载, 含高速线) + 电子材料=0.337; 高速通信线缆布局成立"
+        }
+      ]
+    },
+    {
+      "theme_id": "intelligent-driving",
+      "name": "智能驾驶/车路云",
+      "keywords": [
+        "智能驾驶",
+        "智驾域控",
+        "车路云",
+        "激光雷达",
+        "自动驾驶"
+      ],
+      "nodes": [
+        {
+          "code": "002920.SZ",
+          "name": "德赛西威",
+          "segment": "中游-智驾域控",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.2629,
+          "verified": true,
+          "note": "智驾域控龙头, 英伟达Thor平台核心供应商; zygc:智能驾驶(产品)=0.2629, 智能座舱(产品)=0.6547"
+        },
+        {
+          "code": "688326.SH",
+          "name": "经纬恒润",
+          "segment": "中游-汽车电子/智驾方案",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.844,
+          "verified": true,
+          "note": "智驾域控/汽车电子产品; zygc:电子产品业务(产品)=0.8440(智驾域控与汽车电子主体)"
+        },
+        {
+          "code": "600699.SH",
+          "name": "均胜电子",
+          "segment": "中游-汽车电子",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.267,
+          "verified": true,
+          "note": "智驾域控/座舱电子; zygc:汽车电子系统(产品)=0.2670, 汽车安全系统(产品)=0.6286"
+        },
+        {
+          "code": "300496.SZ",
+          "name": "中科创达",
+          "segment": "中游-舱驾OS/软件",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.3414,
+          "verified": true,
+          "note": "智能汽车OS/舱驾一体软件平台; zygc:智能汽车(行业)=0.3414"
+        },
+        {
+          "code": "300552.SZ",
+          "name": "万集科技",
+          "segment": "上游-车路协同/激光雷达",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.0889,
+          "verified": true,
+          "note": "车路云/ETC/激光雷达, 车路云一体化核心受益; zygc:智能网联(产品)=0.0889, 激光雷达(产品)=0.1290"
+        }
+      ]
+    },
+    {
+      "theme_id": "ai-chip",
+      "name": "AI算力芯片（国产GPU/CPU/ASIC）",
+      "keywords": [
+        "AI芯片",
+        "算力芯片",
+        "GPU",
+        "国产CPU",
+        "处理器",
+        "ASIC"
+      ],
+      "nodes": [
+        {
+          "code": "688256.SH",
+          "name": "寒武纪",
+          "segment": "上游-智能芯片设计",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.9998,
+          "verified": true,
+          "note": "zygc:云端产品线(产品)=0.9998(思元系列AI训练/推理芯片)，2026中报；8-20补验通过"
+        },
+        {
+          "code": "688041.SH",
+          "name": "海光信息",
+          "segment": "上游-高端处理器(CPU/DCU)",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.9998,
+          "verified": true,
+          "note": "zygc:高端处理器(产品)=0.9998(CPU/DCU国产算力核心)，2026中报；8-20补验通过"
+        },
+        {
+          "code": "688047.SH",
+          "name": "龙芯中科",
+          "segment": "上游-处理器芯片",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.4863,
+          "verified": true,
+          "note": "zygc:信息化类芯片(产品)=0.4863，工控类芯片0.2486"
+        },
+        {
+          "code": "300474.SZ",
+          "name": "景嘉微",
+          "segment": "上游-GPU/图形显控",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.6257,
+          "verified": true,
+          "note": "zygc:图形显控领域产品(产品)=0.6257，芯片领域产品0.1813"
+        },
+        {
+          "code": "688521.SH",
+          "name": "芯原股份",
+          "segment": "上游-半导体IP/芯片定制",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.9989,
+          "verified": true,
+          "note": "zygc:量产服务0.6239+设计服务0.1877+IP授权0.157+IP特许权0.0302(合计0.9989，芯片定制/IP全口径)，2026中报；8-20补验通过"
+        }
+      ]
+    },
+    {
+      "theme_id": "industrial-software",
+      "name": "工业软件（EDA/CAE/工业控制软件）",
+      "keywords": [
+        "工业软件",
+        "EDA",
+        "CAE",
+        "CAD",
+        "DCS",
+        "智能制造软件"
+      ],
+      "nodes": [
+        {
+          "code": "301095.SZ",
+          "name": "广立微",
+          "segment": "上游-EDA软件(晶圆良率)",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.3784,
+          "verified": true,
+          "note": "zygc:软件开发及授权(产品)=0.3784(EDA软件授权)，测试设备及配件0.6168"
+        },
+        {
+          "code": "688083.SH",
+          "name": "中望软件",
+          "segment": "中游-CAD/CAE软件",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.959,
+          "verified": true,
+          "note": "zygc:标准通用软件(产品)=0.9193(CAD/CAE)+定制软件0.0397，合计0.959，2026中报；8-20补验通过"
+        },
+        {
+          "code": "688777.SH",
+          "name": "中控技术",
+          "segment": "中游-工业自动化软件(DCS)",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.5608,
+          "verified": true,
+          "note": "zygc:工业自动化及智能制造解决方案(产品)=0.5608，工业软件0.0886"
+        },
+        {
+          "code": "688188.SH",
+          "name": "柏楚电子",
+          "segment": "中游-激光切割运动控制软件",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.553,
+          "verified": true,
+          "note": "zygc:平面解决方案(产品)=0.553(激光切割控制系统)"
+        },
+        {
+          "code": "688682.SH",
+          "name": "霍莱沃",
+          "segment": "上游-电磁仿真(CAE)",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.0953,
+          "verified": true,
+          "note": "zygc:电磁场仿真分析验证业务(产品)=0.0953，电磁测量系统0.8667"
+        }
+      ]
+    },
+    {
+      "theme_id": "machine-tool",
+      "name": "工业母机（数控机床链）",
+      "keywords": [
+        "工业母机",
+        "数控机床",
+        "五轴",
+        "加工中心",
+        "数控系统"
+      ],
+      "nodes": [
+        {
+          "code": "688305.SH",
+          "name": "科德数控",
+          "segment": "中游-五轴数控机床",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.6001,
+          "verified": true,
+          "note": "zygc:高端数控机床(产品)=0.6001，自动化生产线0.3346"
+        },
+        {
+          "code": "601882.SH",
+          "name": "海天精工",
+          "segment": "中游-数控加工中心",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.5625,
+          "verified": true,
+          "note": "zygc:数控龙门加工中心(产品)=0.5625，立式0.2498，卧式0.1188"
+        },
+        {
+          "code": "688697.SH",
+          "name": "纽威数控",
+          "segment": "中游-数控机床",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.995,
+          "verified": true,
+          "note": "zygc:通用机床(行业)=0.995，大型加工中心0.4237"
+        },
+        {
+          "code": "300161.SZ",
+          "name": "华中数控",
+          "segment": "上游-数控系统",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.5763,
+          "verified": true,
+          "note": "zygc:数控系统与机床(产品)=0.5763，机器人与智能产线0.341，2025年报口径(最新产品分段)；8-20补验通过"
+        },
+        {
+          "code": "300083.SZ",
+          "name": "创世纪",
+          "segment": "中游-数控机床(钻攻/立加)",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.9703,
+          "verified": true,
+          "note": "zygc:数控机床(产品)=0.9703"
+        }
+      ]
+    },
+    {
+      "theme_id": "data-elements",
+      "name": "数据要素",
+      "keywords": [
+        "数据要素",
+        "数据确权",
+        "数据交易",
+        "数据资产",
+        "政务数据"
+      ],
+      "nodes": [
+        {
+          "code": "300212.SZ",
+          "name": "易华录",
+          "segment": "中游-数据运营服务(数据湖)",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.4323,
+          "verified": true,
+          "note": "zygc:数据运营及服务(行业)=0.4323(数据湖/数据要素运营)，2025年报"
+        },
+        {
+          "code": "000032.SZ",
+          "name": "深桑达A",
+          "segment": "中游-数据要素平台(中国电子云)",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.0502,
+          "verified": true,
+          "note": "zygc:数字与信息服务(行业)=0.0502(数据要素平台)，洁净室业务0.8104为主，2025年报"
+        },
+        {
+          "code": "002368.SZ",
+          "name": "太极股份",
+          "segment": "中游-政务数据/云服务",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.4347,
+          "verified": true,
+          "note": "zygc:政务(行业)=0.4347(政务数据要素)+云与数据服务(产品)=0.122，2025年报"
+        },
+        {
+          "code": "600602.SH",
+          "name": "云赛智联",
+          "segment": "中游-云计算大数据(数据要素)",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.4536,
+          "verified": true,
+          "note": "zygc:云计算大数据(产品)=0.4536，行业解决方案0.4907，2025年报"
+        },
+        {
+          "code": "600633.SH",
+          "name": "浙数文化",
+          "segment": "中游-数据交易/数智服务",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.1447,
+          "verified": true,
+          "note": "zygc:数智技术(产品)=0.1447(含数据交易/数据服务)，数字文化0.8934为主，2026中报"
+        }
+      ]
+    },
+    {
+      "theme_id": "hydrogen-energy",
+      "name": "氢能",
+      "keywords": [
+        "氢能",
+        "燃料电池",
+        "电解槽",
+        "加氢站",
+        "储氢"
+      ],
+      "nodes": [
+        {
+          "code": "688339.SH",
+          "name": "亿华通",
+          "segment": "中游-燃料电池发动机",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.6268,
+          "verified": true,
+          "note": "zygc:氢燃料电池行业(行业)=0.6268，燃料电池系统(产品)=0.4717，2025年报"
+        },
+        {
+          "code": "000723.SZ",
+          "name": "美锦能源",
+          "segment": "上游-副产氢/氢能运营",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.0227,
+          "verified": true,
+          "note": "zygc:新能源车辆及运营(产品)=0.0227(氢能布局，焦炉煤气副产氢未单列)，煤焦化0.9773为主，2025年报"
+        },
+        {
+          "code": "002733.SZ",
+          "name": "雄韬股份",
+          "segment": "中游-燃料电池电堆/系统",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.0025,
+          "verified": true,
+          "note": "zygc:燃料电池(产品)=0.0025，蓄电池0.575/锂电池0.418为主，2025年报"
+        },
+        {
+          "code": "300471.SZ",
+          "name": "厚普股份",
+          "segment": "中游-加氢站成套设备",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.8616,
+          "verified": true,
+          "note": "zygc:专用设备制造业(行业)=0.8616(含加氢站/氢能装备，未单列)，2026中报"
+        },
+        {
+          "code": "002639.SZ",
+          "name": "雪人股份",
+          "segment": "上游-氢燃料电池空压机",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.4299,
+          "verified": true,
+          "note": "zygc:压缩机(组)(产品)=0.4299(含氢燃料电池空压机)，制冷设备0.6512为主，2025年报"
+        }
+      ]
+    },
+    {
+      "theme_id": "mil-electronics",
+      "name": "军工电子",
+      "keywords": [
+        "军工电子",
+        "雷达",
+        "电子对抗",
+        "军用通信",
+        "相控阵"
+      ],
+      "nodes": [
+        {
+          "code": "600562.SH",
+          "name": "国睿科技",
+          "segment": "中游-雷达整机/电子对抗",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.8335,
+          "verified": true,
+          "note": "zygc:雷达装备及相关系统(产品)=0.8335，2025年报"
+        },
+        {
+          "code": "600990.SH",
+          "name": "四创电子",
+          "segment": "中游-雷达及配套",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.4669,
+          "verified": true,
+          "note": "zygc:雷达及配套产品(产品)=0.4669，公共安全0.2842，2025年报"
+        },
+        {
+          "code": "002935.SZ",
+          "name": "天奥电子",
+          "segment": "上游-军用时间频率(原子钟)",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.607,
+          "verified": true,
+          "note": "zygc:频率系列产品(产品)=0.607(军用时间频率/原子钟)，时间同步0.377，2025年报"
+        },
+        {
+          "code": "300762.SZ",
+          "name": "上海瀚讯",
+          "segment": "中游-军用宽带通信",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.9191,
+          "verified": true,
+          "note": "zygc:移动通信网络设备(产品)=0.9191，2025年报口径(最新产品分段)；8-20直连补验通过(原code后缀.SH系笔误，实为深交所.SZ)"
+        },
+        {
+          "code": "688375.SH",
+          "name": "国博电子",
+          "segment": "上游-T/R组件(有源相控阵)",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.82,
+          "verified": true,
+          "note": "zygc:T/R组件和射频模块(产品)=0.82(有源相控阵核心器件)，2026中报"
+        }
+      ]
+    },
+    {
+      "theme_id": "rare-earth-magnet",
+      "name": "稀土磁材",
+      "keywords": [
+        "稀土",
+        "磁材",
+        "钕铁硼",
+        "永磁",
+        "氧化镨钕",
+        "稀土永磁"
+      ],
+      "nodes": [
+        {
+          "code": "600111.SH",
+          "name": "北方稀土",
+          "segment": "上游-稀土冶炼分离",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.4283,
+          "verified": true,
+          "note": "zygc:稀土功能材料及应用产品分部=0.4283(生产业务分部1.734为抵销前口径), 2025年报"
+        },
+        {
+          "code": "000831.SZ",
+          "name": "中国稀土",
+          "segment": "上游-稀土分离/资源",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.9966,
+          "verified": true,
+          "note": "zygc:稀土业务=0.9966, 2026中报"
+        },
+        {
+          "code": "600392.SH",
+          "name": "盛和资源",
+          "segment": "上游-稀土冶炼分离",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.941,
+          "verified": true,
+          "note": "zygc:稀土产品=0.941, 2025年报"
+        },
+        {
+          "code": "300748.SZ",
+          "name": "金力永磁",
+          "segment": "中游-钕铁硼永磁",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.8563,
+          "verified": true,
+          "note": "zygc:钕铁硼磁钢=0.8563(风电/新能源车/机器人磁材), 2026中报"
+        },
+        {
+          "code": "000970.SZ",
+          "name": "中科三环",
+          "segment": "中游-钕铁硼永磁",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.9603,
+          "verified": true,
+          "note": "zygc:磁材产品销售=0.9603, 2025年报"
+        },
+        {
+          "code": "300224.SZ",
+          "name": "正海磁材",
+          "segment": "中游-钕铁硼永磁",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.9994,
+          "verified": true,
+          "note": "zygc:钕铁硼永磁材料及组件=0.9994, 2025年报"
+        }
+      ]
+    },
+    {
+      "theme_id": "harmonyos",
+      "name": "华为鸿蒙链",
+      "keywords": [
+        "鸿蒙",
+        "HarmonyOS",
+        "OpenHarmony",
+        "华为生态",
+        "鸿蒙智联",
+        "鸿蒙PC"
+      ],
+      "nodes": [
+        {
+          "code": "688595.SH",
+          "name": "芯海科技",
+          "segment": "上游-鸿蒙生态芯片(MCU)",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.4005,
+          "verified": true,
+          "note": "zygc:MCU芯片=0.4005(鸿蒙智联生态MCU), AIoT芯片=0.2159, 2025年报"
+        },
+        {
+          "code": "300339.SZ",
+          "name": "润和软件",
+          "segment": "中游-OpenHarmony共建",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.3693,
+          "verified": true,
+          "note": "zygc:智能物联业务=0.3693(OpenHarmony生态共建/发行版), 金融科技0.490为主, 2025年报"
+        },
+        {
+          "code": "301236.SZ",
+          "name": "软通动力",
+          "segment": "中游-鸿蒙生态服务",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.5403,
+          "verified": true,
+          "note": "zygc:软件与数字技术服务=0.5403(含鸿蒙生态服务), 计算产品与智能电子=0.4505, 2025年报"
+        },
+        {
+          "code": "002261.SZ",
+          "name": "拓维信息",
+          "segment": "中游-华为生态(鲲鹏/昇腾/鸿蒙)",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.7324,
+          "verified": true,
+          "note": "zygc:软件及服务=0.7324+智能计算产品=0.1449(华为鲲鹏/昇腾/鸿蒙生态), 2026中报"
+        },
+        {
+          "code": "000158.SZ",
+          "name": "常山北明",
+          "segment": "中游-华为软件生态",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.7651,
+          "verified": true,
+          "note": "zygc:系统集成及行业解决方案服务=0.7651(华为生态软件服务), 定制软件及服务=0.1858, 2025年报"
+        },
+        {
+          "code": "688609.SH",
+          "name": "九联科技",
+          "segment": "下游-鸿蒙智能终端",
+          "chain_role": "下游",
+          "relevance": "主要",
+          "business_pct": 0.8419,
+          "verified": true,
+          "note": "zygc:智能终端=0.8419(鸿蒙生态智能终端/机顶盒), 通信模块=0.082, 2026中报"
+        }
+      ]
+    },
+    {
+      "theme_id": "nuclear-power",
+      "name": "核电",
+      "keywords": [
+        "核电",
+        "核电站",
+        "华龙一号",
+        "核电机组",
+        "核燃料",
+        "铀"
+      ],
+      "nodes": [
+        {
+          "code": "601985.SH",
+          "name": "中国核电",
+          "segment": "下游-核电运营",
+          "chain_role": "下游",
+          "relevance": "核心",
+          "business_pct": 0.7975,
+          "verified": true,
+          "note": "zygc:核电=0.7975+核电相关服务=0.017(2025年报)"
+        },
+        {
+          "code": "003816.SZ",
+          "name": "中国广核",
+          "segment": "下游-核电运营",
+          "chain_role": "下游",
+          "relevance": "核心",
+          "business_pct": 0.8159,
+          "verified": true,
+          "note": "zygc:销售电力=0.8159(核电运营), 建筑安装和设计服务=0.1498, 2025年报"
+        },
+        {
+          "code": "000777.SZ",
+          "name": "中核科技",
+          "segment": "中游-核电阀门",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.5731,
+          "verified": true,
+          "note": "zygc:核工程阀门产品=0.5731, 2025年报"
+        },
+        {
+          "code": "601106.SH",
+          "name": "中国一重",
+          "segment": "中游-核电主设备(锻件/压力容器)",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.1552,
+          "verified": true,
+          "note": "zygc:核能设备=0.1552(2025年报), 冶金成套设备0.2578为主"
+        },
+        {
+          "code": "600875.SH",
+          "name": "东方电气",
+          "segment": "中游-核电主设备(核岛)",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.7378,
+          "verified": true,
+          "note": "zygc:能源装备制造=0.7378(含核电主设备, 未单列), 2025年报"
+        },
+        {
+          "code": "002438.SZ",
+          "name": "江苏神通",
+          "segment": "中游-核电阀门",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.3153,
+          "verified": true,
+          "note": "zygc:核电行业=0.3153(核电阀门/地坑过滤器), 2026中报"
+        }
+      ]
+    },
+    {
+      "theme_id": "semiconductor-equipment",
+      "name": "半导体设备",
+      "keywords": [
+        "半导体设备",
+        "刻蚀",
+        "薄膜沉积",
+        "CMP",
+        "半导体国产化"
+      ],
+      "nodes": [
+        {
+          "code": "002371.SZ",
+          "name": "北方华创",
+          "segment": "刻蚀/薄膜沉积/氧化扩散炉-平台型半导体设备",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.9334,
+          "verified": true,
+          "note": "zygc:电子工艺装备(按产品分类)=0.9334，2025年报"
+        },
+        {
+          "code": "688012.SH",
+          "name": "中微公司",
+          "segment": "刻蚀-等离子体刻蚀设备",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 1.0,
+          "verified": true,
+          "note": "zygc:半导体设备相关产品(按产品分类)=1.0，2025年报"
+        },
+        {
+          "code": "688072.SH",
+          "name": "拓荆科技",
+          "segment": "薄膜沉积-PECVD/ALD 设备",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.9657,
+          "verified": true,
+          "note": "zygc:半导体专用设备(按产品分类)=0.9657，2025年报"
+        },
+        {
+          "code": "688120.SH",
+          "name": "华海清科",
+          "segment": "CMP-化学机械抛光设备",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.8722,
+          "verified": true,
+          "note": "zygc:半导体装备(按产品分类)=0.8722，2025年报"
+        },
+        {
+          "code": "688082.SH",
+          "name": "盛美上海",
+          "segment": "清洗-单片/槽式清洗设备",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.9986,
+          "verified": true,
+          "note": "zygc:销售商品(按产品分类)=0.9986，2026中报(主营清洗设备)"
+        },
+        {
+          "code": "688361.SH",
+          "name": "中科飞测",
+          "segment": "量检测-检测/量测设备",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.6643,
+          "verified": true,
+          "note": "zygc:检测设备(按产品分类)=0.6643（量测设备另 0.3036），2025年报"
+        }
+      ]
+    },
+    {
+      "theme_id": "bci",
+      "name": "脑机接口",
+      "keywords": [
+        "脑机接口",
+        "脑机",
+        "神经调控",
+        "BCI"
+      ],
+      "nodes": [
+        {
+          "code": "688580.SH",
+          "name": "伟思医疗",
+          "segment": "神经调控-经颅磁刺激(TMS)/电刺激设备",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.4092,
+          "verified": true,
+          "note": "zygc:磁刺激类(按产品分类)=0.4092（电生理 0.1922/电刺激 0.0840），2025年报"
+        },
+        {
+          "code": "300430.SZ",
+          "name": "诚益通",
+          "segment": "脑机康复-康复医疗器械(脑机接口康复系统)",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.4999,
+          "verified": true,
+          "note": "zygc:康复医疗器械(按产品分类)=0.4999，2025年报"
+        },
+        {
+          "code": "688626.SH",
+          "name": "爱朋医疗",
+          "segment": "康复理疗-康复理疗设备类",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.6222,
+          "verified": true,
+          "note": "zygc:康复理疗设备类(按产品分类)=0.6222，2025年报"
+        },
+        {
+          "code": "300238.SZ",
+          "name": "冠昊生物",
+          "segment": "植入耗材-硬脑膜补片/神经外科生物材料",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": 0.3651,
+          "verified": true,
+          "note": "zygc:硬脑膜补片合计(按产品分类)=0.3651（生物型 0.1742+B型 0.1909），2025年报"
+        },
+        {
+          "code": "301293.SZ",
+          "name": "三博脑科",
+          "segment": "临床-神经专科医院(脑机接口临床试验)",
+          "chain_role": "下游",
+          "relevance": "核心",
+          "business_pct": 0.7459,
+          "verified": true,
+          "note": "zygc:医疗服务(按产品分类)=0.7459，2025年报"
+        },
+        {
+          "code": "002173.SZ",
+          "name": "创新医疗",
+          "segment": "临床-医疗服务(脑机接口产学研合作)",
+          "chain_role": "下游",
+          "relevance": "主要",
+          "business_pct": 0.9983,
+          "verified": true,
+          "note": "zygc:医疗服务业务(按产品分类)=0.9983，2026中报"
+        }
+      ]
+    },
+    {
+      "theme_id": "uhv-grid",
+      "name": "特高压电网设备",
+      "keywords": [
+        "特高压",
+        "柔性直流",
+        "换流阀",
+        "变压器",
+        "GIS"
+      ],
+      "nodes": [
+        {
+          "code": "600406.SH",
+          "name": "国电南瑞",
+          "segment": "柔直-电网自动化/换流阀控制保护系统",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.5046,
+          "verified": true,
+          "note": "zygc:电网智能(按产品分类)=0.5046，2025年报"
+        },
+        {
+          "code": "600312.SH",
+          "name": "平高电气",
+          "segment": "开关-特高压 GIS/高压开关设备",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.8324,
+          "verified": true,
+          "note": "zygc:输配电设备(按产品分类)=0.8324，2026中报"
+        },
+        {
+          "code": "601179.SH",
+          "name": "中国西电",
+          "segment": "一次设备-变压器/开关(含换流变压器)",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.4271,
+          "verified": true,
+          "note": "zygc:变压器(按产品分类)=0.4271（开关另 0.3854），2026中报"
+        },
+        {
+          "code": "600089.SH",
+          "name": "特变电工",
+          "segment": "变压器-输变电设备(变压器为主)",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.2752,
+          "verified": true,
+          "note": "zygc:电气设备产品(按产品分类)=0.2752（多元经营:煤炭/电缆），2025年报"
+        },
+        {
+          "code": "000400.SZ",
+          "name": "许继电气",
+          "segment": "换流阀-直流输电系统(换流阀)",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.0677,
+          "verified": true,
+          "note": "zygc:直流输电系统(按产品分类)=0.0677（智能变配电另 0.2885），2026中报"
+        },
+        {
+          "code": "002028.SZ",
+          "name": "思源电气",
+          "segment": "开关-GIS/开关设备(含海外)",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": 0.4011,
+          "verified": true,
+          "note": "zygc:开关类业务(按产品分类)=0.4011（变压器另 0.2094），2026中报"
+        }
+      ]
+    },
+    {
+      "theme_id": "semiconductor-materials",
+      "name": "半导体材料（光刻胶/靶材/电子特气/硅片/CMP耗材）",
+      "keywords": [
+        "半导体材料",
+        "光刻胶",
+        "电子特气",
+        "靶材",
+        "大硅片",
+        "CMP耗材"
+      ],
+      "nodes": [
+        {
+          "code": "688126.SH",
+          "name": "沪硅产业",
+          "segment": "上游-大硅片(300mm/200mm)",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.9663,
+          "verified": true,
+          "note": "zygc:半导体硅片(产品)=0.9663，2026H1"
+        },
+        {
+          "code": "300666.SZ",
+          "name": "江丰电子",
+          "segment": "上游-高纯溅射靶材",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.619,
+          "verified": true,
+          "note": "zygc:超高纯靶材(产品)=0.619，2025年报（契约清单误写 603650.SH 彤程新材，已勘误）"
+        },
+        {
+          "code": "688268.SH",
+          "name": "华特气体",
+          "segment": "上游-电子特气(含光刻混合气)",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.651,
+          "verified": true,
+          "note": "zygc:特种气体(行业)=0.651+光刻及其他混合气体(产品)=0.22，2025年报"
+        },
+        {
+          "code": "300346.SZ",
+          "name": "南大光电",
+          "segment": "上游-电子特气/前驱体(含ArF光刻胶布局)",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.5939,
+          "verified": true,
+          "note": "zygc:特气产品(产品)=0.5939+前驱体材料(含MO源)=0.2761，2025年报"
+        },
+        {
+          "code": "688019.SH",
+          "name": "安集科技",
+          "segment": "中游-CMP抛光液/湿电子化学品",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.8145,
+          "verified": true,
+          "note": "zygc:化学机械抛光液(产品)=0.8145，2025年报"
+        },
+        {
+          "code": "300054.SZ",
+          "name": "鼎龙股份",
+          "segment": "中游-CMP抛光垫/抛光液/光刻胶(PSPI)",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.57,
+          "verified": true,
+          "note": "zygc:半导体材料及芯片产品(含CMP抛光垫/液、PSPI等)(产品)=0.57，2025年报"
+        }
+      ]
+    },
+    {
+      "theme_id": "idc-compute",
+      "name": "算力 IDC 数据中心（机柜运营/算力租赁/配套）",
+      "keywords": [
+        "IDC",
+        "数据中心",
+        "算力租赁",
+        "机柜",
+        "东数西算"
+      ],
+      "nodes": [
+        {
+          "code": "300442.SZ",
+          "name": "润泽科技",
+          "segment": "下游-IDC/AIDC 算力中心运营",
+          "chain_role": "下游",
+          "relevance": "核心",
+          "business_pct": 1.0,
+          "verified": true,
+          "note": "zygc:IDC业务(产品)=0.5576+AIDC业务=0.4424，2025年报"
+        },
+        {
+          "code": "603881.SH",
+          "name": "数据港",
+          "segment": "下游-批发型IDC 运营",
+          "chain_role": "下游",
+          "relevance": "核心",
+          "business_pct": 0.9853,
+          "verified": true,
+          "note": "zygc:IDC服务业(产品)=0.9853，2025年报"
+        },
+        {
+          "code": "300383.SZ",
+          "name": "光环新网",
+          "segment": "下游-IDC 运营+云计算服务",
+          "chain_role": "下游",
+          "relevance": "核心",
+          "business_pct": 0.3109,
+          "verified": true,
+          "note": "zygc:IDC及其增值服务(产品)=0.3109+云计算及相关服务=0.6738，2025年报"
+        },
+        {
+          "code": "300738.SZ",
+          "name": "奥飞数据",
+          "segment": "下游-智算中心/IDC 运营",
+          "chain_role": "下游",
+          "relevance": "核心",
+          "business_pct": 0.9456,
+          "verified": true,
+          "note": "zygc:IDC及其他互联网综合服务(产品)=0.9456，2026H1"
+        },
+        {
+          "code": "300846.SZ",
+          "name": "首都在线",
+          "segment": "下游-IDC+云主机/算力租赁",
+          "chain_role": "下游",
+          "relevance": "主要",
+          "business_pct": 0.4028,
+          "verified": true,
+          "note": "zygc:IDC服务(产品)=0.4028+云主机及相关服务=0.5507，2025年报"
+        },
+        {
+          "code": "300017.SZ",
+          "name": "网宿科技",
+          "segment": "配套-CDN/边缘计算+IDC 及液冷",
+          "chain_role": "配套",
+          "relevance": "主要",
+          "business_pct": 0.5903,
+          "verified": true,
+          "note": "zygc:CDN及边缘计算(产品)=0.5903+IDC及液冷=0.0552，2026H1"
+        }
+      ]
+    },
+    {
+      "theme_id": "aero-engine",
+      "name": "航空发动机与燃气轮机（两机专项）",
+      "keywords": [
+        "航空发动机",
+        "燃气轮机",
+        "两机专项",
+        "高温合金"
+      ],
+      "nodes": [
+        {
+          "code": "600893.SH",
+          "name": "航发动力",
+          "segment": "中游-航空发动机整机",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.9384,
+          "verified": true,
+          "note": "zygc:航空发动机及衍生产品(产品)=0.9384，2025年报"
+        },
+        {
+          "code": "000738.SZ",
+          "name": "航发控制",
+          "segment": "中游-航空发动机/燃气轮机控制系统",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.8879,
+          "verified": true,
+          "note": "zygc:航空发动机及燃气轮机控制系统(产品)=0.8879，2026H1"
+        },
+        {
+          "code": "600391.SH",
+          "name": "航发科技",
+          "segment": "中游-航空发动机零部件",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": 0.6638,
+          "verified": true,
+          "note": "zygc:内贸航空及衍生产品(产品)=0.6638，2025年报（契约清单误写 600606.SH 绿地控股，已勘误）"
+        },
+        {
+          "code": "600399.SH",
+          "name": "抚顺特钢",
+          "segment": "上游-高温合金/特种钢",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.226,
+          "verified": true,
+          "note": "zygc:高温合金(产品)=0.226+合金结构钢=0.2737，2026H1"
+        },
+        {
+          "code": "300855.SZ",
+          "name": "图南股份",
+          "segment": "上游-变形/铸造高温合金+精密铸件",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.4444,
+          "verified": true,
+          "note": "zygc:变形高温合金(产品)=0.2677+铸造高温合金=0.1767+中小零部件=0.4395，2026H1"
+        },
+        {
+          "code": "688122.SH",
+          "name": "西部超导",
+          "segment": "上游-高端钛合金/高性能高温合金",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": 0.5344,
+          "verified": true,
+          "note": "zygc:高端钛合金材料(产品)=0.5344+高性能高温合金材料=0.1094，2025年报；与在库 fusion-power 跨题材复用（知识库既有模式，note 披露）"
+        }
+      ]
+    },
+    {
+      "theme_id": "mrna-vaccine",
+      "name": "mRNA疫苗链",
+      "keywords": [
+        "mRNA",
+        "mRNA疫苗",
+        "肿瘤疫苗",
+        "个性化癌症疫苗",
+        "核酸药物",
+        "疫苗",
+        "创新药"
+      ],
+      "nodes": [
+        {
+          "code": "688356.SH",
+          "name": "键凯科技",
+          "segment": "上游-PEG衍生物/辅料",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": false,
+          "note": "8/20-8/21 mRNA主题20cm二连板实证成员; 主营占比未经zygc校验(转正流程待补)"
+        },
+        {
+          "code": "688137.SH",
+          "name": "近岸蛋白",
+          "segment": "上游-mRNA原料/核心酶",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": false,
+          "note": "mRNA原料酶卖水人, 8/20-8/21 20cm二连板实证"
+        },
+        {
+          "code": "688114.SH",
+          "name": "华大智造",
+          "segment": "上游-基因测序设备",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": false,
+          "note": "个性化疫苗必先测序, 8/20 20cm涨停实证"
+        },
+        {
+          "code": "688185.SH",
+          "name": "康希诺",
+          "segment": "中游-疫苗平台",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": false,
+          "note": "mRNA肿瘤疫苗管线最靠前, 8/20-8/21 20cm二连板实证"
+        },
+        {
+          "code": "300142.SZ",
+          "name": "沃森生物",
+          "segment": "中游-疫苗平台",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": false,
+          "note": "mRNA平台型疫苗龙头, 8/20 20cm涨停实证"
+        },
+        {
+          "code": "300765.SZ",
+          "name": "石药创新",
+          "segment": "中游-疫苗平台",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": false,
+          "note": "SYS6026 mRNA II期临床启动"
+        },
+        {
+          "code": "300601.SZ",
+          "name": "康泰生物",
+          "segment": "中游-疫苗平台",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": false,
+          "note": "多元疫苗平台含mRNA核酸疫苗, 8/20 20cm涨停实证"
+        },
+        {
+          "code": "300122.SZ",
+          "name": "智飞生物",
+          "segment": "中游-递送/参股",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": false,
+          "note": "参股深信生物卡位LNP递送"
+        },
+        {
+          "code": "002821.SZ",
+          "name": "凯莱英",
+          "segment": "下游-CDMO",
+          "chain_role": "下游",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": false,
+          "note": "mRNA CDMO全工艺+默沙东绑定"
+        },
+        {
+          "code": "300363.SZ",
+          "name": "博腾股份",
+          "segment": "下游-CDMO",
+          "chain_role": "下游",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": false,
+          "note": "核酸CDMO全链条"
+        },
+        {
+          "code": "600276.SH",
+          "name": "恒瑞医药",
+          "segment": "中游-创新药龙头",
+          "chain_role": "中游",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": false,
+          "note": "引进RGL-232新抗原疫苗管线+回购双催化"
+        }
+      ]
+    },
+    {
+      "theme_id": "precious-metals",
+      "name": "贵金属",
+      "keywords": [
+        "贵金属",
+        "黄金",
+        "白银",
+        "金价",
+        "央行购金",
+        "黄金股",
+        "白银有色"
+      ],
+      "nodes": [
+        {
+          "code": "601212.SH",
+          "name": "白银有色",
+          "segment": "中游-白银冶炼",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": false,
+          "note": "8/21 贵金属板块领涨, 涨停实证"
+        },
+        {
+          "code": "002716.SZ",
+          "name": "湖南白银",
+          "segment": "中游-白银",
+          "chain_role": "中游",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": false,
+          "note": "8/21 涨停, EBB强板块领涨股实证"
+        },
+        {
+          "code": "000603.SZ",
+          "name": "盛达资源",
+          "segment": "上游-白银矿",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": false,
+          "note": "8/21 涨停实证"
+        },
+        {
+          "code": "600988.SH",
+          "name": "赤峰黄金",
+          "segment": "上游-黄金矿",
+          "chain_role": "上游",
+          "relevance": "核心",
+          "business_pct": null,
+          "verified": false,
+          "note": "8/21 +5%~7% 实证, 港股涨超9%"
+        },
+        {
+          "code": "300139.SZ",
+          "name": "晓程科技",
+          "segment": "上游-黄金",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": false,
+          "note": "8/21 +5%~7% 实证"
+        },
+        {
+          "code": "000426.SZ",
+          "name": "兴业银锡",
+          "segment": "上游-银锡矿",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": false,
+          "note": "8/21 +6% 实证"
+        },
+        {
+          "code": "600547.SH",
+          "name": "山东黄金",
+          "segment": "上游-黄金矿",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": false,
+          "note": "港股涨超8% 实证"
+        },
+        {
+          "code": "600489.SH",
+          "name": "中金黄金",
+          "segment": "上游-黄金矿",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": false,
+          "note": "行业龙头"
+        },
+        {
+          "code": "601899.SH",
+          "name": "紫金矿业",
+          "segment": "上游-金铜矿",
+          "chain_role": "上游",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": false,
+          "note": "金铜龙头"
+        },
+        {
+          "code": "000017.SZ",
+          "name": "深中华A",
+          "segment": "下游-黄金珠宝饰品",
+          "chain_role": "下游",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": false,
+          "note": "8/21 涨停 2/2 连板实证"
+        },
+        {
+          "code": "605599.SH",
+          "name": "菜百股份",
+          "segment": "下游-黄金零售",
+          "chain_role": "下游",
+          "relevance": "主要",
+          "business_pct": null,
+          "verified": false,
+          "note": "8/21 +6.8% 实证"
+        }
+      ]
+    }
+  ]
+}

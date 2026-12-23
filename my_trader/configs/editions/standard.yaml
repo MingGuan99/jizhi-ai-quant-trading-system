@@ -1,0 +1,48 @@
+# Edition A: Standard (xtquant Only)
+# ===================================
+# 定位: 个人量化 / 小私募 (< 1 亿 AUM) / 研究机构.
+# 架构对照: AI_NATIVE_PLATFORM_ARCHITECTURE.md §6.1, §6.6
+#
+# 此文件由 venue_router.load_active_channels(edition_config) 读取,
+# 决定启动时 import 哪些 adapter; 由 license.py 校验运行时通道白名单.
+#
+# ⚠️ 三个版本共享同一份 monorepo 与策略 / 配置 / 历史数据.
+#    A → C 升级仅需替换 license + 安装缺失依赖, 无数据迁移.
+
+edition: standard
+display_name: "极智 AI 量化交易金融终端 — Standard 版"
+
+# 启动时实际加载的通道列表. venue_router 会按此顺序 import factories
+# (失败的通道会以 ChannelLoadError 形式上抛, 不静默 fallback).
+enabled_channels:
+  - xtquant_miniqmt
+
+# 各通道的 client 标识 (供 BridgeActor / VenueRouter / 风控审计引用).
+channels:
+  xtquant_miniqmt:
+    type: xtquant
+    primary: true
+    description: "迅投 QMT / MiniQMT (Python SDK, 毫秒级足够)"
+
+# HFT 性能守卫: A 版跑 Python HFT 简化路径基准 (R1 红线 < 1% 回归).
+# B/C 版本会覆写为 < 50μs (架构 §6.5).
+hft_guard:
+  enabled: false
+  p99_target_us: 5000  # Python 简化路径目标 5ms; 0% 回归仅对 B/C 生效
+  regression_tolerance_pct: 1.0
+
+# AI 工具集剪裁: A 版无 ops.failover_channel / ops.compare_channels (无对端可切).
+# 完整剪裁矩阵见架构 §6.4; License Gate 在运行时再次拦截 (双重保险).
+ai_tools:
+  enabled_categories:
+    - market_data
+    - trading
+    - conditional
+    - research
+    - risk
+    - compliance
+    - ai_decision
+  disabled_tools:
+    - ops.failover_channel
+    - ops.compare_channels
+    - hedge.cross_channel_arbitrage

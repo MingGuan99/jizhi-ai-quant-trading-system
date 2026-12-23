@@ -1,0 +1,171 @@
+# =============================================================================
+# my_trader 风控配置 —— 10 万本金量级保守阈值
+#
+# 决策来源:audit/#275 DECISIONS.md D10=A (2026-05-27 用户拍板)
+# 适用场景:个人 / 小资金账户 (本金 ~10w CNY) MiniQMT 路线实盘
+#
+# 设计原则:
+#   - 单标的不超 20% 净值 (集中度可控)
+#   - 单笔金额不超 30% 净值 (留多笔缓冲)
+#   - 日内亏损不超 2% 净值 (硬止损)
+#   - 总仓位不超 100% 净值 (杠杆零)
+#
+# ⚠️ 重要约定:
+#   1. yaml 中字段是"已接通 ConfigSchema yaml_path"的字段子集
+#      schema 中 yaml_path=None 的字段(fat_finger.* / engine_position.* /
+#      net_exposure.* / sector.* 等)必须通过 .env 的 HX_* 环境变量覆盖,
+#      见本文件末尾 "env-only 字段清单" 与 .env.example
+#   2. 所有值均可被同名 HX_* env 进一步覆盖(env > yaml > schema default)
+#   3. 上线前必须 review 一次,**不同账户规模需按比例调整本配置**
+#   4. 详见:my_trader/reports/audit-miniqmt-2026-05-27/DECISIONS.md
+# =============================================================================
+
+# ── 日内亏损硬限制 ────────────────────────────────────────────────
+# schema: risk.daily_loss.* (env: MT_RISK_MAX_DAILY_LOSS / MT_RISK_DAILY_LOSS_AUTO_STOP)
+daily_loss:
+  # 最大允许亏损(CNY 元),必须 > 0(schema 值域校验 min=1,配 0/负值进程拒绝启动)
+  # 2026-06-12 取缔旧「0 即禁用」注释:DailyLossGuard 是强制守卫、无禁用开关,
+  # 构造期对 <=0 直接 raise,0 从来不会"禁用"它
+  # D10=A: 50000 → 2000 (10w × 2% 硬止损,触发后撤单 + 停策略)
+  max_daily_loss: 2000.0
+  # 触发后是否自动紧急停止(撤销所有未决订单 + 停止策略)
+  auto_stop: true
+
+# ── 单标的仓位限制 ────────────────────────────────────────────────
+# schema: risk.position_limits.* (env: MT_RISK_MAX_POSITION / MT_RISK_MAX_NOTIONAL_PER_INST /
+# MT_RISK_MAX_DAILY_TRADES)
+per_instrument:
+  # 最大持仓数量(股),必须 ≥ 1(schema 值域校验 min=1,配 0 进程拒绝启动)
+  # 2026-06-12 取缔旧「0 即不限制」注释:不想收紧就配足够大的值;真实逐单硬限仓
+  # 由 EnginePositionGuard 承担(MT_RISK_ENGINE_MAX_POSITION;该键 0 表示不限,
+  # 期货分支 0 表示拒增仓,见 PR #463)
+  # 【执行点权威 (MM-01, 2026-09-14)】本段 max_position_quantity/value
+  # 仅聚合展示、无下单路径执行点 —— 逐单硬限仓唯一执行点 =
+  # risk.engine_position.max_position (MT_RISK_ENGINE_MAX_POSITION + 按标的覆盖
+  # MT_RISK_ENGINE_MAX_POSITION_<CODE>); 改本段不会约束下单, 配置走 engine_position。
+  # A股主板/中小板 1手=100股,科创板 1手=200股
+  # D10=A: 10000 → 1000 (按均价 ~20 元估算,2w 单仓约 1000 股;股价低于 20 元
+  # 时此限制偏严可按比例上调,股价高于 20 元时会先撞 max_position_value)
+  max_position_quantity: 1000
+  # 最大仓位市值(CNY 元),必须 ≥ 1(schema 值域校验 min=1,配 0 进程拒绝启动),
+  # 不想收紧就配足够大的值(旧「0 即不限制」注释已于 2026-06-12 取缔)
+  # D10=A: 500000 → 20000 (10w × 20% 单标的集中度上限,避免单票黑天鹅打爆账户)
+  max_position_value: 20000
+  # 日交易次数上限,0 = 不限制
+  # D10=A: 200 → 50 (10w 账户无需高频,降低过度交易与手续费侵蚀)
+  max_daily_trades: 50
+
+# ── 订单级保护 ────────────────────────────────────────────────────
+# schema: risk.max_notional_per_order / risk.min_order_value /
+# risk.price_protection.* (env: MT_RISK_MAX_NOTIONAL_PER_ORDER / MT_RISK_MIN_ORDER_VALUE /
+# MT_RISK_PRICE_MAX_DEVIATION_PCT / MT_RISK_MARKET_ORDER_LIMIT_ENABLED)
+order:
+  # 单笔最大金额(CNY 元)
+  # D10=A: 10000000 → 30000 (10w × 30% 单笔上限,留多笔缓冲以分批触达单标的 20% 上限)
+  max_order_value: 30000.0
+  # 单笔最小金额(CNY 元)—— A 股交易所最低限制保留
+  min_order_value: 100.0
+  # 限价单价格偏离上次行情百分比上限(%),0 = 不检查
+  # 5% 是 A 股涨跌停的一半,合理保留作为 fat-finger 价格维度防线
+  max_price_deviation_pct: 5.0
+  # 市价单保护:涨跌停板阈值内禁止发市价单
+  market_order_limit_threshold: true
+
+# ── 熔断器 ────────────────────────────────────────────────────────
+# schema: risk.circuit_breaker.* (env: MT_CB_*)
+# 失败计数熔断与资金规模无关,保留默认值
+circuit_breaker:
+  # 失败阈值:窗口内达到 N 次失败
+  failure_threshold: 5
+  # 失败率阈值:窗口内失败率 > X 触发熔断
+  failure_rate_threshold: 0.5
+  # 失败窗口(秒)
+  failure_window: 60.0
+  # 熔断后恢复等待(秒)
+  recovery_timeout: 10.0
+  # 半开最大尝试次数
+  half_open_max_attempts: 3
+  # 半开成功阈值 (连续成功 N 次后关闭熔断)
+  half_open_success_threshold: 3
+
+# ── 合规限额 ──────────────────────────────────────────────────────
+# schema: risk.compliance.* (env: MT_RISK_MAX_SINGLE_CONCENTRATION /
+# MT_RISK_MAX_INDUSTRY_CONCENTRATION / MT_RISK_MAX_ISSUER_CONCENTRATION /
+# MT_RISK_MAX_ILLIQUID_RATIO / MT_RISK_COMPLIANCE_WARNING_THRESHOLD)
+compliance_limits:
+  # 单标的集中度上限(%) —— 与 per_instrument.max_position_value (20%) 对齐
+  # D10=A: 10 → 20 (10w 下 10% = 1w 单仓过小,无法有效配置)
+  max_single_concentration: 20.0
+  # 行业集中度上限(%)
+  # D10=A: 30 → 40 (10w 账户选股自由度更高,允许板块化但避免赌单行业)
+  max_industry_concentration: 40.0
+  # 发行人集中度上限(%) —— 保留默认 15%
+  max_issuer_concentration: 15.0
+  # 非流动性资产占比上限(%) —— 保留默认 20%
+  max_illiquid_ratio: 20.0
+  # 预警线(达到限额的百分比触发预警) —— 保留默认 80%
+  warning_threshold: 80.0
+
+# ── 风控规则引擎 ──────────────────────────────────────────────────
+# schema: risk.rule_engine.* (env: MT_RISK_RULES_PATH / MT_RISK_RULE_ENGINE_ENABLED)
+risk_rule_engine:
+  # 规则引擎总开关(true=启用规则评估;false=不评估,直接放行)
+  enabled: true
+  # 规则文件路径(JSON/YAML)
+  rules_path: ""
+  # 热加载间隔(秒),0 = 不自动加载
+  hot_reload_interval: 60
+  # 规则评估超时(秒)
+  evaluation_timeout: 5.0
+
+# ── 流动性风险监控 ────────────────────────────────────────────────
+# schema: risk.liquidity.* (env: MT_LIQUIDITY_*)
+# 10w 账户单笔 ≤ 3w,日均成交量 10 万股(~200 万元)足以无冲击吃下,保留默认
+liquidity_risk:
+  # 最低日均成交量(股)
+  min_daily_volume: 100000
+  # 最大允许买卖价差(bps)
+  max_spread_bps: 200
+  # 最大 Amihud 非流动性比率
+  max_amihud: 0.01
+  # 最大允许预估冲击成本(bps)
+  max_impact_bps: 50
+  # 最低流动性覆盖率(LCR)
+  lcr_min: 1.0
+  # 滚动窗口天数
+  window: 20
+
+# =============================================================================
+# ⚠️ env-only 字段清单(yaml 写无效,必须通过 .env 设置 HX_* 覆盖)
+#
+# 以下风控字段在 ConfigSchema 中 yaml_path=None,**只能通过环境变量覆盖**,
+# 在 yaml 里写不生效。上线前必须按下表显式覆盖,见 .env.example "风控阈值 10w 本金"
+# 章节:
+#
+#   schema key                         | 默认       | 10w 推荐 | env
+#   -----------------------------------|------------|----------|------------------------------
+#   risk.fat_finger.abs_max_qty        | 1000000 股 | 5000 股  | MT_RISK_FAT_FINGER_ABS_MAX_QTY
+#   risk.fat_finger.multiplier         | 10.0       | 3.0      | MT_RISK_FAT_FINGER_MULTIPLIER
+#   risk.fat_finger.max_notional       | 50000 元   | 50000    | MT_RISK_FAT_FINGER_MAX_NOTIONAL
+#   risk.fat_finger.max_nav_ratio      | 0.10       | 0.10     | MT_RISK_FAT_FINGER_MAX_NAV_RATIO
+#   risk.fat_finger.strict_on_insufficient | true  | false    | MT_RISK_FAT_FINGER_STRICT_ON_INSUFFICIENT
+#   risk.engine_position.max_pct       | 0.30       | 0.20     | MT_RISK_ENGINE_POSITION_MAX_PCT
+#   risk.position_limits.max_total_notional | 20000000 | 100000 | MT_RISK_MAX_TOTAL_NOTIONAL
+#   risk.net_exposure.max_drawdown_pct | 10.0       | 10.0     | MT_RISK_MAX_DRAWDOWN_PCT (单位是%)
+#   risk.net_exposure.max              | 5000000    | 100000   | MT_RISK_MAX_NET_EXPOSURE
+#   risk.net_exposure.max_gross        | 10000000   | 100000   | MT_RISK_MAX_GROSS_EXPOSURE
+#   risk.net_exposure.max_sector_pct   | 30.0       | 40.0     | MT_RISK_MAX_SECTOR_EXPOSURE
+#   risk.sector.default_max_pct        | 0.30       | 0.40     | MT_RISK_SECTOR_DEFAULT_MAX
+#   risk.daily_loss.max_daily_loss_pct | 5.0        | 2.0      | MT_RISK_MAX_DAILY_LOSS_PCT
+#
+# 备注:
+#   1. fat_finger.max_notional / max_nav_ratio / strict_on_insufficient 已实现
+#      (audit v10 修复),金额维度防护由 schema + FatFingerGuard 联合生效;
+#      之前 D5 PR 合并前暂依赖 order.max_order_value (30000) +
+#      per_instrument.max_position_value (20000) 联合兜底 (已不再需要)
+#   2. NetExposureGuard 当前需要调用方调用 set_initial_equity() 才能让 max_drawdown_pct
+#      生效(audit C-04 未修),MT_RISK_MAX_DRAWDOWN_PCT 必须配合该修复才有效
+#   3. 单位约定:max_drawdown_pct / max_daily_loss_pct 等 *_pct 字段值为 "%" 形式
+#      (10.0 = 10%),compliance_limits.*_concentration 同;
+#      engine_position.max_pct / sector.*_max_pct 等少数字段是小数形式 (0.20 = 20%)
+# =============================================================================

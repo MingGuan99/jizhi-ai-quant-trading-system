@@ -1,0 +1,473 @@
+{
+  "version": "v1.4",
+  "created_at": "2026-08-19",
+  "updated_at": "2026-08-21",
+  "desc": "美股隔夜映射关注清单: 题材×美股龙头对应表 (运行时副本不入 git, 仓内种子版 configs/intel/us_watch.seed.json). symbol 为腾讯接口格式; themes 引用 chain_map 的 theme_id; threshold_pct 为异动阈值(绝对值%). v1.1 (8-20 复盘): 补医药/工业软件EDA/AI眼镜. v1.2 (8-21 扩题材, 10→24/36): 补 ai-chip(NVDA/AMD)/智能驾驶(TSLA/MBLY)/液冷+AI电源(VRT/ETN/BE)/铜互连(APH/TEL)/光纤(GLW)/量子计算(IONQ/RGTI)/商业航天(RKLB)/AI应用+数据要素(PLTR)/氢能(PLUG/BE)/核能(OKLO)/稀土永磁(MP). 半导体设备映射挂 AMAT/LRCX/KLAC/ASML/TER. 未映射题材 (内生驱动或美股无纯正龙头, 刻意留白): fusion-power/mil-electronics/machine-tool/bci/harmonyos/uhv-grid/agriculture/real-estate/education/vc-pe/fiberglass-cloth/ccl. v1.4 (8-21 R8 双向映射扩围, 54->62): 补 mRNA疫苗链(usMRNA/usPFE/usLLY/usMRK)/贵金属(usGLD/usNEM/usAEM/usFNV) —— Moderna +170% 隔夜引爆 A股 mRNA 链实证暴涨方向映射盲区。",
+  "threshold_pct": 3.0,
+  "watchlist": [
+    {
+      "symbol": "usNVDA",
+      "name": "英伟达",
+      "themes": [
+        "cpo",
+        "advanced-packaging",
+        "pcb",
+        "storage",
+        "ai-chip"
+      ]
+    },
+    {
+      "symbol": "usTSM",
+      "name": "台积电",
+      "themes": [
+        "advanced-packaging",
+        "cpo",
+        "pcb"
+      ]
+    },
+    {
+      "symbol": "usAMD",
+      "name": "超威半导体",
+      "themes": [
+        "advanced-packaging",
+        "cpo",
+        "ai-chip"
+      ]
+    },
+    {
+      "symbol": "usAVGO",
+      "name": "博通",
+      "themes": [
+        "cpo",
+        "pcb"
+      ]
+    },
+    {
+      "symbol": "usINTC",
+      "name": "英特尔",
+      "themes": [
+        "advanced-packaging",
+        "pcb"
+      ]
+    },
+    {
+      "symbol": "usMU",
+      "name": "美光科技",
+      "themes": [
+        "storage"
+      ]
+    },
+    {
+      "symbol": "usWDC",
+      "name": "西部数据",
+      "themes": [
+        "storage"
+      ]
+    },
+    {
+      "symbol": "usSTX",
+      "name": "希捷科技",
+      "themes": [
+        "storage"
+      ]
+    },
+    {
+      "symbol": "usSMCI",
+      "name": "超微电脑",
+      "themes": [
+        "cpo",
+        "storage"
+      ]
+    },
+    {
+      "symbol": "usAMAT",
+      "name": "应用材料",
+      "themes": [
+        "advanced-packaging",
+        "pcb",
+        "semiconductor-equipment"
+      ]
+    },
+    {
+      "symbol": "usLRCX",
+      "name": "泛林集团",
+      "themes": [
+        "advanced-packaging",
+        "semiconductor-equipment"
+      ]
+    },
+    {
+      "symbol": "usKLAC",
+      "name": "科磊",
+      "themes": [
+        "advanced-packaging",
+        "semiconductor-equipment"
+      ]
+    },
+    {
+      "symbol": "usASML",
+      "name": "阿斯麦",
+      "themes": [
+        "advanced-packaging",
+        "semiconductor-equipment"
+      ]
+    },
+    {
+      "symbol": "usTER",
+      "name": "泰瑞达",
+      "themes": [
+        "advanced-packaging",
+        "semiconductor-equipment"
+      ]
+    },
+    {
+      "symbol": "usMRVL",
+      "name": "迈威尔",
+      "themes": [
+        "cpo"
+      ]
+    },
+    {
+      "symbol": "usCOHR",
+      "name": "Coherent",
+      "themes": [
+        "cpo"
+      ]
+    },
+    {
+      "symbol": "usLITE",
+      "name": "Lumentum",
+      "themes": [
+        "cpo"
+      ]
+    },
+    {
+      "symbol": "usCRDO",
+      "name": "Credo",
+      "themes": [
+        "cpo"
+      ]
+    },
+    {
+      "symbol": "usANET",
+      "name": "Arista",
+      "themes": [
+        "cpo"
+      ]
+    },
+    {
+      "symbol": "usMSFT",
+      "name": "微软",
+      "themes": [
+        "cpo",
+        "storage",
+        "advanced-packaging"
+      ]
+    },
+    {
+      "symbol": "usGOOGL",
+      "name": "谷歌",
+      "themes": [
+        "cpo",
+        "storage",
+        "advanced-packaging"
+      ]
+    },
+    {
+      "symbol": "usMETA",
+      "name": "Meta",
+      "themes": [
+        "cpo",
+        "storage"
+      ]
+    },
+    {
+      "symbol": "usAMZN",
+      "name": "亚马逊",
+      "themes": [
+        "cpo",
+        "storage"
+      ]
+    },
+    {
+      "symbol": "usORCL",
+      "name": "甲骨文",
+      "themes": [
+        "cpo",
+        "storage"
+      ]
+    },
+    {
+      "symbol": "usTSLA",
+      "name": "特斯拉",
+      "themes": [
+        "humanoid-robot",
+        "intelligent-driving"
+      ]
+    },
+    {
+      "symbol": "usLLY",
+      "name": "礼来",
+      "themes": [
+        "pharma"
+      ]
+    },
+    {
+      "symbol": "usNVO",
+      "name": "诺和诺德",
+      "themes": [
+        "pharma"
+      ]
+    },
+    {
+      "symbol": "usMRNA",
+      "name": "莫德纳",
+      "themes": [
+        "pharma"
+      ]
+    },
+    {
+      "symbol": "usAMGN",
+      "name": "安进",
+      "themes": [
+        "pharma"
+      ]
+    },
+    {
+      "symbol": "usGILD",
+      "name": "吉利德",
+      "themes": [
+        "pharma"
+      ]
+    },
+    {
+      "symbol": "usSNPS",
+      "name": "新思科技",
+      "themes": [
+        "industrial-software"
+      ]
+    },
+    {
+      "symbol": "usCDNS",
+      "name": "楷登电子",
+      "themes": [
+        "industrial-software"
+      ]
+    },
+    {
+      "symbol": "usAAPL",
+      "name": "苹果",
+      "themes": [
+        "ai-glasses"
+      ]
+    },
+    {
+      "symbol": "usQS",
+      "name": "QuantumScape",
+      "themes": [
+        "solid-state-battery"
+      ]
+    },
+    {
+      "symbol": "usACHR",
+      "name": "Archer Aviation",
+      "themes": [
+        "low-altitude"
+      ]
+    },
+    {
+      "symbol": "usJOBY",
+      "name": "Joby Aviation",
+      "themes": [
+        "low-altitude"
+      ]
+    },
+    {
+      "symbol": "usVRT",
+      "name": "维谛技术",
+      "themes": [
+        "liquid-cooling",
+        "ai-power",
+        "idc-compute"
+      ]
+    },
+    {
+      "symbol": "usETN",
+      "name": "伊顿",
+      "themes": [
+        "ai-power"
+      ]
+    },
+    {
+      "symbol": "usBE",
+      "name": "Bloom Energy",
+      "themes": [
+        "hydrogen-energy",
+        "ai-power"
+      ]
+    },
+    {
+      "symbol": "usPLUG",
+      "name": "普拉格能源",
+      "themes": [
+        "hydrogen-energy"
+      ]
+    },
+    {
+      "symbol": "usAPH",
+      "name": "安费诺",
+      "themes": [
+        "copper-link",
+        "cpo"
+      ]
+    },
+    {
+      "symbol": "usTEL",
+      "name": "泰科电子",
+      "themes": [
+        "copper-link"
+      ]
+    },
+    {
+      "symbol": "usGLW",
+      "name": "康宁",
+      "themes": [
+        "fiber"
+      ]
+    },
+    {
+      "symbol": "usIONQ",
+      "name": "IonQ",
+      "themes": [
+        "quantum-computing"
+      ]
+    },
+    {
+      "symbol": "usRGTI",
+      "name": "Rigetti",
+      "themes": [
+        "quantum-computing"
+      ]
+    },
+    {
+      "symbol": "usRKLB",
+      "name": "火箭实验室",
+      "themes": [
+        "commercial-space"
+      ]
+    },
+    {
+      "symbol": "usPLTR",
+      "name": "Palantir",
+      "themes": [
+        "ai-agent",
+        "data-elements"
+      ]
+    },
+    {
+      "symbol": "usMBLY",
+      "name": "Mobileye",
+      "themes": [
+        "intelligent-driving"
+      ]
+    },
+    {
+      "symbol": "usOKLO",
+      "name": "Oklo",
+      "themes": [
+        "nuclear-power"
+      ]
+    },
+    {
+      "symbol": "usMP",
+      "name": "MP材料",
+      "themes": [
+        "rare-earth-magnet"
+      ]
+    },
+    {
+      "symbol": "usDELL",
+      "name": "戴尔",
+      "themes": [
+        "idc-compute"
+      ]
+    },
+    {
+      "symbol": "usGE",
+      "name": "GE航空航天",
+      "themes": [
+        "aero-engine"
+      ]
+    },
+    {
+      "symbol": "usRTX",
+      "name": "雷神技术",
+      "themes": [
+        "aero-engine"
+      ]
+    },
+    {
+      "symbol": "usENTG",
+      "name": "Entegris",
+      "themes": [
+        "semiconductor-materials"
+      ]
+    },
+    {
+      "symbol": "usMRNA",
+      "name": "莫德纳",
+      "themes": [
+        "mrna-vaccine"
+      ]
+    },
+    {
+      "symbol": "usPFE",
+      "name": "辉瑞",
+      "themes": [
+        "mrna-vaccine"
+      ]
+    },
+    {
+      "symbol": "usLLY",
+      "name": "礼来",
+      "themes": [
+        "mrna-vaccine"
+      ]
+    },
+    {
+      "symbol": "usMRK",
+      "name": "默沙东",
+      "themes": [
+        "mrna-vaccine"
+      ]
+    },
+    {
+      "symbol": "usGLD",
+      "name": "黄金ETF-SPDR",
+      "themes": [
+        "precious-metals"
+      ]
+    },
+    {
+      "symbol": "usNEM",
+      "name": "纽蒙特矿业",
+      "themes": [
+        "precious-metals"
+      ]
+    },
+    {
+      "symbol": "usAEM",
+      "name": "伊格尔矿业",
+      "themes": [
+        "precious-metals"
+      ]
+    },
+    {
+      "symbol": "usFNV",
+      "name": "弗兰科-内华达",
+      "themes": [
+        "precious-metals"
+      ]
+    }
+  ]
+}

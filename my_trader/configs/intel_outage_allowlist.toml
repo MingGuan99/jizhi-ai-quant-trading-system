@@ -1,0 +1,57 @@
+# intel 采集源断供期登记表 —— check_intel_data_quality.py 断供豁免的唯一权威.
+#
+# 语义: [start, end] (含端点, YYYY-MM-DD) 内该源的采集失败 run 与水位陈旧
+#       不计入 intel-data-quality 门禁, 并打 [EXEMPT] 留痕; 窗口外恢复拦截.
+# 纪律: 每条必须带 reason 与 registered_by (PR 号) 可审计; 回供后**删条目收口**,
+#       勿留过期条目 (过期条目会把真回归豁免掉). 修订走 PR, 不许主树手改.
+# 定位: 已知断供不让主树快门禁恒红 (机器离线断档/上游断供是运营事实, 非代码
+#       回归), 但豁免必须显式登记 + 有期限, 不允许静默放行.
+
+[[outages]]
+source_id = "ths_concept"
+start = "2026-08-25"
+end = "2026-09-30"
+reason = "同花顺 iFind 断供 (2026-08-25 起); 停机断档修补收口达标点≈09-25~28, 先登到 09-30, 届时滚动修订"
+registered_by = "PR #4700"
+
+[[outages]]
+source_id = "ths_flash"
+start = "2026-08-25"
+end = "2026-09-30"
+reason = "同花顺 iFind 断供 (2026-08-25 起); 同 ths_concept, 先登到 09-30 滚动修订"
+registered_by = "PR #4700"
+
+[[outages]]
+source_id = "ths_flow"
+start = "2026-09-07"
+end = "2026-09-07"
+reason = "09-07 afterclose 因 pythonw 无 stdio (NoneType.write) 环境故障失败, 当日 repair 补采已成功 (ok=1) —— 环境断档非代码回归"
+registered_by = "fix/lt-longterm-pool (PR 待开)"
+
+[[outages]]
+source_id = "xtdata_sector"
+start = "2026-09-16"
+end = "2026-09-27"
+reason = "环境断档非代码回归: 09-16/17 market_data_sync 'fileno' IO 异常 + 09-23 'xtquant服务未连接'(QMT 终端未开) + 09-24~26 全链停机断档(当日 zt_pool 亦断供, 09-28 已恢复补采); 09-28 起连续 ok=1(100 板/失败 0)。登记窗口后收口, 不续期"
+registered_by = "fix/l3-green-r19-20261001 (PR 待开)"
+
+[[outages]]
+source_id = "jgdy"
+start = "2026-09-29"
+end = "2026-10-13"
+reason = "东财 jgdy 统计表端点间歇异常 ('NoneType' object is not subscriptable): 09-29~10-13 批次仅 09-30/10-08 成功可证非代码回归; 10-12 晚手工 ak.stock_jgdy_tj_em 单调用成功 (59 行) 但 10-13 00:12 afterclose 复跑仍同错 ⇒ 端点仅间歇可用, 采集链未证实恢复。滚动登记: 每日批恢复连续 ok 后删本条目收口; 若端点长期死态则按 hot_rank 先例固化窗口"
+registered_by = "fix/l3-red-clearance-20261012 (PR 待开)"
+
+[[outages]]
+source_id = "jgdy_detail"
+start = "2026-09-29"
+end = "2026-10-16"
+reason = "东财 jgdy 明细端点间歇异常 + 上游空抓延续 (库内可独立复现): 10-14 15:35 afterclose 记 jgdy_detail ok_runs=0 / RuntimeError('机构调研统计表采集失败 (2026-10-14): NoneType object is not subscriptable'); 同日 17:35 复采行覆盖为 ok=1 但 n_rows=0 / silent_empty=1 → 按 SPEC §9.2「空抓不推水位」不推进水位, intel.sqlite watermarks.jgdy_detail.last_date 停在 2026-10-08 (updated_at 2026-10-08T20:47:25+08:00), 故新鲜度判据误报。属上游数据节奏 + 间歇断供延续, 非代码回归; 窗口滚动登记至 10-16 (一日延展, 非放开; 用户 2026-10-16 批准), 明细恢复连续 ok 行后删本条目收口。"
+registered_by = "fix/intel-outage-roll-jgdy-detail-20261016 (PR #8044)"
+
+[[outages]]
+source_id = "lhb"
+start = "2026-10-12"
+end = "2026-10-12"
+reason = "东财龙虎榜子端点当日瞬态异常: 10-12 15:45 批主表已取 82 行但子调用 'NoneType' subscript 记红 (10-05~10-08 连续 ok=1); 10-13 00:12 afterclose 复跑 lhb 腿 ok=1 已自愈。单日窗口已闭, 滚出窗口后删本条目收口"
+registered_by = "fix/l3-red-clearance-20261012 (PR 待开)"

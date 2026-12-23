@@ -1,0 +1,526 @@
+# 主题 → 同花顺概念板块映射表 (SPEC 20260907 v1.3 §12.6.2 P6 题材库扩员)
+#
+# 权威性: 本文件是 P6 扩员的映射单一权威; source=ths_auto 表示 theme_aliases
+# 精确命中 (2026-09-08 生成, 66/66 别名全命中, 覆盖 63/100 主题)。
+# 板块成分股需经无头浏览器采回 (chameleon 反爬, 调研结论见 agent-assets),
+# 采回后按本表逐板块补员 theme_members (segment=概念补员, weight=0 不覆盖已有)。
+# 未映射 37 主题见本文件尾部注释清单, 需人工关键词确认后追加 [[map]] 段。
+
+[[map]]
+theme_id = "advanced-packaging"
+theme_name = "先进封装（CoWoS 类/设备材料）"
+[[map.board]]
+board_name = "先进封装"
+board_code = "309004"
+confirmed = false
+
+[[map]]
+theme_id = "aero-engine"
+theme_name = "航空发动机与燃气轮机（两机专项）"
+[[map.board]]
+board_name = "航空发动机"
+board_code = "301470"
+confirmed = false
+
+[[map]]
+theme_id = "ai-agent"
+theme_name = "AI应用/智能体"
+[[map.board]]
+board_name = "AI应用"
+board_code = "309264"
+confirmed = false
+
+[[map]]
+theme_id = "ai-glasses"
+theme_name = "AI眼镜（智能眼镜链）"
+[[map.board]]
+board_name = "AI眼镜"
+board_code = "309152"
+confirmed = false
+
+[[map]]
+theme_id = "ai-video"
+theme_name = "AI视频（视频生成/多模态应用）"
+[[map.board]]
+board_name = "AI视频"
+board_code = "309118"
+confirmed = false
+
+[[map]]
+theme_id = "aircraft-carrier"
+theme_name = "国产航母（船舶总装/舰载机/军工材料）"
+[[map.board]]
+board_name = "国产航母"
+board_code = "300236"
+confirmed = false
+
+[[map]]
+theme_id = "auto-thermal"
+theme_name = "汽车热管理（热泵/换热/阀件）"
+[[map.board]]
+board_name = "汽车热管理"
+board_code = "308805"
+confirmed = false
+
+[[map]]
+theme_id = "bci"
+theme_name = "脑机接口"
+[[map.board]]
+board_name = "脑机接口"
+board_code = "308535"
+confirmed = true
+
+[[map]]
+theme_id = "cell-therapy"
+theme_name = "细胞免疫治疗（CAR-T/细胞治疗）"
+[[map.board]]
+board_name = "细胞免疫治疗"
+board_code = "301543"
+confirmed = false
+
+[[map]]
+theme_id = "charging-pile"
+theme_name = "充电桩（充电运营/整桩/模块）"
+[[map.board]]
+board_name = "充电桩"
+board_code = "300786"
+confirmed = false
+
+[[map]]
+theme_id = "cobalt"
+theme_name = "金属钴（钴矿/钴盐/电池钴）"
+[[map.board]]
+board_name = "金属钴"
+board_code = "302174"
+confirmed = false
+
+[[map]]
+theme_id = "commercial-space"
+theme_name = "商业航天/卫星"
+[[map.board]]
+board_name = "商业航天"
+board_code = "309130"
+confirmed = false
+
+[[map]]
+theme_id = "copper"
+theme_name = "金属铜（铜矿/冶炼/铜材）"
+[[map.board]]
+board_name = "金属铜"
+board_code = "301577"
+confirmed = false
+
+[[map]]
+theme_id = "copper-link"
+theme_name = "铜缆高速连接（AI铜互连）"
+[[map.board]]
+board_name = "铜缆高速连接"
+board_code = "309125"
+confirmed = false
+
+[[map]]
+theme_id = "cross-border-ecommerce"
+theme_name = "跨境电商（跨境平台/出海品牌）"
+[[map.board]]
+board_name = "跨境电商"
+board_code = "301564"
+confirmed = false
+
+[[map]]
+theme_id = "csic"
+theme_name = "中船系（船舶集团/资产整合）"
+[[map.board]]
+board_name = "中船系"
+board_code = "301713"
+confirmed = false
+
+[[map]]
+theme_id = "cxo"
+theme_name = "创新药CXO（CRO/CDMO/分子砌块）"
+[[map.board]]
+board_name = "创新药"
+board_code = "308014"
+confirmed = false
+
+[[map]]
+theme_id = "data-elements"
+theme_name = "数据要素"
+[[map.board]]
+board_name = "数据要素"
+board_code = "309060"
+confirmed = true
+
+[[map]]
+theme_id = "education"
+theme_name = "教育"
+[[map.board]]
+board_name = "在线教育"
+board_code = "301227"
+confirmed = false
+[[map.board]]
+board_name = "职业教育"
+board_code = "301539"
+confirmed = false
+
+[[map]]
+theme_id = "energy-storage"
+theme_name = "储能（大储系统/PCS/户储/电池）"
+[[map.board]]
+board_name = "储能"
+board_code = "306380"
+confirmed = false
+
+[[map]]
+theme_id = "fusion-power"
+theme_name = "可控核聚变"
+[[map.board]]
+board_name = "可控核聚变"
+board_code = "309108"
+confirmed = true
+
+[[map]]
+theme_id = "glass-substrate"
+theme_name = "玻璃基板（TGV/玻璃载板）"
+[[map.board]]
+board_name = "玻璃基板"
+board_code = "309268"
+confirmed = false
+
+[[map]]
+theme_id = "glp1-weight-loss"
+theme_name = "减肥药（GLP-1 多肽/原料药/制剂）"
+[[map.board]]
+board_name = "减肥药"
+board_code = "309081"
+confirmed = false
+
+[[map]]
+theme_id = "high-speed-rail"
+theme_name = "高铁轨交（整车/信号/装备）"
+[[map.board]]
+board_name = "高铁"
+board_code = "301518"
+confirmed = false
+
+[[map]]
+theme_id = "huawei-digital-energy"
+theme_name = "华为数字能源（数字能源生态）"
+[[map.board]]
+board_name = "华为数字能源"
+board_code = "309169"
+confirmed = false
+
+[[map]]
+theme_id = "humanoid-robot"
+theme_name = "人形机器人（执行器/丝杠/减速器/传感器）"
+[[map.board]]
+board_name = "人形机器人"
+board_code = "309119"
+confirmed = false
+[[map.board]]
+board_name = "传感器"
+board_code = "301016"
+confirmed = false
+[[map.board]]
+board_name = "减速器"
+board_code = "309000"
+confirmed = false
+
+[[map]]
+theme_id = "hydrogen-energy"
+theme_name = "氢能"
+[[map.board]]
+board_name = "氢能源"
+board_code = "308491"
+confirmed = false
+
+[[map]]
+theme_id = "ice-snow"
+theme_name = "冰雪产业（冰雪装备/冰雪旅游）"
+[[map.board]]
+board_name = "冰雪产业"
+board_code = "307550"
+confirmed = false
+
+[[map]]
+theme_id = "idc-compute"
+theme_name = "算力 IDC 数据中心（机柜运营/算力租赁/配套）"
+[[map.board]]
+board_name = "算力租赁"
+board_code = "309068"
+confirmed = false
+
+[[map]]
+theme_id = "industrial-internet"
+theme_name = "工业互联网（工业软件/智能制造平台）"
+[[map.board]]
+board_name = "工业互联网"
+board_code = "301780"
+confirmed = false
+
+[[map]]
+theme_id = "intelligent-cockpit"
+theme_name = "智能座舱（域控/座舱软件/HUD/声学）"
+[[map.board]]
+board_name = "智能座舱"
+board_code = "309092"
+confirmed = false
+
+[[map]]
+theme_id = "large-aircraft"
+theme_name = "大飞机（C919机身/机载/材料/发动机）"
+[[map.board]]
+board_name = "大飞机"
+board_code = "300013"
+confirmed = false
+
+[[map]]
+theme_id = "low-altitude"
+theme_name = "低空经济（整机/eVTOL零部件/空管）"
+[[map.board]]
+board_name = "低空经济"
+board_code = "309115"
+confirmed = false
+
+[[map]]
+theme_id = "machine-tool"
+theme_name = "工业母机（数控机床链）"
+[[map.board]]
+board_name = "工业母机"
+board_code = "300941"
+confirmed = false
+
+[[map]]
+theme_id = "mil-electronics"
+theme_name = "军工电子"
+[[map.board]]
+board_name = "军工"
+board_code = "300082"
+confirmed = false
+
+[[map]]
+theme_id = "multimodal-ai"
+theme_name = "多模态AI（语音/视觉/大模型应用）"
+[[map.board]]
+board_name = "多模态AI"
+board_code = "309104"
+confirmed = false
+
+[[map]]
+theme_id = "nuclear-power"
+theme_name = "核电"
+[[map.board]]
+board_name = "核电"
+board_code = "300238"
+confirmed = true
+
+[[map]]
+theme_id = "offshore-equipment"
+theme_name = "海工装备（钻井平台/油服海工）"
+[[map.board]]
+board_name = "海工装备"
+board_code = "300105"
+confirmed = false
+
+[[map]]
+theme_id = "offshore-wind"
+theme_name = "海上风电（海缆/塔筒桩基/整机）"
+[[map.board]]
+board_name = "风电"
+board_code = "300200"
+confirmed = false
+
+[[map]]
+theme_id = "oled"
+theme_name = "OLED面板（显示面板/材料/设备）"
+[[map.board]]
+board_name = "OLED"
+board_code = "301154"
+confirmed = false
+
+[[map]]
+theme_id = "ophthalmology"
+theme_name = "眼科医疗（眼科服务/视光/眼药）"
+[[map.board]]
+board_name = "眼科医疗"
+board_code = "301252"
+confirmed = false
+
+[[map]]
+theme_id = "pangu-model"
+theme_name = "华为盘古（盘古大模型生态）"
+[[map.board]]
+board_name = "华为盘古"
+board_code = "309170"
+confirmed = false
+
+[[map]]
+theme_id = "pcb"
+theme_name = "AI PCB（高多层/HDI）"
+[[map.board]]
+board_name = "AI PC"
+board_code = "309121"
+confirmed = false
+
+[[map]]
+theme_id = "pet-economy"
+theme_name = "宠物经济（宠物食品/用品/医疗）"
+[[map.board]]
+board_name = "宠物经济"
+board_code = "308588"
+confirmed = false
+
+[[map]]
+theme_id = "pharma"
+theme_name = "医药"
+[[map.board]]
+board_name = "医药电商"
+board_code = "301565"
+confirmed = false
+
+[[map]]
+theme_id = "phosphorus-chemical"
+theme_name = "磷化工（磷矿/磷肥/磷酸铁）"
+[[map.board]]
+board_name = "磷化工"
+board_code = "300098"
+confirmed = false
+
+[[map]]
+theme_id = "pork"
+theme_name = "猪肉（猪周期/生猪养殖）"
+[[map.board]]
+board_name = "猪肉"
+board_code = "300451"
+confirmed = false
+
+[[map]]
+theme_id = "pumped-storage"
+theme_name = "抽水蓄能（抽蓄机组/电站建设）"
+[[map.board]]
+board_name = "抽水蓄能"
+board_code = "308753"
+confirmed = false
+
+[[map]]
+theme_id = "semiconductor-materials"
+theme_name = "半导体材料（光刻胶/靶材/电子特气/硅片/CMP耗材）"
+[[map.board]]
+board_name = "光刻胶"
+board_code = "308582"
+confirmed = false
+
+[[map]]
+theme_id = "smart-grid"
+theme_name = "智能电网（电网数字化/一二次设备/调度）"
+[[map.board]]
+board_name = "智能电网"
+board_code = "300037"
+confirmed = false
+
+[[map]]
+theme_id = "smart-medical"
+theme_name = "智能医疗（医疗IT/AI医疗）"
+[[map.board]]
+board_name = "智能医疗"
+board_code = "300682"
+confirmed = false
+
+[[map]]
+theme_id = "solid-state-battery"
+theme_name = "固态电池（电解质/锂负极/设备）"
+[[map.board]]
+board_name = "固态电池"
+board_code = "308294"
+confirmed = false
+
+[[map]]
+theme_id = "stablecoin-fintech"
+theme_name = "稳定币与数字货币（稳定币/数字人民币/跨境支付）"
+[[map.board]]
+board_name = "数字货币"
+board_code = "301997"
+confirmed = false
+
+[[map]]
+theme_id = "synthetic-biology"
+theme_name = "合成生物（氨基酸/中间体/生物基材料）"
+[[map.board]]
+board_name = "合成生物"
+board_code = "309129"
+confirmed = false
+
+[[map]]
+theme_id = "tax-digital"
+theme_name = "财税数字化（金税四期/财税IT）"
+[[map.board]]
+board_name = "财税数字化"
+board_code = "309134"
+confirmed = false
+
+[[map]]
+theme_id = "third-gen-semiconductor"
+theme_name = "第三代半导体（SiC衬底/器件/GaN）"
+[[map.board]]
+board_name = "第三代半导体"
+board_code = "308700"
+confirmed = false
+
+[[map]]
+theme_id = "uhv-grid"
+theme_name = "特高压电网设备"
+[[map.board]]
+board_name = "特高压"
+board_code = "300353"
+confirmed = false
+
+[[map]]
+theme_id = "vaccine"
+theme_name = "生物疫苗（人用疫苗/HPV/多联苗）"
+[[map.board]]
+board_name = "生物疫苗"
+board_code = "300106"
+confirmed = false
+
+[[map]]
+theme_id = "vc-pe"
+theme_name = "创投"
+[[map.board]]
+board_name = "创投"
+board_code = "300168"
+confirmed = true
+
+[[map]]
+theme_id = "vitamin"
+theme_name = "维生素（VE/VA/VD3 涨价链）"
+[[map.board]]
+board_name = "维生素"
+board_code = "309135"
+confirmed = false
+
+[[map]]
+theme_id = "water-conservancy"
+theme_name = "水利（水利投资/防洪/引调水）"
+[[map.board]]
+board_name = "水利"
+board_code = "300345"
+confirmed = false
+
+[[map]]
+theme_id = "xinchuang"
+theme_name = "信创（CPU/操作系统/办公/中间件/集成）"
+[[map.board]]
+board_name = "信创"
+board_code = "309020"
+confirmed = false
+
+[[map]]
+theme_id = "zhipu-ai"
+theme_name = "智谱AI（GLM生态/智谱合作链）"
+[[map.board]]
+board_name = "智谱AI"
+board_code = "309164"
+confirmed = false
+
+# ---- 未映射主题 (37 个, 待人工关键词确认后追加 [[map]] 段) ----
+# 6g(6G通信（6G研发/星地融合）), agriculture(农业种业), ai-chip(AI算力芯片（国产GPU/CPU/ASIC）), ai-power(AI服务器电源（HVDC/电源模块）), ccl(覆铜板), consumer-electronics(消费电子（果链/AI终端/精密制造）), cosmetic-medical(医美（注射类/光电设备/医美服务）), cpo(CPO/光模块), debt-restructuring(化债AMC（不良资产/地方化债）), deep-sea(深海科技（深海装备/海洋资源）), fiber(光纤光缆（含空芯光纤）), fiberglass-cloth(电子布/玻纤（低介电电子布）), fluorochemical(氟化工（制冷剂/含氟聚合物/萤石）), gaming-media(游戏传媒/IP经济（游戏/影视/谷子）), harmonyos(华为鸿蒙链), industrial-software(工业软件（EDA/CAE/工业控制软件）), innovative-drug(创新药（自研管线/BD出海）), intelligent-driving(智能驾驶/车路云), liquid-cooling(液冷散热), lithium-battery(锂电池产业链（锂资源/四大主材/电芯）), medical-devices(医疗器械（影像/监护/IVD/介入耗材）), minor-metals(小金属（钨/钼/锑/锗战略金属）), mlcc(MLCC（被动元件/电容涨价链）), mrna-vaccine(mRNA疫苗链), power-equipment-export(电力设备出海（变压器/智能电表/分接开关）), precious-metals(贵金属), pv-solar(光伏产业链（硅料/电池组件/逆变器/光伏玻璃）), quantum-computing(量子计算), rare-earth-magnet(稀土磁材), real-estate(地产物业), satellite-internet(卫星互联网（星座/终端/地面站）), semiconductor-equipment(半导体设备), shipping(航运（集运/油运/散运周期）), silver-economy(银发经济（养老产业/适老医疗）), starlink-nearlink(星闪（NearLink近场通信）), storage(存储涨价链（HBM/内存/模组/封测）), yaxia-hydro(雅下水电（雅鲁藏布江下游水电）)
