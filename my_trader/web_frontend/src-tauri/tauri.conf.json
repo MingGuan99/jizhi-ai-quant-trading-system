@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "极智AI量化交易终端（公开源码版）",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "identifier": "com.mingguan99.jizhi.sourceavailable",
   "build": {
     "beforeDevCommand": "pnpm run dev",
@@ -40,7 +40,7 @@
     ],
     "category": "Finance",
     "shortDescription": "极智AI量化交易终端（公开源码版）",
-    "longDescription": "从公开源码构建的本地监控/研究预览版，不包含生产策略、券商连接或自动交易。",
+    "longDescription": "从公开源码构建的 Windows 公开预览版，含 HFT 引擎与 MiniQMT 接入路径，不包含生产策略。",
     "licenseFile": "../../LICENSE",
     "resources": [
       "resources/app/my_trader_pkg/**/*.py",
@@ -53,6 +53,7 @@
       "resources/app/strategies/nt_examples/README.md",
       "resources/app/strategies/nt_examples/LICENSE-LGPL-3.0-only.txt",
       "resources/app/scripts/*",
+      "resources/app/configs/**/*",
       "resources/app/SECURITY.md",
       "resources/app/LICENSE",
       "resources/app/COMMERCIAL.md",

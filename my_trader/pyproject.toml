@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jizhi-ai-quant-trading-system"
-version = "0.1.0"
+version = "0.1.1"
 description = "极智 AI 量化交易系统公开源码快照"
 requires-python = ">=3.13,<3.14"
 license = { text = "PolyForm-Noncommercial-1.0.0" }

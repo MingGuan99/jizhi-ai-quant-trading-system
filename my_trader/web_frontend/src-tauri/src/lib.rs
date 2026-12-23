@@ -992,8 +992,8 @@ async fn wait_until_backend_ready(host: &str, port: u16, timeout: std::time::Dur
     false
 }
 
-/// 启动后端服务。公开源码版通过 Python launcher 以 `--web-only` 拉起 Web Monitor，
-/// 不探测 QMT、不启动交易引擎、不注册计划任务。
+/// 启动后端服务。通过 Python launcher 启动 Web Monitor 与 HFT Engine，并探测本机
+/// MiniQMT；是否接入行情或账户取决于本机 QMT 登录、账户与数据配置。
 #[tauri::command]
 async fn start_backend(
     app: AppHandle,
@@ -1077,7 +1077,6 @@ async fn start_backend(
 
     let mut args = vec![
         launcher,
-        "--web-only".to_string(),
         "--symbols".to_string(),
         symbols_arg,
         "--web-port".to_string(),
