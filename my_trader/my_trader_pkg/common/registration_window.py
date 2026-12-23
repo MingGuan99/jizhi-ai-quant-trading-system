@@ -48,6 +48,7 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from typing import Any
 from logging import Logger
+import subprocess
 from subprocess import CompletedProcess, SubprocessError
 from threading import Event
 
@@ -96,6 +97,34 @@ UPGRADE_REPLACEMENT_ACTION = "安装替换程序文件"
 REGISTRATION_INTENT_PREFIX = "registration-intent:"
 REGISTRATION_INTENT_FLAG = "--launcher-registration-intent"
 REGISTRATION_RETRY_BUDGET_S = 6 * 60 * 60
+#: SCHED-02（2026-12-10 1.0.101 现场）：首启自动注册**真实失败**（非窗口拒绝 / 忙态）的有限重试。
+#: 旧实现遇退出码 1 只记一行 warning 即放弃，失败事务把派发器留在停止 / 等待登记态，
+#: 无人察觉直到人工恢复（02:43→09:35，bc_review 错过 09:10 截止）。
+REGISTRATION_FAILURE_RETRIES = 3
+REGISTRATION_FAILURE_RETRY_DELAY_S = 120.0
+#: 有限重试轮次的隐藏开关：只豁免 ``--if-needed`` 失败冷却窗（防抖动用），不豁免任何注册校验。
+REGISTRATION_FAILURE_RETRY_FLAG = "--launcher-failure-retry"
+#: 注册失败告警前缀：与派发器「派发持续失败」告警区分（根因在登记，不在派发）。
+REGISTRATION_FAILURE_ALERT_PREFIX = "[任务注册失败]"
+#: 自动注册被主动取消（登记身份 / 现场状态已变或不可核）时注册入口在 stdout 打的标记行：
+#: 取消是有意止步，重试不会改变结论 ⇒ 只告警、不重试。
+REGISTRATION_CANCELLED_LINE = "registration-cancelled"
+#: ``--if-needed`` 冷却窗内跳过时的标记行：冷却是上次失败的防抖延续，不是本次真实失败 ⇒
+#: 启动器不计失败、不重试、不告警（审计 F1：否则每次启动都会越过冷却全量重注册）。
+REGISTRATION_COOLDOWN_LINE = "registration-cooldown"
+#: 注册推迟（窗口 / 忙态）告警前缀：推迟不是失败，安装脚本据此给出不同类别与退出码。
+REGISTRATION_DEFERRED_ALERT_PREFIX = "[任务注册推迟]"
+#: 曾推迟 / 失败后续办提交的提示前缀（盲审 F2/F5）：提交不等于任务已恢复——收据把任务记为
+#: 临时禁用、派发器未拉起，须安装脚本 ``-Mode RestoreTasks`` 恢复并核验。
+REGISTRATION_RESTORE_PENDING_PREFIX = "[任务注册已提交·待恢复]"
+#: 告警详情截取长度：取 stderr **尾部**（回溯头部是帧，真错误行在末尾）。
+REGISTRATION_DETAIL_CHARS = 500
+REGISTRATION_ALERT_DETAIL_CHARS = 300
+#: 启动器续办状态文件（相对状态根）：安装脚本据此区分推迟 / 进行中 / 真实失败，不靠固定等待猜。
+LAUNCHER_REGISTRATION_STATUS = "launcher_registration_status.json"
+#: 安装脚本「等待首启注册」的硬上限依据：单轮注册子进程超时 660 秒 × (1 + 重试次数)
+#: + 重试间隔；超出即说明启动器续办自身失控。
+LAUNCHER_REGISTRATION_TIMEOUT_S = 660.0
 _CALENDAR_ERRORS = (ImportError, LookupError, OSError, RuntimeError, TypeError, ValueError)
 
 
@@ -214,36 +243,315 @@ def registration_retry_intent(output: str) -> str | None:
     return intent if len(intent) == 64 and all(c in "0123456789abcdef" for c in intent) else None
 
 
+def registration_attempt_argv(base: Sequence[str], intent: str | None, retry: int = 0) -> list[str]:
+    """启动器自动注册命令行：基础参数 + 登记意图开关（续办带意图值）+ 有限重试轮次。"""
+    argv = [*base, REGISTRATION_INTENT_FLAG, *([intent] if intent else [])]
+    return [*argv, REGISTRATION_FAILURE_RETRY_FLAG, str(retry)] if retry else argv
+
+
+def registration_failure_alerter(script: Path, cwd: Path) -> Callable[[str], object]:
+    """注册失败告警出口：经注册入口 ``--notify-registration-failure``（scripts/l3_alert，与派发器
+    同一送达链）发送；包不反向导入 scripts，故以子进程调用。"""
+
+    def alert(text: str) -> CompletedProcess[str]:
+        return subprocess.run(  # nosec B603 —— 本包随附注册入口，参数为固定开关与告警正文
+            [
+                sys.executable,
+                str(script),
+                "--notify-registration-failure",
+                "--failure-detail",
+                text,
+            ],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=120.0,
+            check=False,
+            cwd=str(cwd),
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
+        )
+
+    return alert
+
+
+def launcher_registration_hooks(script: Path, cwd: Path) -> dict[str, Any]:
+    """启动器续办的告警出口与状态根。
+
+    状态根只在发行安装态（``resources/app`` 旁有 ``.python-embedded``）才解析（唯一权威
+    ``runtime_paths.terminal_state_root``）；源码树 / 测试一律 ``None``，绝不读写真实状态根。
+    """
+    from my_trader_pkg.common.runtime_paths import terminal_state_root
+
+    state: Path | None = None
+    if (Path(cwd).parent / ".python-embedded").is_dir():
+        try:
+            state = terminal_state_root()
+        except RuntimeError:
+            state = None
+    return {
+        "alert": registration_failure_alerter(script, cwd),
+        "state_root": state,
+        "restore_hint": restore_tasks_hint(cwd),
+    }
+
+
+def restore_tasks_hint(cwd: Path) -> str:
+    """提交后恢复计划任务的纯恢复命令（不跑 msiexec；盲审 F2）。"""
+    ps1 = Path(cwd) / "scripts" / "preinstall_clean_app_for_msi.ps1"
+    target = (
+        f'"{ps1}"' if ps1.is_file() else "preinstall_clean_app_for_msi.ps1（出包机 scripts 目录）"
+    )
+    return (
+        f"以管理员运行 powershell -ExecutionPolicy Bypass -File {target} -Mode RestoreTasks -Apply"
+    )
+
+
+def failure_detail(result: CompletedProcess[str], limit: int = REGISTRATION_DETAIL_CHARS) -> str:
+    """注册失败详情：优先 stderr，取尾部（未捕获异常回溯的真错误行在末尾，盲审 F1）。
+
+    复核 N5：自校验失败路径的尾部常被「排查建议」占满，真结论是最后一条含「❌」的行；
+    有该行时置于开头，再接尽量多的尾部，总长不超过 ``limit``（状态文件 500、告警正文 300）。
+    """
+    text = (result.stderr or "").strip() or (result.stdout or "").strip()
+    tail = text[-limit:]
+    marked = next((line.strip() for line in reversed(text.splitlines()) if "❌" in line), "")
+    if not marked or marked in tail:
+        return tail
+    marked = marked[:limit]
+    room = limit - len(marked) - 3
+    return f"{marked} | {text[-room:]}" if room > 0 else marked
+
+
+def auto_retry_blocker(state: Path) -> str | None:
+    """失败后能否自动重试（审计 F2）：命中则自动入口必然取消，重试注定无效。
+
+    覆盖注册入口 ``_automatic_registration_intent`` 取消条件中**仅凭状态根文件即可判定**的
+    子集：收据不可读 / ``registration_state`` 非 committed / 登记 ID 或清单摘要缺失 /
+    ``dispatcher_enabled=false``；事务日志未终态（``pausing`` / ``partial_failed_stopped`` 等）；
+    有槽位账本却缺收据。**不覆盖**需对照发行清单的任务集 / 动作 / 包装参数一致性核验——
+    那类取消在重试轮由注册入口打 ``registration-cancelled``，启动器另发「已取消」告警。
+    命中时如实告警「需人工处理」，不写「将重试」。
+    """
+    try:
+        receipt = _read_registration_receipt(state)
+    except (OSError, ValueError) as exc:
+        return f"登记收据不可核（{type(exc).__name__}）"
+    if receipt is not None:
+        if receipt.get("registration_state") != "committed":
+            return f"登记收据未提交（registration_state={receipt.get('registration_state')}）"
+        for key in ("registration_id", "manifest_sha256"):
+            value = receipt.get(key)
+            if not isinstance(value, str) or not value:
+                return f"登记收据缺 {key}"
+        if receipt.get("dispatcher_enabled") is False:
+            return "登记收据已停用项目派发器"
+    journal = state / "project_scheduler_update.json"
+    phase = None
+    if journal.exists():
+        try:
+            data = json.loads(journal.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            return f"注册事务日志不可读（{type(exc).__name__}）"
+        if not isinstance(data, dict):
+            return "注册事务日志不是对象"
+        phase = data.get("phase")
+        if phase not in ("committed", "restored", "unregistered"):
+            return f"注册事务停在未终态 {phase}"
+    ledger = state / "data/project_schedule.sqlite"
+    if receipt is None and phase != "unregistered" and ledger.exists():
+        return "槽位账本存在但缺登记收据"
+    return None
+
+
+def write_launcher_registration_status(state: Path | None, status: str, detail: str = "") -> None:
+    """启动器续办状态落盘（只尽力，失败不打断续办）；``at_epoch`` 供安装脚本排除旧状态。"""
+    if state is None:
+        return
+    now = now_cn()
+    payload = {
+        "status": status,
+        "detail": detail[-500:],
+        "at": now.isoformat(),
+        "at_epoch": now.timestamp(),
+        "pid": os.getpid(),
+    }
+    target = state / LAUNCHER_REGISTRATION_STATUS
+    try:
+        state.mkdir(parents=True, exist_ok=True)
+        temp = target.with_suffix(".tmp")
+        temp.write_text(json.dumps(payload, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+        os.replace(temp, target)
+    except OSError:
+        return
+
+
+def _send_registration_alert(alert: Callable[[str], object] | None, log: Logger, text: str) -> None:
+    """注册失败告警只尽力发送：告警链异常不得打断注册续办；发送非零如实记 warning（F5）。"""
+    log.error("%s", text)
+    if alert is None:
+        return
+    try:
+        result = alert(text)
+    except (OSError, RuntimeError, ValueError, SubprocessError):
+        log.warning("[任务注册] 注册失败告警发送失败（已忽略）", exc_info=True)
+        return
+    if isinstance(result, CompletedProcess) and result.returncode != 0:
+        log.warning(
+            "[任务注册] 注册失败告警发送退出码 %s：%s",
+            result.returncode,
+            ((result.stderr or "") or (result.stdout or "")).strip()[:300],
+        )
+
+
+def _attempt_or_failure(
+    attempt: Callable[..., CompletedProcess[str]], intent: str | None, retry: int
+) -> CompletedProcess[str]:
+    """注册子进程超时 / 起不来同样是真实失败（审计 F3），不得穿出续办循环静默结束。"""
+    try:
+        return attempt(intent) if retry == 0 else attempt(intent, retry)
+    except (subprocess.TimeoutExpired, OSError) as exc:
+        return CompletedProcess([], -1, "", f"注册子进程异常 {type(exc).__name__}: {exc}")
+
+
 def run_registration_retry(
-    attempt: Callable[[str | None], CompletedProcess[str]], shutdown: Event, log: Logger
+    attempt: Callable[..., CompletedProcess[str]],
+    shutdown: Event,
+    log: Logger,
+    *,
+    alert: Callable[[str], object] | None = None,
+    state_root: Path | None = None,
+    restore_hint: str = "",
 ) -> None:
-    """仅对未触及注册事务的窗口拒绝和忙态续办，直到终端关停或尝试到期。"""
+    """窗口拒绝和忙态续办，直到终端关停或尝试到期；真实失败有限重试并告警（SCHED-02）。
+
+    - 真实失败（退出码非 0/3/4/5，或子进程超时 / 起不来）后，若事务日志允许（见
+      :func:`auto_retry_blocker`），按 :data:`REGISTRATION_FAILURE_RETRY_DELAY_S` 间隔重试至多
+      :data:`REGISTRATION_FAILURE_RETRIES` 次；进入重试后每一轮（含其后的窗口 / 忙态续办）都带
+      :data:`REGISTRATION_FAILURE_RETRY_FLAG`，只豁免失败冷却窗。
+    - 首次失败、重试耗尽、不可自动重试、主动取消、续办身份不可核、续办等待达上限各发一条
+      :data:`REGISTRATION_FAILURE_ALERT_PREFIX` 告警。
+    - 曾推迟或失败后续办提交，发 :data:`REGISTRATION_RESTORE_PENDING_PREFIX` 提示附纯恢复命令
+      （提交后任务仍临时禁用、派发器未拉起；安装脚本仍在等待时会自行恢复）。
+    - 冷却窗跳过（:data:`REGISTRATION_COOLDOWN_LINE`）不计失败、不重试、不告警。
+    - 每个阶段写 :data:`LAUNCHER_REGISTRATION_STATUS` 供安装脚本判类别。
+    """
     intent = None
     deadline = monotonic() + REGISTRATION_RETRY_BUDGET_S
+    failures = 0
+    deferred = False
     while not shutdown.is_set() and monotonic() < deadline:
-        result = attempt(intent)
+        write_launcher_registration_status(state_root, "running", f"failures={failures}")
+        result = _attempt_or_failure(attempt, intent, failures)
         output = (result.stdout or "").strip()
+        lines = output.splitlines()
         if result.returncode == 0:
-            log.info("[任务注册] %s", output.splitlines()[-1] if output else "完成")
+            log.info("[任务注册] %s", lines[-1] if lines else "完成")
+            write_launcher_registration_status(state_root, "succeeded")
+            if failures or deferred:
+                how = f"第 {failures} 次失败重试后" if failures else "推迟续办后"
+                _send_registration_alert(
+                    alert,
+                    log,
+                    f"{REGISTRATION_RESTORE_PENDING_PREFIX} 首启自动注册{how}已提交；计划任务可能仍"
+                    "临时禁用、派发器未拉起。安装脚本仍在等待时会自行恢复，否则须"
+                    f"{restore_hint or '以管理员运行安装脚本 -Mode RestoreTasks -Apply'}，并验派发",
+                )
             return
         if result.returncode == 3:
             log.info("[任务注册] 非安装态（开发机），跳过")
+            write_launcher_registration_status(state_root, "not_installed")
             return
-        detail = ((result.stderr or "").strip() or output)[:500]
+        detail = failure_detail(result)
+        # 复核 R2：告警正文按 300 字重新产出（结论行置顶），不再截取 500 字详情的尾部。
+        brief = failure_detail(result, REGISTRATION_ALERT_DETAIL_CHARS)
         log.warning("[任务注册] 退出码 %s：%s", result.returncode, detail)
-        if result.returncode not in {EXIT_IN_BUSINESS_WINDOW, EXIT_REGISTRATION_BUSY}:
+        if REGISTRATION_COOLDOWN_LINE in lines:
+            log.warning("[任务注册] 上次全量注册失败的冷却窗内，本次启动不重试")
+            write_launcher_registration_status(state_root, "skipped_cooldown", detail)
             return
-        token = registration_retry_intent(output)
-        if token is None or (intent is not None and intent != token):
-            log.warning("[任务注册] 续办身份不可核，取消本次自动注册")
+        if REGISTRATION_CANCELLED_LINE in lines:
+            write_launcher_registration_status(state_root, "cancelled", detail)
+            _send_registration_alert(
+                alert,
+                log,
+                f"{REGISTRATION_FAILURE_ALERT_PREFIX} 首启自动注册已取消（登记身份或现场状态已变化 / "
+                f"不可核，不自动重试）；派发器等待登记、不派发，须人工核后重跑注册：{brief}",
+            )
             return
-        intent = token
-        delay = registration_retry_delay(result.returncode)
-        if monotonic() + delay >= deadline:
-            log.warning("[任务注册] 本次续办等待已达上限，请在下次启动时核对")
+        if result.returncode in {EXIT_IN_BUSINESS_WINDOW, EXIT_REGISTRATION_BUSY}:
+            token = registration_retry_intent(output)
+            if token is None or (intent is not None and intent != token):
+                write_launcher_registration_status(state_root, "cancelled", "续办身份不可核")
+                _send_registration_alert(
+                    alert,
+                    log,
+                    f"{REGISTRATION_FAILURE_ALERT_PREFIX} 首启自动注册续办身份不可核（推迟期间登记意图"
+                    "缺失或已变化），已取消本次自动注册；派发器等待登记，须人工核后重跑注册",
+                )
+                return
+            intent = token
+            delay = registration_retry_delay(result.returncode)
+            if monotonic() + delay >= deadline:
+                _give_up_budget(alert, log, state_root)
+                return
+            deferred = True
+            write_launcher_registration_status(
+                state_root, "deferred", f"退出码 {result.returncode}：{brief}"
+            )
+            if shutdown.wait(delay):
+                return
+            continue
+        failures += 1
+        blocker = auto_retry_blocker(state_root) if state_root is not None else None
+        if blocker is not None:
+            write_launcher_registration_status(state_root, "manual", f"{blocker}；{brief}")
+            _send_registration_alert(
+                alert,
+                log,
+                f"{REGISTRATION_FAILURE_ALERT_PREFIX} 首启自动注册失败（退出码 {result.returncode}），"
+                f"{blocker}，自动入口不会放行重试，需人工以管理员令牌处理原事务并重跑注册；"
+                f"派发器等待登记 / 停止、不派发：{brief}",
+            )
             return
-        if shutdown.wait(delay):
+        if failures > REGISTRATION_FAILURE_RETRIES:
+            write_launcher_registration_status(state_root, "failed", detail)
+            _send_registration_alert(
+                alert,
+                log,
+                f"{REGISTRATION_FAILURE_ALERT_PREFIX} 首启自动注册重试 {REGISTRATION_FAILURE_RETRIES}"
+                f" 次仍失败（末次退出码 {result.returncode}），已停止自动重试；派发器停在"
+                "等待登记 / 停止态，计划任务不会派发，须人工以管理员令牌重跑注册："
+                f"{brief}",
+            )
             return
+        if failures == 1:
+            _send_registration_alert(
+                alert,
+                log,
+                f"{REGISTRATION_FAILURE_ALERT_PREFIX} 首启自动注册失败（退出码 {result.returncode}），"
+                f"将每 {REGISTRATION_FAILURE_RETRY_DELAY_S / 60:.0f} 分钟自动重试，共 "
+                f"{REGISTRATION_FAILURE_RETRIES} 次；期间派发器等待登记、不派发：{brief}",
+            )
+        if monotonic() + REGISTRATION_FAILURE_RETRY_DELAY_S >= deadline:
+            _give_up_budget(alert, log, state_root)
+            return
+        write_launcher_registration_status(state_root, "retrying", f"第 {failures} 次失败：{brief}")
+        intent = None
+        if shutdown.wait(REGISTRATION_FAILURE_RETRY_DELAY_S):
+            return
+
+
+def _give_up_budget(alert: Callable[[str], object] | None, log: Logger, state: Path | None) -> None:
+    """续办预算耗尽（盲审 F5）：如实告警，不再只记一行 warning。"""
+    write_launcher_registration_status(state, "failed", "续办等待已达上限")
+    _send_registration_alert(
+        alert,
+        log,
+        f"{REGISTRATION_FAILURE_ALERT_PREFIX} 首启自动注册续办等待已达 "
+        f"{REGISTRATION_RETRY_BUDGET_S // 3600} 小时上限仍未提交，已停止；派发器等待登记、不派发，"
+        "须人工核后重跑注册",
+    )
 
 
 def invocation_is_unregister(argv: Sequence[str] | None = None) -> bool:
