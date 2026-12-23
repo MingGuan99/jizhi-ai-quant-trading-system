@@ -1,0 +1,7 @@
+edition: enterprise
+enabled_channels:
+  - xtquant_miniqmt
+channels:
+  xtquant_miniqmt:
+    type: xtquant
+    primary: true
